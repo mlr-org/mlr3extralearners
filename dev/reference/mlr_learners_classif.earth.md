@@ -191,18 +191,17 @@ ids = partition(task)
 
 # Train the learner on the training ids
 learner$train(task, row_ids = ids$train)
-#> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
 
 print(learner$model)
 #> GLM (family binomial, link logit):
 #>  nulldev  df       dev  df   devratio     AIC iters converged
-#>  191.823 138   21.1587 122       0.89   55.16    11         1
+#>   192.63 138   53.7396 123      0.721   85.74     7         1
 #> 
-#> Earth selected 17 of 27 terms, and 13 of 60 predictors
-#> Termination condition: RSq changed by less than 0.001 at 27 terms
-#> Importance: V11, V36, V44, V22, V28, V60, V52, V42, V23, V51, V17, V18, V7, ...
-#> Number of terms at each degree of interaction: 1 16 (additive model)
-#> Earth GCV 0.1185398    RSS 9.582109    GRSq 0.5296933    RSq 0.7225181
+#> Earth selected 16 of 21 terms, and 10 of 60 predictors
+#> Termination condition: RSq changed by less than 0.001 at 21 terms
+#> Importance: V9, V17, V52, V36, V47, V28, V31, V23, V37, V7, V1-unused, ...
+#> Number of terms at each degree of interaction: 1 15 (additive model)
+#> Earth GCV 0.1352768    RSS 11.35158    GRSq 0.4664018    RSq 0.6731837
 
 
 # Make predictions for the test rows

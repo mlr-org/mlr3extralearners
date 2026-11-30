@@ -68,6 +68,8 @@
 <li>
 <code>classif.glmer</code>: added the <code>disp_method</code>, <code>maxPhiIter</code>, and <code>disp_dof_correction</code> parameters of <code><a href="https://rdrr.io/pkg/lme4/man/lmerControl.html" class="external-link">lme4::glmerControl()</a></code>, which are available from lme4 2.1.0 on.</li>
 <li>
+<code><a href="../reference/list_mlr3learners.html">list_mlr3learners()</a></code>: filtering by <code>required_packages</code> now returns all learners that require any of the given packages, instead of no learners at all (<a href="https://github.com/mlr-org/mlr3extralearners/issues/627" class="external-link">#627</a>).</li>
+<li>
 <code>regr.botorch_fullybayesian</code>, <code>regr.botorch_mixedsingletaskgp</code>, and <code>regr.botorch_singletaskgp</code>: fixed segfaults during training and prediction when R uses a recent OpenBLAS (e.g. on Ubuntu 26.04), whose <code>cblas_dgemm_batch()</code> was called by torch instead of its own MKL version. torch is now imported with <code>RTLD_DEEPBIND</code> if it was not imported before. The data is also copied into torch tensors instead of sharing the read-only memory of the R matrix.</li>
 <li>New learner <code>regr.fuser</code> fitting fused lasso regression over subsets of the data with <code><a href="https://rdrr.io/pkg/fuser/man/fusedL2DescentGLMNet.html" class="external-link">fuser::fusedL2DescentGLMNet()</a></code>. The subsets are defined by the column with the <code>subset</code> role of <code>mlr3resampling</code> (<a href="https://github.com/mlr-org/mlr3extralearners/issues/426" class="external-link">#426</a>, <a href="https://github.com/mlr-org/mlr3extralearners/issues/555" class="external-link">#555</a>).</li>
 <li>New learner <code>regr.gpytorch</code> fitting exact Gaussian process regression models with the <code>gpytorch</code> Python package (<a href="https://github.com/mlr-org/mlr3extralearners/issues/487" class="external-link">#487</a>, <a href="https://github.com/mlr-org/mlr3extralearners/issues/584" class="external-link">#584</a>).</li>
@@ -78,6 +80,10 @@
 <li>New learner <code>regr.xbart</code> fitting accelerated Bayesian additive regression trees with <code><a href="https://rdrr.io/pkg/XBART/man/XBART.html" class="external-link">XBART::XBART()</a></code> from the GitHub package ‘XBART’ (<a href="https://github.com/mlr-org/mlr3extralearners/issues/587" class="external-link">#587</a>).</li>
 <li>Update <code>CoxBoost</code> version to 1.5.2 which fixes a prediction CIF bug and enabling prediction with one observation or time point from the upstream package (and so no need to handle this on the <code>mlr3</code> side).</li>
 <li>Use <code>mlr3cmprsk</code> version <code>0.0.6</code>.</li>
+<li>
+<code>cmprsk.coxboost</code> and <code>cmprsk.rfsrc</code> now return the time points of the predicted cumulative incidence functions per cause, as required by <code>mlr3cmprsk</code> (&gt;= 0.0.9). <code>cmprsk.coxboost</code> stores each cause’s CIF at that cause’s unique training event times unless the <code>times</code> parameter is set.</li>
+<li>
+<code>surv.nelson</code>: fixed training failing with <code>mlr3misc</code> (&gt;= 0.24.0), whose <code><a href="https://mlr3misc.mlr-org.com/reference/formulate.html" class="external-link">formulate()</a></code> no longer accepts a numeric right-hand side.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.7.0" id="mlr3extralearners-170">mlr3extralearners 1.7.0<a class="anchor" aria-label="anchor" href="#mlr3extralearners-170"></a></h2>

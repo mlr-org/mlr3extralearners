@@ -5,10 +5,10 @@ Fits a competing risks Cox model using likelihood based boosting. Calls
 or
 [`CoxBoost::cv.CoxBoost()`](https://rdrr.io/pkg/CoxBoost/man/cv.CoxBoost.html)
 from package [CoxBoost](https://CRAN.R-project.org/package=CoxBoost).
-Predicts cumulative incidence functions (one CIF matrix per cause, rows
-= observations, columns = times). If `times` are not provided for
-prediction, the unique event times (across causes) from the training set
-are used by default.
+Predicts one cumulative incidence function (CIF) matrix per cause, with
+observations in rows and time points in columns. By default, each CIF is
+stored at that **cause's unique training event times**. Set the
+prediction parameter `times` to use the same grid for all causes.
 
 ## Dictionary
 
@@ -240,22 +240,22 @@ learner$train(task, row_ids = ids$train)
 
 print(learner$model)
 #> cause '1':
-#> 10 boosting steps resulting in 3 non-zero coefficients  
-#> partial log-likelihood: -54.232 
+#> 10 boosting steps resulting in 2 non-zero coefficients  
+#> partial log-likelihood: -52.73635 
 #> 
 #> cause '2':
 #> 10 boosting steps resulting in 7 non-zero coefficients  
-#> partial log-likelihood: -294.2535 
+#> partial log-likelihood: -283.4767 
 print(learner$selected_features(cause = 1)) # for cause = 1
-#> [1] "age"     "chol"    "albumin"
+#> [1] "age"    "copper"
 print(learner$selected_features(cause = 2)) # for cause = 2
 #> [1] "age"      "copper"   "platelet" "albumin"  "ast"      "bili"     "protime" 
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
-#> Error in check_prediction_data.PredictionDataCompRisks(pdata, train_task = task): Assertion on 'times' failed: Must be of type 'list', not 'NULL'.
 
 # Score the predictions
 predictions$score()
-#> Error: object 'predictions' not found
+#> cmprsk.ibs 
+#>  0.1192405 
 ```

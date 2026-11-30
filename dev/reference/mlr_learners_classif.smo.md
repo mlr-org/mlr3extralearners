@@ -287,69 +287,69 @@ print(learner$model)
 #> 
 #> Machine linear: showing attribute weights, not support vectors.
 #> 
-#>         -0.337  * (normalized) V1
-#>  +      -0.3359 * (normalized) V10
-#>  +      -1.1702 * (normalized) V11
-#>  +      -1.6409 * (normalized) V12
-#>  +      -0.2531 * (normalized) V13
-#>  +       0.4923 * (normalized) V14
-#>  +       0.8013 * (normalized) V15
-#>  +       0.1111 * (normalized) V16
-#>  +       0.4914 * (normalized) V17
-#>  +       0.3321 * (normalized) V18
-#>  +      -0.6829 * (normalized) V19
-#>  +       0.0798 * (normalized) V2
-#>  +      -0.577  * (normalized) V20
-#>  +      -0.4212 * (normalized) V21
-#>  +      -0.4802 * (normalized) V22
-#>  +      -0.3474 * (normalized) V23
-#>  +      -0.2145 * (normalized) V24
-#>  +       0.2829 * (normalized) V25
-#>  +      -0.3612 * (normalized) V26
-#>  +      -0.5444 * (normalized) V27
-#>  +      -0.2799 * (normalized) V28
-#>  +      -0.0121 * (normalized) V29
-#>  +       0.0596 * (normalized) V3
-#>  +      -0.7505 * (normalized) V30
-#>  +       0.6142 * (normalized) V31
-#>  +       0.1698 * (normalized) V32
-#>  +       0.2298 * (normalized) V33
-#>  +       0.1274 * (normalized) V34
-#>  +       0.0334 * (normalized) V35
-#>  +       0.8696 * (normalized) V36
-#>  +       0.784  * (normalized) V37
-#>  +      -0.9508 * (normalized) V38
-#>  +      -0.7005 * (normalized) V39
-#>  +      -0.7156 * (normalized) V4
-#>  +       1.0345 * (normalized) V40
-#>  +       0.2483 * (normalized) V41
-#>  +       0.548  * (normalized) V42
-#>  +      -0.6331 * (normalized) V43
-#>  +      -1.3695 * (normalized) V44
-#>  +      -0.6927 * (normalized) V45
-#>  +      -0.6221 * (normalized) V46
-#>  +      -0.4908 * (normalized) V47
-#>  +      -0.6741 * (normalized) V48
-#>  +      -1.5281 * (normalized) V49
-#>  +      -0.6921 * (normalized) V5
-#>  +       0.1766 * (normalized) V50
-#>  +      -0.1035 * (normalized) V51
-#>  +      -0.7038 * (normalized) V52
-#>  +      -0.7056 * (normalized) V53
-#>  +      -0.7399 * (normalized) V54
-#>  +       0.2812 * (normalized) V55
-#>  +       0.1059 * (normalized) V56
-#>  +       0.4846 * (normalized) V57
-#>  +      -0.9074 * (normalized) V58
-#>  +      -1.1787 * (normalized) V59
-#>  +       0.3192 * (normalized) V6
-#>  +      -1.0626 * (normalized) V60
-#>  +       0.7967 * (normalized) V7
-#>  +       0.198  * (normalized) V8
-#>  +      -0.8181 * (normalized) V9
-#>  +       3.9981
+#>         -0.0009 * (normalized) V1
+#>  +      -0.927  * (normalized) V10
+#>  +      -1.5625 * (normalized) V11
+#>  +      -1.0893 * (normalized) V12
+#>  +      -0.1046 * (normalized) V13
+#>  +       0.6027 * (normalized) V14
+#>  +       0.4242 * (normalized) V15
+#>  +       0.3188 * (normalized) V16
+#>  +       0.2384 * (normalized) V17
+#>  +       0.3161 * (normalized) V18
+#>  +       0.0394 * (normalized) V19
+#>  +      -0.6557 * (normalized) V2
+#>  +      -0.4341 * (normalized) V20
+#>  +      -0.6484 * (normalized) V21
+#>  +      -0.5016 * (normalized) V22
+#>  +      -0.2786 * (normalized) V23
+#>  +      -0.087  * (normalized) V24
+#>  +       0.1329 * (normalized) V25
+#>  +      -0.1028 * (normalized) V26
+#>  +      -0.0556 * (normalized) V27
+#>  +      -0.1575 * (normalized) V28
+#>  +      -0.6277 * (normalized) V29
+#>  +       0.6412 * (normalized) V3
+#>  +      -0.3447 * (normalized) V30
+#>  +       1.4094 * (normalized) V31
+#>  +       0.2352 * (normalized) V32
+#>  +       0.085  * (normalized) V33
+#>  +      -0.051  * (normalized) V34
+#>  +       0.1671 * (normalized) V35
+#>  +       0.8714 * (normalized) V36
+#>  +       1.0113 * (normalized) V37
+#>  +       0.1111 * (normalized) V38
+#>  +      -0.4586 * (normalized) V39
+#>  +      -1.2103 * (normalized) V4
+#>  +       0.8675 * (normalized) V40
+#>  +       0.3071 * (normalized) V41
+#>  +      -0.3156 * (normalized) V42
+#>  +      -0.2466 * (normalized) V43
+#>  +      -0.6109 * (normalized) V44
+#>  +      -1.206  * (normalized) V45
+#>  +      -0.8859 * (normalized) V46
+#>  +      -0.6679 * (normalized) V47
+#>  +      -1.4218 * (normalized) V48
+#>  +      -0.6398 * (normalized) V49
+#>  +      -0.7451 * (normalized) V5
+#>  +       0.8615 * (normalized) V50
+#>  +      -0.5555 * (normalized) V51
+#>  +      -0.1192 * (normalized) V52
+#>  +       0.2629 * (normalized) V53
+#>  +      -0.5518 * (normalized) V54
+#>  +       0.2623 * (normalized) V55
+#>  +       0.7967 * (normalized) V56
+#>  +       0.0511 * (normalized) V57
+#>  +      -0.5229 * (normalized) V58
+#>  +      -1.1146 * (normalized) V59
+#>  +       0.0825 * (normalized) V6
+#>  +      -0.0648 * (normalized) V60
+#>  +       0.6167 * (normalized) V7
+#>  +       0.4674 * (normalized) V8
+#>  +      -0.6465 * (normalized) V9
+#>  +       2.1205
 #> 
-#> Number of kernel evaluations: 5371 (91.459% cached)
+#> Number of kernel evaluations: 6026 (88.015% cached)
 #> 
 #> 
 

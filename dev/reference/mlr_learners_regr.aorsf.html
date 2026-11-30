@@ -223,18 +223,18 @@ the parameter <code>na_action</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                  N trees: 500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       N predictors total: 10</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    N predictors per node: 4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Average leaves per tree: 3.258</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Average leaves per tree: 3.23</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Min observations in leaf: 5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           OOB stat value: 0.63</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           OOB stat value: 0.69</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            OOB stat type: RSQ</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      Variable importance: anova</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> -----------------------------------------</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         wt         hp       carb       disp        cyl       gear         am </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.38028169 0.16991643 0.05882353 0.05167173 0.05074627 0.03215434 0.02167183 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         vs       qsec       drat </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.01424501 0.01114206 0.01030928 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         am       carb         hp        cyl       drat         wt       gear </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.12500000 0.06666667 0.04834606 0.03133903 0.03125000 0.03045685 0.02006689 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       qsec         vs       disp </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.01933702 0.01529052 0.01396648 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -242,7 +242,7 @@ the parameter <code>na_action</code>.</p>
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> regr.mse </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9.237987 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12.70289 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

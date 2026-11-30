@@ -209,14 +209,14 @@ print(learner$model)
 #> 
 #> Fitted party:
 #> [1] root
-#> |   [2] V45 <= 0.2611
-#> |   |   [3] V36 <= 0.5188
-#> |   |   |   [4] V42 <= 0.2714: R (n = 53, err = 39.6%)
-#> |   |   |   [5] V42 > 0.2714: M (n = 22, err = 4.5%)
-#> |   |   [6] V36 > 0.5188
-#> |   |   |   [7] V60 <= 0.0102: R (n = 23, err = 0.0%)
-#> |   |   |   [8] V60 > 0.0102: R (n = 7, err = 14.3%)
-#> |   [9] V45 > 0.2611: M (n = 34, err = 14.7%)
+#> |   [2] V11 <= 0.168
+#> |   |   [3] V5 <= 0.082
+#> |   |   |   [4] V51 <= 0.0168: R (n = 31, err = 0.0%)
+#> |   |   |   [5] V51 > 0.0168: R (n = 10, err = 20.0%)
+#> |   |   [6] V5 > 0.082: M (n = 9, err = 33.3%)
+#> |   [7] V11 > 0.168
+#> |   |   [8] V16 <= 0.6755: M (n = 73, err = 13.7%)
+#> |   |   [9] V16 > 0.6755: R (n = 16, err = 43.8%)
 #> 
 #> Number of inner nodes:    4
 #> Number of terminal nodes: 5
@@ -228,5 +228,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.4347826 
+#>  0.2608696 
 ```

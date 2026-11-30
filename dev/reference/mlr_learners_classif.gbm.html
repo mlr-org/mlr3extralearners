@@ -204,25 +204,25 @@ the model.</p><div class="section">
 <span class="r-out co"><span class="r-pr">#&gt;</span> gbm::gbm(formula = f, data = data, keep.data = FALSE, n.cores = 1L)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A gradient boosted model with bernoulli loss function.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 100 iterations were performed.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> There were 60 predictors of which 39 had non-zero influence.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> There were 60 predictors of which 41 had non-zero influence.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V9        V12        V45        V52        V10        V51        V36 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14.4131181 14.2743074 10.9475720  8.9632588  6.9946703  6.2442612  6.2418646 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V31        V11        V15        V16        V21         V4        V20 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6.2017789  5.8759415  4.0056788  3.6677525  3.5376657  3.3216755  2.7815679 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V28        V13        V48        V44         V8        V19        V37 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.6053302  2.1926799  1.9159517  1.9054664  1.8040326  1.7778671  1.7226668 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V49        V39        V35        V55        V17        V59         V6 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.6872415  1.6149105  1.5917170  1.4676026  1.0828544  0.9025826  0.8198542 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V5        V58        V29        V22        V40        V47         V3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8171542  0.7839872  0.7327323  0.5044902  0.4237197  0.4141371  0.4140910 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V54         V7        V25        V43         V1        V14        V18 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.4065982  0.3574372  0.3393805  0.3278871  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V2        V23        V24        V26        V27        V30        V32 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V49        V51        V36        V11        V45        V37        V31 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16.6072731 10.7409783 10.0410420  7.9062350  7.7205779  6.5583422  6.2983053 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V12        V46        V27        V55        V43        V21        V52 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6.2543773  6.1842047  5.5427204  5.2430932  5.0349791  4.6979873  3.8721549 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V13        V23        V16        V39        V38        V54        V57 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.5072498  3.4966267  1.9805660  1.9792316  1.9678082  1.6721036  1.4789913 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V15         V5         V1        V22        V53        V30        V42 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.4613572  1.2276652  1.2057747  1.1567248  1.1116521  1.0645564  0.7957756 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V4        V17        V19        V32        V48        V26        V44 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.7505508  0.7190053  0.6596133  0.6513885  0.6052001  0.5838171  0.5770628 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V10         V3        V33         V9        V28        V58        V14 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.5724373  0.5429403  0.5408609  0.5322534  0.5142066  0.4827685  0.0000000 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V18         V2        V20        V24        V25        V29        V34 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V33        V34        V38        V41        V42        V46        V50 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V35        V40        V41        V47        V50        V56        V59 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V53        V56        V57        V60 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V6        V60         V7         V8 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
@@ -231,7 +231,7 @@ the model.</p><div class="section">
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2028986 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1594203 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

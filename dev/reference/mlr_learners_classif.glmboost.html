@@ -206,21 +206,23 @@ No offset is applied during prediction for this learner.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Number of boosting iterations: mstop = 100 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Step size:  0.1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Offset:  -0.1670031 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Offset:  -0.06483891 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Coefficients: </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> NOTE: Coefficients from a Binomial model are half the size of coefficients</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>  from a model fitted via glm(... , family = 'binomial').</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> See Warning section in ?coef.mboost</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)         V12         V16         V20         V21         V22 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   2.0216142  -2.3496309   0.6999286  -0.2090482  -0.4133718  -0.8303281 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V29         V30         V36          V4         V45         V48 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  -0.1051223  -0.1577923   0.9001920  -2.4892959  -1.2697810  -1.4331723 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V49         V52         V53          V9 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  -4.2356038  -9.8575543  -1.4873639  -0.6842295 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  (Intercept)          V11          V12          V15          V16          V21 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   1.57916488  -1.95416817  -0.71428029   0.05549563   0.39408543  -0.68607812 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V28          V31          V36           V4          V43          V44 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  -0.10061147   0.10337807   0.85269126  -0.76724422  -0.27085744  -0.99608926 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V45          V46          V49           V5          V52          V54 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  -0.38652698  -0.50998200  -7.56712834  -0.66281488  -5.65096413  -1.47224159 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V57          V59          V60 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  20.02287839 -18.45811168  -2.22424467 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"offset")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.1670031</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.06483891</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
@@ -230,7 +232,7 @@ No offset is applied during prediction for this learner.</p>
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2173913 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2028986 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

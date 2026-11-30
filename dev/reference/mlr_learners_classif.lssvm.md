@@ -180,10 +180,10 @@ print(learner$model)
 #>  parameter : tau = 0.01 
 #> 
 #> Gaussian Radial Basis kernel function. 
-#>  Hyperparameter : sigma =  0.0129240263798562 
+#>  Hyperparameter : sigma =  0.0123932564278938 
 #> 
-#> Number of data points used for training : 41 
-#> Training error : 0.079137 
+#> Number of data points used for training : 46 
+#> Training error : 0.057554 
 
 
 # Make predictions for the test rows
@@ -192,5 +192,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2028986 
+#>   0.173913 
 ```

@@ -184,15 +184,15 @@ print(learner$model)
 #> 
 #> Number of boosting iterations: mstop = 100 
 #> Step size:  0.1 
-#> Offset:  21.60476 
+#> Offset:  20.1381 
 #> 
 #> Coefficients: 
 #>  (Intercept)         carb          cyl         disp         drat         gear 
-#>  2.719640457 -0.410416689 -0.287624535  0.003000612  1.829402877  0.715893077 
-#>           hp           vs           wt 
-#> -0.012459042  0.350276170 -2.874510307 
+#> 15.400671053 -0.128626212 -0.537082551  0.002143077  0.044538670  0.390892720 
+#>           hp           wt 
+#> -0.021492809 -3.468374422 
 #> attr(,"offset")
-#> [1] 21.60476
+#> [1] 20.1381
 #> 
 
 
@@ -202,5 +202,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 7.602766 
+#> 11.25088 
 ```

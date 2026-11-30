@@ -229,16 +229,16 @@ because the upstream function discards it.</p></li>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Coefficients per subset</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                4          6            8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am    0.00000000 0.00000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb  0.00000000 0.00000000 -0.001988851</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp -0.10079274 0.03030663 -0.018659644</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat  1.12991126 0.00000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear  2.60021991 0.00000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp   -0.05319773 0.11837846  0.011914847</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec  1.34521080 0.00000000  1.119462756</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs    0.00000000 0.00000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt    0.00000000 0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                4          6           8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am    0.00000000 0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb  0.00000000 0.00000000 -1.02522806</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp -0.10400902 0.03443687 -0.01265673</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat  1.22929545 0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear  2.55501614 0.00000000  0.03803532</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp   -0.05301341 0.05283332  0.03602965</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec  1.35137079 0.37943198  0.95092939</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs    0.00000000 0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt    0.00000000 0.00000000 -0.02326634</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -246,7 +246,7 @@ because the upstream function discards it.</p></li>
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> regr.mse </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12.31565 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7.999526 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

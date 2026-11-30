@@ -171,7 +171,6 @@ ids = partition(task)
 
 # Train the learner on the training ids
 learner$train(task, row_ids = ids$train)
-#> Warning: did not converge in 10 iterations
 
 print(learner$model)
 #> $model
@@ -181,12 +180,12 @@ print(learner$model)
 #> 
 #> Correlation: Exponential (power = 1.95)
 #> Correlation Parameters: 
-#>     beta_hat.1 beta_hat.2 beta_hat.3 beta_hat.4 beta_hat.5  beta_hat.6
-#> [1] -0.1840282 -0.5289052   -2.84303 -0.0762005   -2.69039 0.001722355
+#>     beta_hat.1 beta_hat.2 beta_hat.3 beta_hat.4 beta_hat.5 beta_hat.6
+#> [1]  -2.872828  -1.203555  -1.779489  -2.882016   -2.92284  -2.568237
 #>     beta_hat.7 beta_hat.8 beta_hat.9 beta_hat.10
-#> [1]   1.057232   1.597994 -0.4872265  -0.7995303
+#> [1]  -1.980054   1.601539  -2.032117   0.8286952
 #> 
-#> sigma^2_hat: [1] 33.94505
+#> sigma^2_hat: [1] 36.76437
 #> 
 #> delta_lb(beta_hat): [1] 0
 #> 
@@ -202,11 +201,11 @@ print(learner$model)
 #> 
 #> $mlist$high
 #>      am    carb     cyl    disp    drat    gear      hp    qsec      vs      wt 
-#>   1.000   8.000   8.000 472.000   4.930   5.000 335.000  20.220   1.000   5.424 
+#>   1.000   6.000   8.000 460.000   4.930   5.000 264.000  22.900   1.000   5.424 
 #> 
 #> $mlist$low
 #>     am   carb    cyl   disp   drat   gear     hp   qsec     vs     wt 
-#>  0.000  1.000  4.000 75.700  2.760  3.000 52.000 14.600  0.000  1.513 
+#>  0.000  1.000  4.000 75.700  3.000  3.000 52.000 14.500  0.000  1.513 
 #> 
 #> 
 
@@ -216,5 +215,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#>   11.695 
+#> 34.54486 
 ```

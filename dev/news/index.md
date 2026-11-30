@@ -46,6 +46,10 @@
   `disp_dof_correction` parameters of
   [`lme4::glmerControl()`](https://rdrr.io/pkg/lme4/man/lmerControl.html),
   which are available from lme4 2.1.0 on.
+- [`list_mlr3learners()`](https://mlr3extralearners.mlr-org.com/dev/reference/list_mlr3learners.md):
+  filtering by `required_packages` now returns all learners that require
+  any of the given packages, instead of no learners at all
+  ([\#627](https://github.com/mlr-org/mlr3extralearners/issues/627)).
 - `regr.botorch_fullybayesian`, `regr.botorch_mixedsingletaskgp`, and
   `regr.botorch_singletaskgp`: fixed segfaults during training and
   prediction when R uses a recent OpenBLAS (e.g. on Ubuntu 26.04), whose
@@ -84,6 +88,15 @@
   and enabling prediction with one observation or time point from the
   upstream package (and so no need to handle this on the `mlr3` side).
 - Use `mlr3cmprsk` version `0.0.6`.
+- `cmprsk.coxboost` and `cmprsk.rfsrc` now return the time points of the
+  predicted cumulative incidence functions per cause, as required by
+  `mlr3cmprsk` (\>= 0.0.9). `cmprsk.coxboost` stores each cause’s CIF at
+  that cause’s unique training event times unless the `times` parameter
+  is set.
+- `surv.nelson`: fixed training failing with `mlr3misc` (\>= 0.24.0),
+  whose
+  [`formulate()`](https://mlr3misc.mlr-org.com/reference/formulate.html)
+  no longer accepts a numeric right-hand side.
 
 ## mlr3extralearners 1.7.0
 
