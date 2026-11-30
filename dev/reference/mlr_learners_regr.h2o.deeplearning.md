@@ -221,29 +221,29 @@ print(learner$model)
 #> ==============
 #> 
 #> H2ORegressionModel: deeplearning
-#> Model ID:  DeepLearning_model_R_1794846089553_109 
+#> Model ID:  DeepLearning_model_R_1796042404612_109 
 #> Status of Neuron Layers: predicting mpg, regression, gaussian distribution, Quadratic loss, 42,601 weights/biases, 508.1 KB, 210 training samples, mini-batch size 1
 #>   layer units      type dropout       l1       l2 mean_rate rate_rms momentum
 #> 1     1    10     Input  0.00 %       NA       NA        NA       NA       NA
-#> 2     2   200 Rectifier  0.00 % 0.000000 0.000000  0.006130 0.005520 0.000000
-#> 3     3   200 Rectifier  0.00 % 0.000000 0.000000  0.011543 0.029005 0.000000
-#> 4     4     1    Linear      NA 0.000000 0.000000  0.000286 0.000430 0.000000
+#> 2     2   200 Rectifier  0.00 % 0.000000 0.000000  0.004831 0.003030 0.000000
+#> 3     3   200 Rectifier  0.00 % 0.000000 0.000000  0.023104 0.079411 0.000000
+#> 4     4     1    Linear      NA 0.000000 0.000000  0.005473 0.069540 0.000000
 #>   mean_weight weight_rms mean_bias bias_rms
 #> 1          NA         NA        NA       NA
-#> 2   -0.000128   0.099994  0.497313 0.004832
-#> 3   -0.000275   0.069416  0.999117 0.004230
-#> 4    0.008476   0.100494 -0.001323 0.000000
+#> 2   -0.002211   0.097574  0.490545 0.007721
+#> 3   -0.001678   0.069449  0.995476 0.005117
+#> 4    0.004789   0.093522  0.000183 0.000000
 #> 
 #> 
 #> H2ORegressionMetrics: deeplearning
 #> ** Reported on training data. **
 #> ** Metrics reported on full training frame **
 #> 
-#> MSE:  9.178187
-#> RMSE:  3.029552
-#> MAE:  2.23692
-#> RMSLE:  0.1147888
-#> Mean Residual Deviance :  9.178187
+#> MSE:  18.54627
+#> RMSE:  4.306538
+#> MAE:  3.961424
+#> RMSLE:  0.2228633
+#> Mean Residual Deviance :  18.54627
 #> 
 #> 
 #> 
@@ -260,5 +260,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 7.014908 
+#> 16.98483 
 ```

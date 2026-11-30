@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="LiblineaR Classification Learner — mlr_learners_classif.liblinear"><meta name="description" content="L2 regularized support vector classification.
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="LiblineaR Classification Learner — mlr_learners_classif.liblinear"><meta name="description" content="L2 regularized support vector classification.
 Calls LiblineaR::LiblineaR() from LiblineaR."><meta property="og:description" content="L2 regularized support vector classification.
 Calls LiblineaR::LiblineaR() from LiblineaR."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -201,26 +201,26 @@ The default <code>epsilon</code> value depends on the <code>type</code> paramete
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $W</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             V1       V10       V11       V12        V13        V14       V15</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.276306 -1.197679 -1.534822 -1.126417 -0.6425394 -0.1063932 0.3086804</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            V16       V17       V18         V19         V2        V20        V21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 0.6909389 0.4601434 0.4521437 -0.07991936 -0.2919564 -0.3486287 -0.4156599</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             V22       V23        V24       V25       V26      V27        V28</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.2334801 -0.174767 -0.1559408 0.3244742 0.3662558 0.131722 -0.5239601</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             V29         V3       V30      V31       V32        V33       V34</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.1658064 -0.2688684 0.2583574 1.117759 0.2609187 -0.0145205 0.3973105</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            V35       V36      V37         V38        V39        V4       V40</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 0.4246869 0.8038567 0.655549 -0.02729241 -0.4438935 -0.580885 0.2230173</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             V41        V42        V43        V44       V45       V46        V47</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.1593815 -0.5210002 -0.7632135 -0.6531086 -1.179335 -1.055672 -0.6462293</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             V48        V49         V5         V50        V51         V52</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.6600308 -0.4821921 -0.5768161 -0.03181348 -0.1325864 -0.05801775</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>              V53         V54        V55        V56        V57         V58</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.03557613 -0.02647205 0.01022711 0.01334149 0.01054639 -0.02660026</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>              V59         V6         V60         V7         V8         V9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.05077333 -0.2124855 -0.03795819 0.02650028 -0.1682564 -0.8709506</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           Bias</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 0.9392379</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              V1        V10        V11       V12        V13         V14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.1381657 -0.7800903 -0.9591261 -0.790854 -0.3687309 -0.06368359</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            V15       V16       V17       V18       V19        V2        V20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 0.3448548 0.4811817 0.4105019 0.2342443 0.0608919 -0.192167 -0.2140268</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             V21        V22        V23        V24        V25       V26       V27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.4927024 -0.2553713 -0.1545605 -0.2770328 0.08963744 0.5720406 0.2821605</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             V28        V29         V3         V30      V31         V32</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.5137868 -0.4548186 -0.1009904 -0.04020218 1.153168 -0.09879067</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             V33       V34       V35      V36       V37        V38        V39</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] 0.06312204 0.3435465 0.4787845 1.236907 0.6511697 -0.5350764 -0.5409456</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              V4       V40        V41        V42       V43       V44       V45</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.3994443 0.5072354 -0.1450451 -0.6051751 -0.684514 -0.803834 -1.284418</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            V46        V47        V48        V49         V5       V50        V51</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -1.074432 -0.6414961 -0.6011702 -0.4076917 -0.3669337 -0.054312 -0.1181013</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              V52         V53         V54         V55         V56        V57</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.07741339 -0.03917452 -0.05999579 -0.02497072 -0.02401601 0.01055407</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              V58         V59         V6         V60        V7         V8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.04535565 -0.04332181 0.01554422 -0.02400385 0.1419562 0.03656126</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>              V9      Bias</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1,] -0.6634881 0.6448264</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Bias</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
@@ -242,7 +242,7 @@ The default <code>epsilon</code> value depends on the <code>type</code> paramete
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2753623 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   0.173913 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

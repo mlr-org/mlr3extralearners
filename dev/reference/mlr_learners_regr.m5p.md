@@ -235,28 +235,16 @@ learner$train(task, row_ids = ids$train)
 print(learner$model)
 #> M5 pruned model tree:
 #> (using smoothed linear models)
-#> 
-#> hp <= 80.5 : LM1 (5/34.959%)
-#> hp >  80.5 : LM2 (16/16.124%)
+#> LM1 (21/39.326%)
 #> 
 #> LM num: 1
 #> mpg = 
-#>  -0.015 * disp 
-#>  - 0.0163 * hp 
-#>  + 0.524 * qsec 
-#>  - 4.4034 * wt 
-#>  + 29.9023
+#>  2.1362 * am 
+#>  - 1.0187 * carb 
+#>  - 0.0262 * disp 
+#>  + 27.578
 #> 
-#> LM num: 2
-#> mpg = 
-#>  0.0061 * disp 
-#>  - 0.9004 * drat 
-#>  - 0.0173 * hp 
-#>  + 0.5348 * qsec 
-#>  - 4.8142 * wt 
-#>  + 30.1645
-#> 
-#> Number of Rules : 2
+#> Number of Rules : 1
 
 
 # Make predictions for the test rows
@@ -265,5 +253,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 8.706483 
+#> 12.29015 
 ```

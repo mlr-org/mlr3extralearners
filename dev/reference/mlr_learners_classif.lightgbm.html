@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Classification LightGBM Learner — mlr_learners_classif.lightgbm"><meta name="description" content="Gradient boosting algorithm.
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Classification LightGBM Learner — mlr_learners_classif.lightgbm"><meta name="description" content="Gradient boosting algorithm.
 Calls lightgbm::lightgbm() from lightgbm.
 The list of parameters can be found here
 and in the documentation of lightgbm::lgb.train()."><meta property="og:description" content="Gradient boosting algorithm.
@@ -263,24 +263,26 @@ If early stopping is not activated, no best iteration is tracked and this is an 
 <span class="r-out co"><span class="r-pr">#&gt;</span> Objective: binary</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Fitted to dataset with 60 columns</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V12          V45          V27          V36          V11          V43 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.1058165920 0.0900012060 0.0667016623 0.0543690951 0.0535844152 0.0508551334 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V10          V37          V31           V9          V20          V51 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0435624188 0.0362903341 0.0362561167 0.0362033993 0.0352173461 0.0333578952 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V16          V17          V57          V52          V47          V49 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0281812919 0.0269141476 0.0240592965 0.0224029309 0.0211539207 0.0208894091 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V5          V23          V55          V48          V26          V28 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0206000536 0.0187968952 0.0174296476 0.0156409750 0.0118050296 0.0110216810 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V21          V44           V1          V13          V58           V4 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0101703778 0.0098204961 0.0093231127 0.0091261726 0.0073948643 0.0071087132 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V8          V38          V40          V22          V14          V59 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0066786255 0.0061973199 0.0056951679 0.0048920325 0.0048585499 0.0047286753 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V33          V32          V46          V19          V42          V41 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0043900373 0.0039434628 0.0035997884 0.0029344943 0.0023112632 0.0021644807 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V6          V15          V25          V60          V24          V39 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0020609498 0.0019688129 0.0019310699 0.0018988377 0.0018125721 0.0015831131 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V18          V34           V3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0013499458 0.0005611313 0.0003850405 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V11          V21          V12          V59          V45          V27 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.1967776828 0.0709069316 0.0667863863 0.0588599832 0.0425745713 0.0403291981 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V49          V16          V36          V37          V17          V23 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0361000106 0.0349130830 0.0336826146 0.0324285762 0.0322020675 0.0318920849 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V48          V51          V31          V33          V43          V54 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0301440673 0.0276544894 0.0251523781 0.0248200443 0.0211686760 0.0203056190 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V57          V10          V18          V15          V28          V25 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0183160914 0.0177377289 0.0163469890 0.0131827256 0.0110983907 0.0100507781 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V4          V47          V58          V46          V19          V13 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0098175690 0.0087696992 0.0086024548 0.0074125474 0.0070022848 0.0049820248 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V22          V44           V2           V6          V14          V52 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0048268308 0.0042790720 0.0035328094 0.0028003476 0.0026860360 0.0022609740 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V42          V60           V3           V5          V55          V41 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0020970663 0.0020428416 0.0017218824 0.0016141959 0.0014708805 0.0013854272 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V53           V1          V26          V20           V9          V50 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0012850362 0.0010885021 0.0010620809 0.0009605623 0.0008357003 0.0007932363 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V32          V56           V8           V7          V34          V39 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0006352949 0.0006116594 0.0005528017 0.0003376537 0.0003162466 0.0002253442 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V29          V24          V35 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.0002135105 0.0002038821 0.0001423773 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -288,7 +290,7 @@ If early stopping is not activated, no best iteration is tracked and this is an 
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.07246377 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1304348 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

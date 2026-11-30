@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Random Forest Competing Risks Learner — mlr_learners_cmprsk.rfsrc"><meta name="description" content="Random survival forests for competing risks.
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Random Forest Competing Risks Learner — mlr_learners_cmprsk.rfsrc"><meta name="description" content="Random survival forests for competing risks.
 Calls randomForestSRC::rfsrc() from randomForestSRC."><meta property="og:description" content="Random survival forests for competing risks.
 Calls randomForestSRC::rfsrc() from randomForestSRC."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -272,7 +272,7 @@ average across causes.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                     Number of events: 1=12, 2=74</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                      Number of trees: 500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Forest terminal node size: 15</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        Average no. of terminal nodes: 8.71</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        Average no. of terminal nodes: 8.608</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> No. of variables tried at each split: 5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               Total no. of variables: 17</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        Resampling used to grow trees: swor</span>
@@ -281,36 +281,34 @@ average across causes.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               Family: surv-CR</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                       Splitting rule: logrankCR *random*</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        Number of random split points: 10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    (OOB) Requested performance error: 0.33312061, 0.27502001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    (OOB) Requested performance error: 0.18113965, 0.20944402</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span>cause <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="co"># VIMP for cause = 1</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          bili       protime           age         edema           ast </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2214462098  0.0718587197  0.0534207781  0.0348752815  0.0331566984 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       ascites      platelet       albumin          chol         stage </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0290946668  0.0212599943  0.0205619033  0.0205062373  0.0179948371 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      alk.phos           trt       spiders           sex        hepato </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0092968897  0.0007523049 -0.0011417163 -0.0018484584 -0.0025826348 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          trig        copper </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.0082693252 -0.0200068387 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         bili        edema          age      protime        stage       copper </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.394378492  0.107410551  0.086716085  0.055721022  0.030303546  0.026866619 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         chol     platelet      albumin      ascites     alk.phos       hepato </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.021570609  0.015573346  0.015142556  0.012737333  0.009765453  0.005734062 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          ast          trt          sex      spiders         trig </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.005000555  0.002569542  0.001925398  0.001202372 -0.002197323 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span>cause <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="co"># VIMP for cause = 2</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          bili         edema        copper       ascites       protime </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1602193721  0.0662193173  0.0528342461  0.0498676730  0.0416874799 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       albumin      alk.phos           age         stage          trig </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0381480952  0.0169716479  0.0150429111  0.0149846068  0.0141943216 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           ast          chol      platelet        hepato           sex </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0119628397  0.0114677750  0.0101821625  0.0043425351  0.0006022570 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       spiders           trt </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.0007339571 -0.0008571750 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          bili         edema        copper       ascites           age </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2412524600  0.0863935232  0.0561809923  0.0496531807  0.0367655726 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       albumin       protime           ast      alk.phos       spiders </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0341096557  0.0293012982  0.0283211758  0.0212702161  0.0113437263 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          trig        hepato      platelet          chol         stage </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0104793694  0.0094952953  0.0060902811  0.0052912120  0.0043471464 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           sex           trt </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -0.0005839401 -0.0006076841 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">oob_error</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="co"># weighted-mean across causes</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2831271</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2054946</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in check_prediction_data.PredictionDataCompRisks(pdata, train_task = task):</span> Assertion on 'times' failed: Must be of type 'list', not 'NULL'.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cmprsk.ibs </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1092398 </span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'predictions' not found</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

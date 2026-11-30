@@ -241,21 +241,21 @@ learner$train(task, row_ids = ids$train)
 print(learner$model)
 #> cause '1':
 #> 10 boosting steps resulting in 3 non-zero coefficients  
-#> partial log-likelihood: -50.21626 
+#> partial log-likelihood: -54.232 
 #> 
 #> cause '2':
-#> 10 boosting steps resulting in 6 non-zero coefficients  
-#> partial log-likelihood: -287.8103 
+#> 10 boosting steps resulting in 7 non-zero coefficients  
+#> partial log-likelihood: -294.2535 
 print(learner$selected_features(cause = 1)) # for cause = 1
-#> [1] "age"    "chol"   "copper"
+#> [1] "age"     "chol"    "albumin"
 print(learner$selected_features(cause = 2)) # for cause = 2
-#> [1] "age"      "copper"   "platelet" "albumin"  "bili"     "protime" 
+#> [1] "age"      "copper"   "platelet" "albumin"  "ast"      "bili"     "protime" 
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
+#> Error in check_prediction_data.PredictionDataCompRisks(pdata, train_task = task): Assertion on 'times' failed: Must be of type 'list', not 'NULL'.
 
 # Score the predictions
 predictions$score()
-#> cmprsk.ibs 
-#>  0.1101848 
+#> Error: object 'predictions' not found
 ```

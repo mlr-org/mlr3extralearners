@@ -170,16 +170,16 @@ print(learner$model)
 #> rda(formula = formula, data = data)
 #> 
 #> Regularization parameters: 
-#>     gamma    lambda 
-#> 0.1916191 0.5228977 
+#>       gamma      lambda 
+#> 0.004459989 0.087307328 
 #> 
 #> Prior probabilities of groups: 
 #>         M         R 
 #> 0.5179856 0.4820144 
 #> 
 #> Misclassification rate: 
-#>        apparent: 2.878 %
-#> cross-validated: 15.031 %
+#>        apparent: 0 %
+#> cross-validated: 15.632 %
 
 
 # Make predictions for the test rows
@@ -188,5 +188,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2028986 
+#>  0.2753623 
 ```

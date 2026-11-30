@@ -168,19 +168,19 @@ ids = partition(task)
 
 # Train the learner on the training ids
 learner$train(task, row_ids = ids$train)
+#> Error in formulate(lhs, rhs %??% ".", env = getNamespace("survival")): Assertion on 'rhs' failed: Must be of type 'character' (or 'NULL'), not 'double'.
 
 print(learner$model)
-#> Call: survfit(formula = task$formula(1), data = task$data())
-#> 
-#>        n events median 0.95LCL 0.95UCL
-#> [1,] 670    217     NA      NA      NA
+#> NULL
 
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
+#> Error: 
+#> ✖ Cannot predict, Learner 'surv.nelson' has not been trained yet
+#> → Class: Mlr3ErrorInput
 
 # Score the predictions
 predictions$score()
-#> surv.cindex 
-#>         0.5 
+#> Error: object 'predictions' not found
 ```

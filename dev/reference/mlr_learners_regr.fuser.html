@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fused Lasso Regression Learner — mlr_learners_regr.fuser"><meta name="description" content="Fused lasso regression over subsets of the data.
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fused Lasso Regression Learner — mlr_learners_regr.fuser"><meta name="description" content="Fused lasso regression over subsets of the data.
 One linear model is fitted per subset, and an L2 fusion penalty shares information between the coefficients
 of the subsets.
 Calls fuser::generateBlockDiagonalMatrices() and fuser::fusedL2DescentGLMNet() from fuser."><meta property="og:description" content="Fused lasso regression over subsets of the data.
@@ -229,16 +229,16 @@ because the upstream function discards it.</p></li>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Coefficients per subset</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                4            6            8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am    0.00000000 0.0000000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb  0.00000000 0.0001510647  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp -0.11387939 0.0275634833  0.025189929</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat  1.03866713 0.0000000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear  2.26869321 0.0000000000  0.007098440</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp    0.04200876 0.0476166980 -0.003498424</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec  1.16357465 0.5234958624  0.504856718</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs    0.00000000 0.0000000000  0.000000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt    0.00000000 0.0000000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                4          6            8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am    0.00000000 0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb  0.00000000 0.00000000 -0.001988851</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp -0.10079274 0.03030663 -0.018659644</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat  1.12991126 0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear  2.60021991 0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp   -0.05319773 0.11837846  0.011914847</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec  1.34521080 0.00000000  1.119462756</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs    0.00000000 0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt    0.00000000 0.00000000  0.000000000</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -246,7 +246,7 @@ because the upstream function discards it.</p></li>
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> regr.mse </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 24.68943 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12.31565 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

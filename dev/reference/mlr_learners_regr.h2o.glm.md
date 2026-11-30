@@ -214,43 +214,43 @@ print(learner$model)
 #> ==============
 #> 
 #> H2ORegressionModel: glm
-#> Model ID:  GLM_model_R_1794846089553_111 
+#> Model ID:  GLM_model_R_1796042404612_111 
 #> GLM Model: summary
 #>     family     link                              regularization
-#> 1 gaussian identity Elastic Net (alpha = 0.5, lambda = 0.9809 )
+#> 1 gaussian identity Elastic Net (alpha = 0.5, lambda = 1.0951 )
 #>   number_of_predictors_total number_of_active_predictors number_of_iterations
 #> 1                         10                           9                    1
 #>     training_frame
-#> 1 data_sid_883e_31
+#> 1 data_sid_bd1a_31
 #> 
 #> Coefficients: glm coefficients
 #>        names coefficients standardized_coefficients
-#> 1  Intercept    24.391581                 19.061905
-#> 2         am     1.276816                  0.616761
-#> 3       carb    -0.332278                 -0.575522
-#> 4        cyl    -0.435712                 -0.724108
-#> 5       disp    -0.007339                 -0.870470
-#> 6       drat     0.791283                  0.368899
+#> 1  Intercept    25.724947                 19.266667
+#> 2         am     1.208853                  0.601541
+#> 3       carb    -0.379565                 -0.653239
+#> 4        cyl    -0.500490                 -0.889959
+#> 5       disp    -0.006773                 -0.879804
+#> 6       drat     0.813308                  0.433643
 #> 7       gear     0.000000                  0.000000
-#> 8         hp    -0.009065                 -0.676254
-#> 9       qsec     0.172731                  0.302971
-#> 10        vs     0.377434                  0.191394
-#> 11        wt    -1.406977                 -1.235197
+#> 8         hp    -0.009838                 -0.760364
+#> 9       qsec     0.079984                  0.160886
+#> 10        vs     1.081297                  0.538068
+#> 11        wt    -1.147734                 -1.160920
 #> 
 #> H2ORegressionMetrics: glm
 #> ** Reported on training data. **
 #> 
-#> MSE:  6.174794
-#> RMSE:  2.484913
-#> MAE:  1.878217
-#> RMSLE:  0.1039912
-#> Mean Residual Deviance :  6.174794
-#> R^2 :  0.8199793
-#> Null Deviance :720.3096
+#> MSE:  6.428082
+#> RMSE:  2.535366
+#> MAE:  1.958465
+#> RMSLE:  0.1144301
+#> Mean Residual Deviance :  6.428082
+#> R^2 :  0.8455578
+#> Null Deviance :874.0467
 #> Null D.o.F. :20
-#> Residual Deviance :129.6707
+#> Residual Deviance :134.9897
 #> Residual D.o.F. :11
-#> AIC :119.8254
+#> AIC :120.6696
 #> 
 #> 
 #> 
@@ -263,5 +263,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 5.928097 
+#>  5.45085 
 ```

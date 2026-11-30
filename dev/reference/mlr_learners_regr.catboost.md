@@ -312,10 +312,10 @@ print(learner$model)
 #> Loss function: RMSE
 #> Fit to 10 feature(s)
 print(learner$importance())
-#>      carb        hp      drat       cyl      disp        wt      qsec      gear 
-#> 21.290300 16.273792 12.423839 11.404992 11.383737 10.983627  5.889462  4.737550 
+#>       cyl      carb        hp        wt      disp      drat      qsec      gear 
+#> 15.511802 14.875860 14.831149 13.030512 11.154512  9.666349  6.732877  6.016557 
 #>        vs        am 
-#>  4.390655  1.222047 
+#>  4.837076  3.343306 
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
@@ -323,5 +323,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 25.02928 
+#> 8.142168 
 ```

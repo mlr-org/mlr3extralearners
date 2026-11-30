@@ -388,9 +388,9 @@ learner$train(task, row_ids = ids$train)
 #> [GPBoost] [Info] GPBoost is using 1 OpenMP thread by default for parallel computations. Run gpb.tune.num.threads() to benchmark different numbers of threads and to select a tuned default for this session. For the best performance, try different values of 'num_parallel_threads' on the 'GPModel' you are using.
 
 print(learner$importance())
-#>         wt       qsec         hp         am       drat       carb        cyl 
-#> 0.44762336 0.29047979 0.13373227 0.10172602 0.02643857 0.00000000 0.00000000 
-#>       disp       gear         vs 
+#>         am       qsec       carb       drat        cyl       disp       gear 
+#> 0.38842687 0.28094432 0.26968889 0.06093992 0.00000000 0.00000000 0.00000000 
+#>         hp         vs         wt 
 #> 0.00000000 0.00000000 0.00000000 
 
 # Make predictions for the test rows
@@ -399,5 +399,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#>  5.90886 
+#> 12.35716 
 ```

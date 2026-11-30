@@ -293,7 +293,7 @@ print(learner$model)
 #>                     Number of events: 1=12, 2=74
 #>                      Number of trees: 500
 #>            Forest terminal node size: 15
-#>        Average no. of terminal nodes: 8.71
+#>        Average no. of terminal nodes: 8.608
 #> No. of variables tried at each split: 5
 #>               Total no. of variables: 17
 #>        Resampling used to grow trees: swor
@@ -302,34 +302,32 @@ print(learner$model)
 #>                               Family: surv-CR
 #>                       Splitting rule: logrankCR *random*
 #>        Number of random split points: 10
-#>    (OOB) Requested performance error: 0.33312061, 0.27502001
+#>    (OOB) Requested performance error: 0.18113965, 0.20944402
 #> 
 print(learner$importance(cause = 1)) # VIMP for cause = 1
-#>          bili       protime           age         edema           ast 
-#>  0.2214462098  0.0718587197  0.0534207781  0.0348752815  0.0331566984 
-#>       ascites      platelet       albumin          chol         stage 
-#>  0.0290946668  0.0212599943  0.0205619033  0.0205062373  0.0179948371 
-#>      alk.phos           trt       spiders           sex        hepato 
-#>  0.0092968897  0.0007523049 -0.0011417163 -0.0018484584 -0.0025826348 
-#>          trig        copper 
-#> -0.0082693252 -0.0200068387 
+#>         bili        edema          age      protime        stage       copper 
+#>  0.394378492  0.107410551  0.086716085  0.055721022  0.030303546  0.026866619 
+#>         chol     platelet      albumin      ascites     alk.phos       hepato 
+#>  0.021570609  0.015573346  0.015142556  0.012737333  0.009765453  0.005734062 
+#>          ast          trt          sex      spiders         trig 
+#>  0.005000555  0.002569542  0.001925398  0.001202372 -0.002197323 
 print(learner$importance(cause = 2)) # VIMP for cause = 2
-#>          bili         edema        copper       ascites       protime 
-#>  0.1602193721  0.0662193173  0.0528342461  0.0498676730  0.0416874799 
-#>       albumin      alk.phos           age         stage          trig 
-#>  0.0381480952  0.0169716479  0.0150429111  0.0149846068  0.0141943216 
-#>           ast          chol      platelet        hepato           sex 
-#>  0.0119628397  0.0114677750  0.0101821625  0.0043425351  0.0006022570 
-#>       spiders           trt 
-#> -0.0007339571 -0.0008571750 
+#>          bili         edema        copper       ascites           age 
+#>  0.2412524600  0.0863935232  0.0561809923  0.0496531807  0.0367655726 
+#>       albumin       protime           ast      alk.phos       spiders 
+#>  0.0341096557  0.0293012982  0.0283211758  0.0212702161  0.0113437263 
+#>          trig        hepato      platelet          chol         stage 
+#>  0.0104793694  0.0094952953  0.0060902811  0.0052912120  0.0043471464 
+#>           sex           trt 
+#> -0.0005839401 -0.0006076841 
 print(learner$oob_error()) # weighted-mean across causes
-#> [1] 0.2831271
+#> [1] 0.2054946
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
+#> Error in check_prediction_data.PredictionDataCompRisks(pdata, train_task = task): Assertion on 'times' failed: Must be of type 'list', not 'NULL'.
 
 # Score the predictions
 predictions$score()
-#> cmprsk.ibs 
-#>  0.1092398 
+#> Error: object 'predictions' not found
 ```

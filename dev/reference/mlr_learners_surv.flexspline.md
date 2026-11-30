@@ -2,7 +2,7 @@
 
 Flexible survival regression using the Royston/Parmar spline model.
 Calls
-[`flexsurv::flexsurvspline()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvspline.md)
+[`flexsurv::flexsurvspline()`](https://chjackson.github.io/flexsurv/reference/flexsurvspline.html)
 from [flexsurv](https://CRAN.R-project.org/package=flexsurv).
 
 ## Dictionary

@@ -239,12 +239,11 @@ print(learner$model)
 #> 
 #> mpg =
 #> 
-#>       3.27   * drat +
-#>       0.0315 * hp +
-#>       3.8691 * qsec +
-#>      -6.6091 * vs +
-#>      -6.4676 * wt +
-#>     -41.2584
+#>      -3.5496 * carb +
+#>       5.1265 * drat +
+#>       5.7228 * gear +
+#>      -3.5729 * vs +
+#>      -6.9937
 
 
 # Make predictions for the test rows
@@ -253,5 +252,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 32.21772 
+#> 34.98103 
 ```

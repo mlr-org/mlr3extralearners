@@ -39,6 +39,9 @@
 - Registering a learner whose id or class name is already in use now
   throws an error instead of silently overwriting the existing learner
   ([\#614](https://github.com/mlr-org/mlr3extralearners/issues/614)).
+- `classif.C50`: added the `strip_time_stamps` parameter of
+  [`C50::C5.0Control()`](https://topepo.github.io/C5.0/reference/C5.0Control.html),
+  which is available from C50 1.0.1 on.
 - `classif.glmer`: added the `disp_method`, `maxPhiIter`, and
   `disp_dof_correction` parameters of
   [`lme4::glmerControl()`](https://rdrr.io/pkg/lme4/man/lmerControl.html),

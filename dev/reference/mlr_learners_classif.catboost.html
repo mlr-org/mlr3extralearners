@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Gradient Boosted Decision Trees Classification Learner — mlr_learners_classif.catboost"><meta name="description" content="Gradient boosting algorithm that also supports categorical data.
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Gradient Boosted Decision Trees Classification Learner — mlr_learners_classif.catboost"><meta name="description" content="Gradient boosting algorithm that also supports categorical data.
 Calls catboost::catboost.train() from package 'catboost'."><meta property="og:description" content="Gradient boosting algorithm that also supports categorical data.
 Calls catboost::catboost.train() from package 'catboost'."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -262,23 +262,23 @@ setting <code>type = "FeatureImportance"</code>, returned for 'all'.</p><div cla
 <span class="r-out co"><span class="r-pr">#&gt;</span> Loss function: Logloss</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Fit to 60 feature(s)</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V12        V11        V21         V9        V27        V48        V31 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15.5750270 12.1010576  7.5517184  7.0826648  5.6079308  5.4199118  4.9286268 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V7        V49        V36        V35        V39        V33        V51 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.2260247  3.7650692  2.8858410  2.2414991  2.2209779  1.8267670  1.8225796 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V26        V57        V53        V17        V19        V55        V52 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.6950678  1.6540972  1.5869826  1.4412163  1.4334763  1.3018154  1.2821398 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V45        V46        V56         V1        V24        V54        V34 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.2643876  1.2443907  1.1739524  1.0849639  0.9960065  0.9499792  0.8576653 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V50        V13         V5        V10         V6         V4        V28 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.7730685  0.7688448  0.6480482  0.6178334  0.5657463  0.5590972  0.4712427 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V40        V14        V15        V16        V18         V2        V20 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.3742823  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V22        V23        V25        V29         V3        V30        V32 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V11        V31        V27        V48        V18        V37        V10 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11.1012700  8.9531406  6.4665841  5.6066987  5.1510756  4.5963778  4.5449094 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V17        V44         V9        V26        V50         V7        V28 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.2832158  3.7031485  3.6355719  3.4487891  3.2031334  3.0890000  2.7231203 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V5        V20        V21        V40        V34        V55        V49 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.5155478  2.3382475  2.2232554  2.0546382  1.9957376  1.7565210  1.7362754 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V12        V30        V56        V52        V60        V14        V29 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.7307805  1.6524516  1.4122612  1.0819185  0.8248386  0.8082995  0.7732640 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V4        V54        V45        V35        V57        V58        V38 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.7511901  0.7379099  0.7366973  0.6953460  0.6822302  0.6724832  0.5436986 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V24        V39        V23        V19         V1        V13        V15 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.5171644  0.4519982  0.4203312  0.2239152  0.1569636  0.0000000  0.0000000 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V16         V2        V22        V25         V3        V32        V33 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V37        V38        V41        V42        V43        V44        V47 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V36        V41        V42        V43        V46        V47        V51 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V58        V59        V60         V8 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V53        V59         V6         V8 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
@@ -287,7 +287,7 @@ setting <code>type = "FeatureImportance"</code>, returned for 'all'.</p><div cla
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2173913 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1449275 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -26,24 +26,25 @@ instantiated via
 
 ## Parameters
 
-|                 |         |                  |             |                       |
-|-----------------|---------|------------------|-------------|-----------------------|
-| Id              | Type    | Default          | Levels      | Range                 |
-| trials          | integer | 1                |             | \\\[1, \infty)\\      |
-| rules           | logical | FALSE            | TRUE, FALSE | \-                    |
-| costs           | untyped | NULL             |             | \-                    |
-| subset          | logical | TRUE             | TRUE, FALSE | \-                    |
-| bands           | integer | \-               |             | \\\[0, 1000\]\\       |
-| winnow          | logical | FALSE            | TRUE, FALSE | \-                    |
-| noGlobalPruning | logical | FALSE            | TRUE, FALSE | \-                    |
-| CF              | numeric | 0.25             |             | \\\[0, 1\]\\          |
-| minCases        | integer | 2                |             | \\\[0, \infty)\\      |
-| fuzzyThreshold  | logical | FALSE            | TRUE, FALSE | \-                    |
-| sample          | numeric | 0                |             | \\\[0, 0.999\]\\      |
-| seed            | integer | \-               |             | \\(-\infty, \infty)\\ |
-| earlyStopping   | logical | TRUE             | TRUE, FALSE | \-                    |
-| label           | untyped | "outcome"        |             | \-                    |
-| na.action       | untyped | "stats::na.pass" |             | \-                    |
+|                   |         |                  |             |                       |
+|-------------------|---------|------------------|-------------|-----------------------|
+| Id                | Type    | Default          | Levels      | Range                 |
+| trials            | integer | 1                |             | \\\[1, \infty)\\      |
+| rules             | logical | FALSE            | TRUE, FALSE | \-                    |
+| costs             | untyped | NULL             |             | \-                    |
+| subset            | logical | TRUE             | TRUE, FALSE | \-                    |
+| bands             | integer | \-               |             | \\\[0, 1000\]\\       |
+| winnow            | logical | FALSE            | TRUE, FALSE | \-                    |
+| noGlobalPruning   | logical | FALSE            | TRUE, FALSE | \-                    |
+| CF                | numeric | 0.25             |             | \\\[0, 1\]\\          |
+| minCases          | integer | 2                |             | \\\[0, \infty)\\      |
+| fuzzyThreshold    | logical | FALSE            | TRUE, FALSE | \-                    |
+| sample            | numeric | 0                |             | \\\[0, 0.999\]\\      |
+| seed              | integer | \-               |             | \\(-\infty, \infty)\\ |
+| earlyStopping     | logical | TRUE             | TRUE, FALSE | \-                    |
+| label             | untyped | "outcome"        |             | \-                    |
+| strip_time_stamps | logical | TRUE             | TRUE, FALSE | \-                    |
+| na.action         | untyped | "stats::na.pass" |             | \-                    |
 
 ## References
 

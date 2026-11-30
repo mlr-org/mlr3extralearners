@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.4.10/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.4.10/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Classification SimpleLogistic Learner — mlr_learners_classif.simple_logistic"><meta name="description" content="LogitBoost with simple regression functions as base learners.
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Roboto-0.5.0/font.css" rel="stylesheet"><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet"><link href="../deps/Roboto_Slab-0.5.0/font.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Classification SimpleLogistic Learner — mlr_learners_classif.simple_logistic"><meta name="description" content="LogitBoost with simple regression functions as base learners.
 Calls RWeka::make_Weka_classifier() from RWeka."><meta property="og:description" content="LogitBoost with simple regression functions as base learners.
 Calls RWeka::make_Weka_classifier() from RWeka."><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -245,50 +245,30 @@ Additional arguments passed to <code><a href="https://mlr3.mlr-org.com/reference
 <span class="r-out co"><span class="r-pr">#&gt;</span> SimpleLogistic:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Class M :</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -2.46 + </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V11] * 3.1  +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V12] * 1.84 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V16] * -0.79 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V21] * 0.5  +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V22] * 0.97 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V29] * 1.29 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V31] * -1.04 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V36] * -1.26 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V40] * -0.82 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V45] * 1.21 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V46] * 2.76 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V48] * 3.77 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V49] * 3.54 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V5] * 2.59 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V51] * 14.15 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V53] * -20.22 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V54] * 19.83 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V57] * -42.38 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V58] * 26.85 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V8] * -1.73</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -2.75 + </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V11] * 3.54 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V16] * -0.69 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V21] * 1.13 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V27] * 1.29 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V36] * -1.16 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V45] * 2    +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V49] * 9.6  +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V5] * 4.53 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V51] * 20.83 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V8] * -2.92</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Class R :</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2.46 + </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V11] * -3.1 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V12] * -1.84 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V16] * 0.79 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V21] * -0.5 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V22] * -0.97 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V29] * -1.29 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V31] * 1.04 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V36] * 1.26 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V40] * 0.82 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V45] * -1.21 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V46] * -2.76 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V48] * -3.77 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V49] * -3.54 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V5] * -2.59 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V51] * -14.15 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V53] * 20.22 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V54] * -19.83 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V57] * 42.38 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V58] * -26.85 +</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [V8] * 1.73</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2.75 + </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V11] * -3.54 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V16] * 0.69 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V21] * -1.13 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V27] * -1.29 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V36] * 1.16 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V45] * -2 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V49] * -9.6 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V5] * -4.53 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V51] * -20.83 +</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [V8] * 2.92</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
@@ -298,7 +278,7 @@ Additional arguments passed to <code><a href="https://mlr3.mlr-org.com/reference
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2463768 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2898551 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
