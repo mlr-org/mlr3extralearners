@@ -39,7 +39,9 @@ list_mlr3learners = function(select = NULL, filter = NULL) {
       dt = subset(dt, mlr3_package %in% filter$mlr3_package)
     }
     if (!is.null(filter$required_packages)) {
-      dt = subset(dt, required_packages %in% filter$required_packages)
+      dt = subset(dt, map_lgl(
+        dt$required_packages,
+        function(.x) any(filter$required_packages %in% .x)))
     }
     if (!is.null(filter$properties)) {
       dt = subset(dt, map_lgl(
