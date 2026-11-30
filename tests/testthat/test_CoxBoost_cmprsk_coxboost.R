@@ -57,7 +57,7 @@ test_that("cmprsk.coxboost stores CIFs at cause-specific event times", {
   expect_identical(prediction$times, expected_times)
   expect_identical(
     lapply(prediction$cif, dim),
-    lapply(times, function(x) c(1L, length(x)))
+    lapply(expected_times, function(x) c(1L, length(x)))
   )
 })
 
