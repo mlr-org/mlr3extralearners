@@ -46,7 +46,7 @@ LearnerSurvNelson = R6Class("LearnerSurvNelson",
   private = list(
     .train = function(task) {
       pars = self$param_set$get_values(tags = "train")
-      invoke(survival::survfit, formula = task$formula(1), data = task$data(),
+      invoke(survival::survfit, formula = task$formula("1"), data = task$data(),
         .args = pars
       )
     },
