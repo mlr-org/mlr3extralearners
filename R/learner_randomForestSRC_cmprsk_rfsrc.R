@@ -213,21 +213,20 @@ LearnerCompRisksRandomForestSRC = R6Class(
 
       # Extract CIF array: [n_obs x times x causes]
       cif_array = prediction$cif
-      dimnames(cif_array)[[2]] = prediction$time.interest
+      n_causes = dim(cif_array)[3L]
+      causes = as.character(seq_len(n_causes))
 
       # Split CIF array into list of matrices per cause
-      n_causes = dim(cif_array)[3]
-      cif_list = lapply(seq_len(n_causes), function(cause) {
-        mat = cif_array[,, cause]
+      cif_list = set_names(map(seq_len(n_causes), function(cause) {
+        mat = cif_array[, , cause]
         # Ensure that the matrix has the correct dimensions even if there's only one observation
-        if (is.null(dim(mat))) {
-          mat = matrix(mat, nrow = 1, dimnames = list(NULL, prediction$time.interest))
-        }
-        mat
-      })
-      names(cif_list) = seq_len(n_causes)
+        if (is.null(dim(mat))) matrix(mat, nrow = nrow(newdata)) else mat
+      }), causes)
 
-      list(cif = cif_list)
+      # all causes share the same time points
+      times = set_names(rep(list(as.numeric(prediction$time.interest)), n_causes), causes)
+
+      structure(list(cif = cif_list), times = times)
     }
   )
 )

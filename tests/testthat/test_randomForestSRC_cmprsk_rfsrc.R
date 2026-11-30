@@ -34,3 +34,20 @@ test_that("importance/selected/oob_error", {
   expect_number(learner$oob_error(cause = 2))
   expect_error(learner$oob_error(cause = 3), "Invalid cause")
 })
+
+test_that("cmprsk.rfsrc stores CIFs at shared time points", {
+  task = tsk("pbc")
+  learner = lrn("cmprsk.rfsrc", ntree = 20)
+  learner$train(task, row_ids = 1:250)
+
+  prediction = learner$predict(task, row_ids = 251:260)
+  times = as.numeric(learner$model$time.interest)
+  expect_identical(prediction$times, list("1" = times, "2" = times))
+  expect_identical(
+    lapply(prediction$cif, dim),
+    list("1" = c(10L, length(times)), "2" = c(10L, length(times)))
+  )
+
+  prediction = learner$predict(task, row_ids = 251L)
+  expect_identical(lapply(prediction$cif, dim), list("1" = c(1L, length(times)), "2" = c(1L, length(times))))
+})
