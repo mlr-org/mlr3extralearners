@@ -18,6 +18,7 @@
 * New learner `regr.xbart` fitting accelerated Bayesian additive regression trees with `XBART::XBART()` from the GitHub package 'XBART' (#587).
 * Update `CoxBoost` version to 1.5.2 which fixes a prediction CIF bug and enabling prediction with one observation or time point from the upstream package (and so no need to handle this on the `mlr3` side).
 * Use `mlr3cmprsk` version `0.0.6`.
+* `cmprsk.coxboost` and `cmprsk.rfsrc` now return the time points of the predicted cumulative incidence functions per cause, as required by `mlr3cmprsk` (>= 0.0.9). `cmprsk.coxboost` stores each cause's CIF at that cause's unique training event times unless the `times` parameter is set.
 
 # mlr3extralearners 1.7.0
 
