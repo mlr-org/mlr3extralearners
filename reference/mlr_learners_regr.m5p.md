@@ -42,6 +42,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -215,7 +216,7 @@ print(learner)
 #> ── <LearnerRegrM5P> (regr.m5p): M5P ────────────────────────────────────────────
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response]
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -234,24 +235,15 @@ learner$train(task, row_ids = ids$train)
 print(learner$model)
 #> M5 pruned model tree:
 #> (using smoothed linear models)
-#> 
-#> wt <= 2.333 : LM1 (5/33.303%)
-#> wt >  2.333 : LM2 (16/23.31%)
+#> LM1 (21/35.616%)
 #> 
 #> LM num: 1
 #> mpg = 
-#>  -0.0308 * disp 
-#>  - 0.0229 * hp 
-#>  - 2.9565 * wt 
-#>  + 38.3667
+#>  1.1063 * qsec 
+#>  - 5.9108 * wt 
+#>  + 19.1863
 #> 
-#> LM num: 2
-#> mpg = 
-#>  -0.0269 * hp 
-#>  - 3.0967 * wt 
-#>  + 33.5274
-#> 
-#> Number of Rules : 2
+#> Number of Rules : 1
 
 
 # Make predictions for the test rows
@@ -260,5 +252,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 4.173001 
+#> 10.97273 
 ```

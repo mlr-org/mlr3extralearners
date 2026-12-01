@@ -61,6 +61,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -231,7 +232,7 @@ print(learner)
 #> ── <LearnerRegrGaussianProcesses> (regr.gaussian_processes): Gaussian Processes 
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response]
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -255,13 +256,13 @@ print(learner$model)
 #> 
 #> All values shown based on: Normalize training data
 #> 
-#> Average Target Value : 0.39898682877406283
+#> Average Target Value : 0.3717059639389736
 #> Inverted Covariance Matrix:
-#>     Lowest Value = -0.24467532085450636
-#>     Highest Value = 0.8604827616676527
+#>     Lowest Value = -0.2605333979599728
+#>     Highest Value = 0.8644293707453151
 #> Inverted Covariance Matrix * Target-value Vector:
-#>     Lowest Value = -0.167032357781248
-#>     Highest Value = 0.29051858089181054
+#>     Lowest Value = -0.20241944939631915
+#>     Highest Value = 0.3080061983963695
 #>  
 #> 
 
@@ -272,5 +273,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 8.923788 
+#> 7.573892 
 ```

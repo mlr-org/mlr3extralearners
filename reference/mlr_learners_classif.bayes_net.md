@@ -70,6 +70,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -233,7 +234,7 @@ print(learner)
 #> ── <LearnerClassifBayesNet> (classif.bayes_net): Bayes Network ─────────────────
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -268,14 +269,14 @@ print(learner$model)
 #> V19(1): Class 
 #> V2(1): Class 
 #> V20(1): Class 
-#> V21(2): Class 
+#> V21(1): Class 
 #> V22(1): Class 
 #> V23(1): Class 
 #> V24(1): Class 
 #> V25(1): Class 
 #> V26(1): Class 
 #> V27(1): Class 
-#> V28(1): Class 
+#> V28(2): Class 
 #> V29(1): Class 
 #> V3(1): Class 
 #> V30(1): Class 
@@ -287,8 +288,8 @@ print(learner$model)
 #> V36(2): Class 
 #> V37(1): Class 
 #> V38(1): Class 
-#> V39(1): Class 
-#> V4(1): Class 
+#> V39(2): Class 
+#> V4(2): Class 
 #> V40(1): Class 
 #> V41(1): Class 
 #> V42(1): Class 
@@ -296,30 +297,30 @@ print(learner$model)
 #> V44(2): Class 
 #> V45(2): Class 
 #> V46(1): Class 
-#> V47(1): Class 
+#> V47(2): Class 
 #> V48(2): Class 
 #> V49(2): Class 
 #> V5(1): Class 
 #> V50(1): Class 
 #> V51(2): Class 
-#> V52(1): Class 
+#> V52(2): Class 
 #> V53(1): Class 
 #> V54(2): Class 
 #> V55(1): Class 
 #> V56(1): Class 
 #> V57(1): Class 
 #> V58(1): Class 
-#> V59(1): Class 
+#> V59(2): Class 
 #> V6(1): Class 
 #> V60(1): Class 
 #> V7(1): Class 
 #> V8(1): Class 
 #> V9(2): Class 
-#> LogScore Bayes: -1050.809004193043
-#> LogScore BDeu: -1073.1417099292166
-#> LogScore MDL: -1081.5044359001436
-#> LogScore ENTROPY: -1014.8890378028794
-#> LogScore AIC: -1041.8890378028793
+#> LogScore Bayes: -1337.7508263535758
+#> LogScore BDeu: -1368.6730342959702
+#> LogScore MDL: -1381.5885517886225
+#> LogScore ENTROPY: -1290.3007840257048
+#> LogScore AIC: -1327.3007840257048
 #> 
 
 
@@ -329,5 +330,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.1304348 
+#>  0.1884058 
 ```

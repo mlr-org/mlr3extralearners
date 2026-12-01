@@ -209,15 +209,17 @@ print(learner$model)
 #> 
 #> Fitted party:
 #> [1] root
-#> |   [2] V11 <= 0.1786
-#> |   |   [3] V4 <= 0.0505: R (n = 41, err = 4.9%)
-#> |   |   [4] V4 > 0.0505: M (n = 12, err = 25.0%)
-#> |   [5] V11 > 0.1786
-#> |   |   [6] V17 <= 0.5486: M (n = 59, err = 11.9%)
-#> |   |   [7] V17 > 0.5486: R (n = 27, err = 37.0%)
+#> |   [2] V11 <= 0.197
+#> |   |   [3] V1 <= 0.0333: R (n = 48, err = 14.6%)
+#> |   |   [4] V1 > 0.0333: M (n = 7, err = 28.6%)
+#> |   [5] V11 > 0.197
+#> |   |   [6] V17 <= 0.5334
+#> |   |   |   [7] V6 <= 0.1791: M (n = 46, err = 6.5%)
+#> |   |   |   [8] V6 > 0.1791: R (n = 7, err = 42.9%)
+#> |   |   [9] V17 > 0.5334: R (n = 31, err = 48.4%)
 #> 
-#> Number of inner nodes:    3
-#> Number of terminal nodes: 4
+#> Number of inner nodes:    4
+#> Number of terminal nodes: 5
 
 
 # Make predictions for the test rows
@@ -226,5 +228,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.3768116 
+#>  0.3043478 
 ```

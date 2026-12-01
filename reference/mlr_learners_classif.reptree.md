@@ -42,6 +42,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -209,7 +210,7 @@ print(learner)
 #> ── <LearnerClassifREPTree> (classif.reptree): Decision Tree Learner ────────────
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -230,14 +231,20 @@ print(learner$model)
 #> REPTree
 #> ============
 #> 
-#> V11 < 0.17 : R (24/2) [18/4]
-#> V11 >= 0.17
-#> |   V37 < 0.46 : M (48/5) [17/4]
-#> |   V37 >= 0.46
-#> |   |   V45 < 0.26 : R (15/1) [4/1]
-#> |   |   V45 >= 0.26 : M (5/0) [8/0]
+#> V11 < 0.2
+#> |   V52 < 0.02
+#> |   |   V28 < 0.43 : M (2/0) [3/1]
+#> |   |   V28 >= 0.43 : R (36/3) [15/3]
+#> |   V52 >= 0.02 : M (3/0) [3/0]
+#> V11 >= 0.2
+#> |   V37 < 0.23 : M (28/0) [13/5]
+#> |   V37 >= 0.23
+#> |   |   V45 < 0.27
+#> |   |   |   V21 < 0.55 : R (7/0) [2/0]
+#> |   |   |   V21 >= 0.55 : M (8/3) [5/2]
+#> |   |   V45 >= 0.27 : M (8/0) [6/0]
 #> 
-#> Size of the tree : 7
+#> Size of the tree : 13
 
 
 # Make predictions for the test rows

@@ -21,6 +21,7 @@ instantiated via
 - Feature Types: “integer”, “numeric”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [abess](https://CRAN.R-project.org/package=abess)
 
 ## Parameters
@@ -177,7 +178,7 @@ print(learner)
 #> ── <LearnerRegrAbess> (regr.abess): Fast Best Subset Selection for Regression ──
 #> • Model: -
 #> • Parameters: num.threads=1
-#> • Packages: mlr3 and abess
+#> • Packages: mlr3, mlr3extralearners, and abess
 #> • Predict Types: [response]
 #> • Feature Types: integer and numeric
 #> • Encapsulation: none (fallback: -)
@@ -198,16 +199,16 @@ print(learner$model)
 #> abess.default(x = task$data(cols = task$feature_names), y = as.matrix(task$data(cols = task$target_names)), 
 #>     num.threads = 1L)
 #> 
-#>   support.size        dev      GIC
-#> 1            0 20.1915646 63.11056
-#> 2            1  3.9086257 31.19047
-#> 3            2  2.6929264 25.93034
-#> 4            3  1.8928687 21.09067
-#> 5            4  1.7975002 22.56861
-#> 6            5  1.4965541 21.28432
-#> 7            6  1.3837269 22.20181
-#> 8            7  1.1715203 21.26933
-#> 9            8  0.9767067 20.01361
+#>   support.size       dev      GIC
+#> 1            0 18.303288 61.04870
+#> 2            1  4.008237 31.71895
+#> 3            2  2.581383 25.04197
+#> 4            3  2.486261 26.81709
+#> 5            4  2.279539 27.55771
+#> 6            5  2.232696 29.68525
+#> 7            6  2.155897 31.51376
+#> 8            7  2.117083 33.69581
+#> 9            8  1.992445 34.98517
 
 
 # Make predictions for the test rows
@@ -216,5 +217,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 33.09172 
+#> 9.845362 
 ```

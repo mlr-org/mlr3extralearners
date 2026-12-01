@@ -42,6 +42,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -210,7 +211,7 @@ print(learner)
 #> ── <LearnerClassifNaiveBayesWeka> (classif.naive_bayes_weka): Naive Bayes ──────
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -231,367 +232,367 @@ print(learner$model)
 #> 
 #>                  Class
 #> Attribute            M       R
-#>                 (0.53)  (0.47)
+#>                 (0.56)  (0.44)
 #> ===============================
 #> V1
-#>   mean           0.0344  0.0224
-#>   std. dev.      0.0257  0.0132
-#>   weight sum         74      65
+#>   mean           0.0342  0.0233
+#>   std. dev.       0.026  0.0147
+#>   weight sum         78      61
 #>   precision      0.0011  0.0011
 #> 
 #> V10
-#>   mean           0.2507  0.1541
-#>   std. dev.      0.1423  0.1133
-#>   weight sum         74      65
+#>   mean           0.2549  0.1662
+#>   std. dev.      0.1377  0.1233
+#>   weight sum         78      61
 #>   precision      0.0051  0.0051
 #> 
 #> V11
-#>   mean           0.2881  0.1696
-#>   std. dev.      0.1297  0.1115
-#>   weight sum         74      65
-#>   precision      0.0052  0.0052
-#> 
-#> V12
-#>   mean            0.298  0.1882
-#>   std. dev.      0.1284  0.1274
-#>   weight sum         74      65
-#>   precision      0.0046  0.0046
-#> 
-#> V13
-#>   mean           0.3162  0.2272
-#>   std. dev.      0.1276  0.1365
-#>   weight sum         74      65
+#>   mean           0.2907  0.1852
+#>   std. dev.      0.1357  0.1266
+#>   weight sum         78      61
 #>   precision      0.0051  0.0051
 #> 
+#> V12
+#>   mean           0.3044  0.1894
+#>   std. dev.       0.133  0.1435
+#>   weight sum         78      61
+#>   precision       0.005   0.005
+#> 
+#> V13
+#>   mean           0.3195  0.2288
+#>   std. dev.      0.1355  0.1407
+#>   weight sum         78      61
+#>   precision      0.0052  0.0052
+#> 
 #> V14
-#>   mean           0.3244  0.2639
-#>   std. dev.      0.1643    0.17
-#>   weight sum         74      65
-#>   precision      0.0073  0.0073
+#>   mean           0.3229   0.279
+#>   std. dev.      0.1502  0.1704
+#>   weight sum         78      61
+#>   precision      0.0056  0.0056
 #> 
 #> V15
-#>   mean           0.3368  0.2947
-#>   std. dev.      0.2051  0.2178
-#>   weight sum         74      65
-#>   precision      0.0067  0.0067
+#>   mean           0.3317  0.3226
+#>   std. dev.      0.1822  0.2132
+#>   weight sum         78      61
+#>   precision      0.0062  0.0062
 #> 
 #> V16
-#>   mean           0.4021  0.3693
-#>   std. dev.       0.214  0.2537
-#>   weight sum         74      65
-#>   precision       0.007   0.007
+#>   mean           0.3846  0.3949
+#>   std. dev.      0.2063  0.2496
+#>   weight sum         78      61
+#>   precision      0.0069  0.0069
 #> 
 #> V17
-#>   mean            0.434  0.4161
-#>   std. dev.      0.2351  0.2837
-#>   weight sum         74      65
-#>   precision      0.0073  0.0073
+#>   mean           0.4312  0.4421
+#>   std. dev.      0.2422   0.292
+#>   weight sum         78      61
+#>   precision      0.0072  0.0072
 #> 
 #> V18
-#>   mean           0.4732   0.448
-#>   std. dev.      0.2538  0.2651
-#>   weight sum         74      65
+#>   mean           0.4739  0.4715
+#>   std. dev.      0.2509  0.2737
+#>   weight sum         78      61
 #>   precision       0.007   0.007
 #> 
 #> V19
-#>   mean           0.5689  0.4734
-#>   std. dev.      0.2436  0.2618
-#>   weight sum         74      65
-#>   precision      0.0068  0.0068
+#>   mean           0.5578  0.4995
+#>   std. dev.      0.2474  0.2472
+#>   weight sum         78      61
+#>   precision      0.0065  0.0065
 #> 
 #> V2
-#>   mean           0.0465  0.0326
-#>   std. dev.      0.0402   0.025
-#>   weight sum         74      65
+#>   mean           0.0452  0.0316
+#>   std. dev.      0.0382  0.0246
+#>   weight sum         78      61
 #>   precision      0.0019  0.0019
 #> 
 #> V20
-#>   mean           0.6502  0.5044
-#>   std. dev.      0.2287  0.2746
-#>   weight sum         74      65
+#>   mean           0.6317  0.5151
+#>   std. dev.      0.2509  0.2609
+#>   weight sum         78      61
 #>   precision      0.0069  0.0069
 #> 
 #> V21
-#>   mean           0.6916  0.5369
-#>   std. dev.      0.2205  0.2554
-#>   weight sum         74      65
-#>   precision      0.0067  0.0067
-#> 
-#> V22
-#>   mean           0.7007  0.5498
-#>   std. dev.      0.2167  0.2635
-#>   weight sum         74      65
-#>   precision      0.0068  0.0068
-#> 
-#> V23
-#>   mean           0.7103  0.6035
-#>   std. dev.      0.2326  0.2573
-#>   weight sum         74      65
+#>   mean           0.6835  0.5572
+#>   std. dev.      0.2407  0.2393
+#>   weight sum         78      61
 #>   precision      0.0071  0.0071
 #> 
+#> V22
+#>   mean           0.6983  0.5634
+#>   std. dev.      0.2264  0.2561
+#>   weight sum         78      61
+#>   precision      0.0073  0.0073
+#> 
+#> V23
+#>   mean           0.6991  0.5871
+#>   std. dev.      0.2426  0.2423
+#>   weight sum         78      61
+#>   precision       0.007   0.007
+#> 
 #> V24
-#>   mean           0.7113  0.6662
-#>   std. dev.      0.2275  0.2303
-#>   weight sum         74      65
+#>   mean           0.7125  0.6399
+#>   std. dev.      0.2447  0.2405
+#>   weight sum         78      61
 #>   precision      0.0073  0.0073
 #> 
 #> V25
-#>   mean           0.6912  0.6589
-#>   std. dev.       0.234  0.2498
-#>   weight sum         74      65
+#>   mean           0.7043  0.6484
+#>   std. dev.      0.2371  0.2555
+#>   weight sum         78      61
 #>   precision      0.0073  0.0073
 #> 
 #> V26
-#>   mean           0.6977  0.6742
-#>   std. dev.      0.2493  0.2415
-#>   weight sum         74      65
-#>   precision      0.0069  0.0069
+#>   mean           0.7233  0.6744
+#>   std. dev.      0.2315  0.2443
+#>   weight sum         78      61
+#>   precision      0.0064  0.0064
 #> 
 #> V27
-#>   mean           0.6948  0.6636
-#>   std. dev.      0.2766  0.2219
-#>   weight sum         74      65
-#>   precision      0.0075  0.0075
+#>   mean           0.7253  0.6806
+#>   std. dev.      0.2594   0.222
+#>   weight sum         78      61
+#>   precision      0.0074  0.0074
 #> 
 #> V28
-#>   mean           0.6915  0.6502
-#>   std. dev.      0.2677   0.197
-#>   weight sum         74      65
-#>   precision      0.0075  0.0075
+#>   mean           0.7059  0.6677
+#>   std. dev.       0.251  0.2084
+#>   weight sum         78      61
+#>   precision      0.0071  0.0071
 #> 
 #> V29
-#>   mean           0.6371  0.6136
-#>   std. dev.      0.2403  0.2342
-#>   weight sum         74      65
+#>   mean            0.639  0.6224
+#>   std. dev.      0.2439  0.2348
+#>   weight sum         78      61
 #>   precision      0.0074  0.0074
 #> 
 #> V3
-#>   mean           0.0492  0.0385
-#>   std. dev.      0.0444  0.0282
-#>   weight sum         74      65
+#>   mean           0.0555  0.0386
+#>   std. dev.      0.0481  0.0311
+#>   weight sum         78      61
 #>   precision      0.0023  0.0023
 #> 
 #> V30
-#>   mean           0.5632  0.5644
-#>   std. dev.      0.1927  0.2398
-#>   weight sum         74      65
+#>   mean           0.5687  0.5886
+#>   std. dev.      0.2081  0.2361
+#>   weight sum         78      61
 #>   precision       0.007   0.007
 #> 
 #> V31
-#>   mean           0.4612  0.5188
-#>   std. dev.      0.2033  0.2037
-#>   weight sum         74      65
-#>   precision      0.0066  0.0066
+#>   mean            0.474  0.5354
+#>   std. dev.      0.2175  0.2104
+#>   weight sum         78      61
+#>   precision      0.0067  0.0067
 #> 
 #> V32
-#>   mean           0.4082  0.4527
-#>   std. dev.      0.2028   0.226
-#>   weight sum         74      65
-#>   precision      0.0064  0.0064
+#>   mean           0.4323  0.4288
+#>   std. dev.      0.2111  0.2128
+#>   weight sum         78      61
+#>   precision      0.0065  0.0065
 #> 
 #> V33
-#>   mean           0.3761  0.4537
-#>   std. dev.      0.1924  0.2283
-#>   weight sum         74      65
-#>   precision       0.007   0.007
+#>   mean           0.4034  0.4245
+#>   std. dev.      0.1836  0.2123
+#>   weight sum         78      61
+#>   precision      0.0066  0.0066
 #> 
 #> V34
-#>   mean           0.3547  0.4734
-#>   std. dev.      0.1973  0.2596
-#>   weight sum         74      65
-#>   precision      0.0068  0.0068
+#>   mean           0.3519   0.443
+#>   std. dev.      0.1986  0.2547
+#>   weight sum         78      61
+#>   precision      0.0067  0.0067
 #> 
 #> V35
-#>   mean           0.3291   0.486
-#>   std. dev.       0.241  0.2664
-#>   weight sum         74      65
+#>   mean           0.3113  0.4616
+#>   std. dev.      0.2291  0.2666
+#>   weight sum         78      61
 #>   precision      0.0072  0.0072
 #> 
 #> V36
-#>   mean           0.3165  0.4895
-#>   std. dev.      0.2382  0.2634
-#>   weight sum         74      65
-#>   precision      0.0073  0.0073
+#>   mean           0.2994   0.473
+#>   std. dev.      0.2217   0.261
+#>   weight sum         78      61
+#>   precision      0.0071  0.0071
 #> 
 #> V37
-#>   mean           0.3075  0.4352
-#>   std. dev.      0.2259  0.2532
-#>   weight sum         74      65
-#>   precision      0.0067  0.0067
+#>   mean           0.3022   0.438
+#>   std. dev.      0.2002  0.2378
+#>   weight sum         78      61
+#>   precision      0.0066  0.0066
 #> 
 #> V38
-#>   mean            0.326  0.3604
-#>   std. dev.      0.2006  0.2338
-#>   weight sum         74      65
-#>   precision      0.0065  0.0065
+#>   mean           0.3186   0.368
+#>   std. dev.      0.1828  0.2177
+#>   weight sum         78      61
+#>   precision      0.0071  0.0071
 #> 
 #> V39
-#>   mean           0.3403   0.334
-#>   std. dev.      0.1847  0.2278
-#>   weight sum         74      65
-#>   precision      0.0069  0.0069
+#>   mean           0.3267  0.3232
+#>   std. dev.      0.1771  0.2075
+#>   weight sum         78      61
+#>   precision      0.0062  0.0062
 #> 
 #> V4
-#>   mean           0.0647   0.044
-#>   std. dev.      0.0563  0.0322
-#>   weight sum         74      65
-#>   precision      0.0033  0.0033
+#>   mean           0.0681  0.0444
+#>   std. dev.      0.0608  0.0335
+#>   weight sum         78      61
+#>   precision      0.0032  0.0032
 #> 
 #> V40
-#>   mean           0.3039   0.335
-#>   std. dev.      0.1612  0.2022
-#>   weight sum         74      65
-#>   precision      0.0067  0.0067
+#>   mean           0.2986  0.3154
+#>   std. dev.      0.1528  0.1846
+#>   weight sum         78      61
+#>   precision      0.0064  0.0064
 #> 
 #> V41
-#>   mean           0.2823  0.2928
-#>   std. dev.      0.1619  0.1784
-#>   weight sum         74      65
-#>   precision      0.0063  0.0063
+#>   mean           0.2889  0.2867
+#>   std. dev.      0.1582  0.1592
+#>   weight sum         78      61
+#>   precision      0.0054  0.0054
 #> 
 #> V42
-#>   mean           0.2892  0.2552
-#>   std. dev.      0.1586  0.1754
-#>   weight sum         74      65
+#>   mean           0.2965  0.2479
+#>   std. dev.      0.1671    0.15
+#>   weight sum         78      61
 #>   precision      0.0057  0.0057
 #> 
 #> V43
-#>   mean           0.2665  0.2163
-#>   std. dev.      0.1316  0.1407
-#>   weight sum         74      65
+#>   mean           0.2642  0.2049
+#>   std. dev.      0.1343  0.1214
+#>   weight sum         78      61
 #>   precision      0.0057  0.0057
 #> 
 #> V44
-#>   mean           0.2443  0.1812
-#>   std. dev.      0.1346  0.1193
-#>   weight sum         74      65
-#>   precision      0.0059  0.0059
+#>   mean           0.2452  0.1669
+#>   std. dev.      0.1383  0.1092
+#>   weight sum         78      61
+#>   precision       0.006   0.006
 #> 
 #> V45
-#>   mean           0.2474  0.1493
-#>   std. dev.      0.1691  0.1075
-#>   weight sum         74      65
-#>   precision      0.0052  0.0052
+#>   mean           0.2399  0.1351
+#>   std. dev.      0.1732  0.0913
+#>   weight sum         78      61
+#>   precision      0.0051  0.0051
 #> 
 #> V46
-#>   mean           0.2001  0.1228
-#>   std. dev.      0.1428  0.1014
-#>   weight sum         74      65
-#>   precision      0.0044  0.0044
+#>   mean           0.1882  0.1083
+#>   std. dev.      0.1444  0.0818
+#>   weight sum         78      61
+#>   precision      0.0047  0.0047
 #> 
 #> V47
-#>   mean           0.1445  0.0941
-#>   std. dev.      0.0857   0.072
-#>   weight sum         74      65
-#>   precision      0.0032  0.0032
+#>   mean           0.1417  0.0902
+#>   std. dev.       0.084  0.0598
+#>   weight sum         78      61
+#>   precision       0.003   0.003
 #> 
 #> V48
-#>   mean           0.1054  0.0685
-#>   std. dev.       0.063   0.052
-#>   weight sum         74      65
-#>   precision      0.0022  0.0022
+#>   mean           0.1119  0.0704
+#>   std. dev.      0.0626   0.046
+#>   weight sum         78      61
+#>   precision      0.0021  0.0021
 #> 
 #> V49
-#>   mean           0.0621  0.0401
-#>   std. dev.      0.0369  0.0322
-#>   weight sum         74      65
-#>   precision      0.0015  0.0015
+#>   mean           0.0618  0.0396
+#>   std. dev.      0.0333  0.0291
+#>   weight sum         78      61
+#>   precision      0.0012  0.0012
 #> 
 #> V5
-#>   mean           0.0852  0.0618
-#>   std. dev.      0.0602  0.0489
-#>   weight sum         74      65
+#>   mean           0.0913  0.0658
+#>   std. dev.       0.066  0.0508
+#>   weight sum         78      61
 #>   precision       0.003   0.003
 #> 
 #> V50
-#>   mean           0.0223  0.0184
-#>   std. dev.      0.0154  0.0134
-#>   weight sum         74      65
-#>   precision      0.0007  0.0007
+#>   mean           0.0217  0.0171
+#>   std. dev.      0.0125  0.0091
+#>   weight sum         78      61
+#>   precision      0.0008  0.0008
 #> 
 #> V51
-#>   mean           0.0179  0.0127
-#>   std. dev.      0.0116  0.0087
-#>   weight sum         74      65
-#>   precision      0.0007  0.0007
+#>   mean           0.0186  0.0116
+#>   std. dev.        0.01  0.0079
+#>   weight sum         78      61
+#>   precision      0.0004  0.0004
 #> 
 #> V52
-#>   mean            0.016  0.0106
-#>   std. dev.      0.0101  0.0071
-#>   weight sum         74      65
+#>   mean           0.0156  0.0103
+#>   std. dev.      0.0094  0.0064
+#>   weight sum         78      61
 #>   precision      0.0004  0.0004
 #> 
 #> V53
-#>   mean           0.0114  0.0096
-#>   std. dev.      0.0079   0.006
-#>   weight sum         74      65
+#>   mean           0.0119  0.0096
+#>   std. dev.      0.0081   0.006
+#>   weight sum         78      61
 #>   precision      0.0004  0.0004
 #> 
 #> V54
-#>   mean           0.0116  0.0103
-#>   std. dev.      0.0085  0.0053
-#>   weight sum         74      65
-#>   precision      0.0003  0.0003
-#> 
-#> V55
-#>   mean           0.0108  0.0094
-#>   std. dev.      0.0093  0.0053
-#>   weight sum         74      65
+#>   mean           0.0123  0.0101
+#>   std. dev.      0.0084  0.0054
+#>   weight sum         78      61
 #>   precision      0.0004  0.0004
 #> 
+#> V55
+#>   mean           0.0093  0.0089
+#>   std. dev.      0.0077  0.0052
+#>   weight sum         78      61
+#>   precision      0.0005  0.0005
+#> 
 #> V56
-#>   mean           0.0084  0.0078
-#>   std. dev.      0.0066  0.0047
-#>   weight sum         74      65
+#>   mean           0.0093  0.0074
+#>   std. dev.      0.0069  0.0048
+#>   weight sum         78      61
 #>   precision      0.0004  0.0004
 #> 
 #> V57
-#>   mean           0.0078  0.0077
-#>   std. dev.       0.006  0.0051
-#>   weight sum         74      65
+#>   mean           0.0078  0.0081
+#>   std. dev.      0.0061  0.0062
+#>   weight sum         78      61
 #>   precision      0.0004  0.0004
 #> 
 #> V58
-#>   mean           0.0091  0.0066
-#>   std. dev.      0.0075  0.0048
-#>   weight sum         74      65
+#>   mean           0.0084  0.0073
+#>   std. dev.       0.007   0.005
+#>   weight sum         78      61
 #>   precision      0.0005  0.0005
 #> 
 #> V59
-#>   mean           0.0087  0.0076
-#>   std. dev.      0.0069   0.005
-#>   weight sum         74      65
+#>   mean           0.0087  0.0074
+#>   std. dev.      0.0071  0.0056
+#>   weight sum         78      61
 #>   precision      0.0004  0.0004
 #> 
 #> V6
-#>   mean           0.1085  0.0962
-#>   std. dev.      0.0533  0.0708
-#>   weight sum         74      65
-#>   precision      0.0028  0.0028
+#>   mean           0.1136  0.0974
+#>   std. dev.      0.0542   0.072
+#>   weight sum         78      61
+#>   precision      0.0029  0.0029
 #> 
 #> V60
-#>   mean           0.0065  0.0061
-#>   std. dev.      0.0051  0.0037
-#>   weight sum         74      65
-#>   precision      0.0003  0.0003
+#>   mean           0.0071  0.0058
+#>   std. dev.      0.0063  0.0035
+#>   weight sum         78      61
+#>   precision      0.0005  0.0005
 #> 
 #> V7
-#>   mean            0.127  0.1148
-#>   std. dev.      0.0603  0.0704
-#>   weight sum         74      65
+#>   mean           0.1271  0.1117
+#>   std. dev.      0.0558  0.0723
+#>   weight sum         78      61
 #>   precision      0.0028  0.0028
 #> 
 #> V8
-#>   mean           0.1505  0.1167
-#>   std. dev.      0.0905  0.0837
-#>   weight sum         74      65
+#>   mean           0.1386  0.1156
+#>   std. dev.      0.0736  0.0907
+#>   weight sum         78      61
 #>   precision      0.0033  0.0033
 #> 
 #> V9
-#>   mean           0.2101  0.1345
-#>   std. dev.      0.1242  0.1016
-#>   weight sum         74      65
-#>   precision       0.005   0.005
+#>   mean           0.2114  0.1489
+#>   std. dev.      0.1123  0.1098
+#>   weight sum         78      61
+#>   precision      0.0047  0.0047
 #> 
 #> 
 
@@ -602,5 +603,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2753623 
+#>  0.2608696 
 ```

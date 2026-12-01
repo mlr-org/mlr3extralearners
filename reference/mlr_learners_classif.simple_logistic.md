@@ -42,6 +42,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -217,7 +218,7 @@ print(learner)
 #> ── <LearnerClassifSimpleLogistic> (classif.simple_logistic): LogitBoost Based Lo
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -237,22 +238,24 @@ print(learner$model)
 #> SimpleLogistic:
 #> 
 #> Class M :
-#> -1.16 + 
-#> [V11] * 2.92 +
-#> [V16] * -1.01 +
-#> [V22] * 0.78 +
-#> [V36] * -1.21 +
-#> [V45] * 2.54 +
-#> [V52] * 28.34
+#> -0.52 + 
+#> [V11] * 3.05 +
+#> [V16] * -0.76 +
+#> [V31] * -1.14 +
+#> [V36] * -1.04 +
+#> [V45] * 1.81 +
+#> [V47] * 4.76 +
+#> [V52] * 19.8
 #> 
 #> Class R :
-#> 1.16 + 
-#> [V11] * -2.92 +
-#> [V16] * 1.01 +
-#> [V22] * -0.78 +
-#> [V36] * 1.21 +
-#> [V45] * -2.54 +
-#> [V52] * -28.34
+#> 0.52 + 
+#> [V11] * -3.05 +
+#> [V16] * 0.76 +
+#> [V31] * 1.14 +
+#> [V36] * 1.04 +
+#> [V45] * -1.81 +
+#> [V47] * -4.76 +
+#> [V52] * -19.8
 #> 
 
 
@@ -262,5 +265,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.1884058 
+#>  0.2463768 
 ```

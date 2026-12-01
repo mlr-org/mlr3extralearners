@@ -197,115 +197,110 @@ print(learner$model)
 #> 
 #> $rule
 #>       [,1] [,2] [,3] [,4]       [,5]  [,6]   [,7] [,8]       [,9]  [,10] [,11]
-#>  [1,] "IF" "am" "is" "vv.small" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
-#>  [2,] "IF" "am" "is" "vv.large" "and" "carb" "is" "medium"   "and" "cyl" "is" 
-#>  [3,] "IF" "am" "is" "vv.large" "and" "carb" "is" "large"    "and" "cyl" "is" 
-#>  [4,] "IF" "am" "is" "vv.small" "and" "carb" "is" "small"    "and" "cyl" "is" 
-#>  [5,] "IF" "am" "is" "vv.large" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
-#>  [6,] "IF" "am" "is" "vv.small" "and" "carb" "is" "medium"   "and" "cyl" "is" 
-#>  [7,] "IF" "am" "is" "vv.small" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
-#>  [8,] "IF" "am" "is" "vv.large" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
-#>  [9,] "IF" "am" "is" "vv.small" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
-#> [10,] "IF" "am" "is" "vv.large" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
-#> [11,] "IF" "am" "is" "vv.large" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
-#> [12,] "IF" "am" "is" "vv.large" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
-#> [13,] "IF" "am" "is" "vv.large" "and" "carb" "is" "vv.large" "and" "cyl" "is" 
-#> [14,] "IF" "am" "is" "vv.small" "and" "carb" "is" "medium"   "and" "cyl" "is" 
-#> [15,] "IF" "am" "is" "vv.small" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
-#> [16,] "IF" "am" "is" "vv.small" "and" "carb" "is" "medium"   "and" "cyl" "is" 
-#> [17,] "IF" "am" "is" "vv.large" "and" "carb" "is" "medium"   "and" "cyl" "is" 
-#> [18,] "IF" "am" "is" "vv.small" "and" "carb" "is" "medium"   "and" "cyl" "is" 
-#> [19,] "IF" "am" "is" "vv.small" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
-#> [20,] "IF" "am" "is" "vv.small" "and" "carb" "is" "medium"   "and" "cyl" "is" 
-#> [21,] "IF" "am" "is" "vv.large" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
+#>  [1,] "IF" "am" "is" "vv.large" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
+#>  [2,] "IF" "am" "is" "vv.small" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
+#>  [3,] "IF" "am" "is" "vv.large" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
+#>  [4,] "IF" "am" "is" "vv.large" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
+#>  [5,] "IF" "am" "is" "vv.large" "and" "carb" "is" "large"    "and" "cyl" "is" 
+#>  [6,] "IF" "am" "is" "vv.small" "and" "carb" "is" "large"    "and" "cyl" "is" 
+#>  [7,] "IF" "am" "is" "vv.small" "and" "carb" "is" "large"    "and" "cyl" "is" 
+#>  [8,] "IF" "am" "is" "vv.large" "and" "carb" "is" "large"    "and" "cyl" "is" 
+#>  [9,] "IF" "am" "is" "vv.small" "and" "carb" "is" "small"    "and" "cyl" "is" 
+#> [10,] "IF" "am" "is" "vv.large" "and" "carb" "is" "large"    "and" "cyl" "is" 
+#> [11,] "IF" "am" "is" "vv.large" "and" "carb" "is" "vv.large" "and" "cyl" "is" 
+#> [12,] "IF" "am" "is" "vv.small" "and" "carb" "is" "large"    "and" "cyl" "is" 
+#> [13,] "IF" "am" "is" "vv.small" "and" "carb" "is" "large"    "and" "cyl" "is" 
+#> [14,] "IF" "am" "is" "vv.small" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
+#> [15,] "IF" "am" "is" "vv.small" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
+#> [16,] "IF" "am" "is" "vv.small" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
+#> [17,] "IF" "am" "is" "vv.large" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
+#> [18,] "IF" "am" "is" "vv.small" "and" "carb" "is" "v.small"  "and" "cyl" "is" 
+#> [19,] "IF" "am" "is" "vv.small" "and" "carb" "is" "large"    "and" "cyl" "is" 
+#> [20,] "IF" "am" "is" "vv.large" "and" "carb" "is" "vv.small" "and" "cyl" "is" 
 #>       [,12]      [,13] [,14]  [,15] [,16]      [,17] [,18]  [,19] [,20]     
-#>  [1,] "medium"   "and" "disp" "is"  "small"    "and" "drat" "is"  "vv.small"
-#>  [2,] "vv.large" "and" "disp" "is"  "large"    "and" "drat" "is"  "large"   
-#>  [3,] "medium"   "and" "disp" "is"  "v.small"  "and" "drat" "is"  "small"   
-#>  [4,] "vv.large" "and" "disp" "is"  "medium"   "and" "drat" "is"  "v.small" 
-#>  [5,] "vv.small" "and" "disp" "is"  "vv.small" "and" "drat" "is"  "large"   
-#>  [6,] "medium"   "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
-#>  [7,] "vv.large" "and" "disp" "is"  "v.large"  "and" "drat" "is"  "v.small" 
-#>  [8,] "vv.small" "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
-#>  [9,] "vv.small" "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
-#> [10,] "vv.small" "and" "disp" "is"  "vv.small" "and" "drat" "is"  "vv.large"
-#> [11,] "vv.small" "and" "disp" "is"  "vv.small" "and" "drat" "is"  "medium"  
-#> [12,] "vv.small" "and" "disp" "is"  "v.small"  "and" "drat" "is"  "v.large" 
-#> [13,] "vv.large" "and" "disp" "is"  "large"    "and" "drat" "is"  "small"   
-#> [14,] "vv.large" "and" "disp" "is"  "large"    "and" "drat" "is"  "medium"  
-#> [15,] "vv.small" "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
-#> [16,] "vv.large" "and" "disp" "is"  "vv.large" "and" "drat" "is"  "v.small" 
-#> [17,] "medium"   "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
-#> [18,] "vv.large" "and" "disp" "is"  "large"    "and" "drat" "is"  "v.small" 
-#> [19,] "medium"   "and" "disp" "is"  "medium"   "and" "drat" "is"  "v.small" 
-#> [20,] "vv.large" "and" "disp" "is"  "vv.large" "and" "drat" "is"  "v.small" 
-#> [21,] "vv.small" "and" "disp" "is"  "vv.small" "and" "drat" "is"  "large"   
+#>  [1,] "vv.small" "and" "disp" "is"  "vv.small" "and" "drat" "is"  "vv.large"
+#>  [2,] "vv.large" "and" "disp" "is"  "large"    "and" "drat" "is"  "vv.small"
+#>  [3,] "vv.small" "and" "disp" "is"  "vv.small" "and" "drat" "is"  "medium"  
+#>  [4,] "vv.small" "and" "disp" "is"  "vv.small" "and" "drat" "is"  "large"   
+#>  [5,] "medium"   "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
+#>  [6,] "vv.large" "and" "disp" "is"  "vv.large" "and" "drat" "is"  "v.small" 
+#>  [7,] "vv.large" "and" "disp" "is"  "vv.large" "and" "drat" "is"  "v.small" 
+#>  [8,] "medium"   "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
+#>  [9,] "vv.large" "and" "disp" "is"  "medium"   "and" "drat" "is"  "v.small" 
+#> [10,] "vv.large" "and" "disp" "is"  "large"    "and" "drat" "is"  "large"   
+#> [11,] "medium"   "and" "disp" "is"  "v.small"  "and" "drat" "is"  "small"   
+#> [12,] "vv.large" "and" "disp" "is"  "large"    "and" "drat" "is"  "medium"  
+#> [13,] "medium"   "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
+#> [14,] "vv.large" "and" "disp" "is"  "v.large"  "and" "drat" "is"  "v.small" 
+#> [15,] "medium"   "and" "disp" "is"  "medium"   "and" "drat" "is"  "v.small" 
+#> [16,] "vv.small" "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
+#> [17,] "vv.small" "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
+#> [18,] "vv.small" "and" "disp" "is"  "v.small"  "and" "drat" "is"  "medium"  
+#> [19,] "vv.large" "and" "disp" "is"  "large"    "and" "drat" "is"  "v.small" 
+#> [20,] "vv.small" "and" "disp" "is"  "vv.small" "and" "drat" "is"  "large"   
 #>       [,21] [,22]  [,23] [,24]      [,25] [,26] [,27] [,28]      [,29] [,30] 
-#>  [1,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "v.small"  "and" "qsec"
-#>  [2,] "and" "gear" "is"  "vv.large" "and" "hp"  "is"  "large"    "and" "qsec"
-#>  [3,] "and" "gear" "is"  "vv.large" "and" "hp"  "is"  "medium"   "and" "qsec"
-#>  [4,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "medium"   "and" "qsec"
-#>  [5,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "vv.small" "and" "qsec"
-#>  [6,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "small"    "and" "qsec"
-#>  [7,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "medium"   "and" "qsec"
-#>  [8,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "v.small"  "and" "qsec"
-#>  [9,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "v.small"  "and" "qsec"
-#> [10,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "vv.small" "and" "qsec"
-#> [11,] "and" "gear" "is"  "vv.large" "and" "hp"  "is"  "v.small"  "and" "qsec"
-#> [12,] "and" "gear" "is"  "vv.large" "and" "hp"  "is"  "v.small"  "and" "qsec"
-#> [13,] "and" "gear" "is"  "vv.large" "and" "hp"  "is"  "vv.large" "and" "qsec"
-#> [14,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "large"    "and" "qsec"
-#> [15,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "vv.small" "and" "qsec"
-#> [16,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "large"    "and" "qsec"
+#>  [1,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "vv.small" "and" "qsec"
+#>  [2,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "medium"   "and" "qsec"
+#>  [3,] "and" "gear" "is"  "vv.large" "and" "hp"  "is"  "small"    "and" "qsec"
+#>  [4,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "vv.small" "and" "qsec"
+#>  [5,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "small"    "and" "qsec"
+#>  [6,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "v.large"  "and" "qsec"
+#>  [7,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "v.large"  "and" "qsec"
+#>  [8,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "small"    "and" "qsec"
+#>  [9,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "large"    "and" "qsec"
+#> [10,] "and" "gear" "is"  "vv.large" "and" "hp"  "is"  "vv.large" "and" "qsec"
+#> [11,] "and" "gear" "is"  "vv.large" "and" "hp"  "is"  "medium"   "and" "qsec"
+#> [12,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "v.large"  "and" "qsec"
+#> [13,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "small"    "and" "qsec"
+#> [14,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "medium"   "and" "qsec"
+#> [15,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "small"    "and" "qsec"
+#> [16,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "v.small"  "and" "qsec"
 #> [17,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "v.small"  "and" "qsec"
-#> [18,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "large"    "and" "qsec"
-#> [19,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "v.small"  "and" "qsec"
-#> [20,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "medium"   "and" "qsec"
-#> [21,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "vv.small" "and" "qsec"
+#> [18,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "v.small"  "and" "qsec"
+#> [19,] "and" "gear" "is"  "vv.small" "and" "hp"  "is"  "v.large"  "and" "qsec"
+#> [20,] "and" "gear" "is"  "medium"   "and" "hp"  "is"  "vv.small" "and" "qsec"
 #>       [,31] [,32]      [,33] [,34] [,35] [,36]      [,37] [,38] [,39]
-#>  [1,] "is"  "large"    "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
-#>  [2,] "is"  "vv.small" "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#>  [3,] "is"  "v.small"  "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#>  [4,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#>  [5,] "is"  "medium"   "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
-#>  [6,] "is"  "medium"   "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#>  [1,] "is"  "medium"   "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#>  [2,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#>  [3,] "is"  "small"    "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#>  [4,] "is"  "medium"   "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#>  [5,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#>  [6,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
 #>  [7,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#>  [8,] "is"  "medium"   "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
-#>  [9,] "is"  "vv.large" "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
-#> [10,] "is"  "medium"   "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
-#> [11,] "is"  "small"    "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
-#> [12,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#> [13,] "is"  "vv.small" "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#> [14,] "is"  "v.small"  "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#>  [8,] "is"  "v.small"  "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#>  [9,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#> [10,] "is"  "vv.small" "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#> [11,] "is"  "v.small"  "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#> [12,] "is"  "v.small"  "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#> [13,] "is"  "medium"   "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#> [14,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
 #> [15,] "is"  "large"    "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
-#> [16,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#> [17,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#> [18,] "is"  "v.small"  "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#> [19,] "is"  "large"    "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
-#> [20,] "is"  "small"    "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
-#> [21,] "is"  "large"    "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#> [16,] "is"  "large"    "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#> [17,] "is"  "medium"   "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#> [18,] "is"  "vv.large" "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
+#> [19,] "is"  "v.small"  "and" "vs"  "is"  "vv.small" "and" "wt"  "is" 
+#> [20,] "is"  "large"    "and" "vs"  "is"  "vv.large" "and" "wt"  "is" 
 #>       [,40]      [,41]  [,42] [,43] [,44]     
-#>  [1,] "medium"   "THEN" "mpg" "is"  "small"   
+#>  [1,] "vv.small" "THEN" "mpg" "is"  "v.large" 
 #>  [2,] "medium"   "THEN" "mpg" "is"  "v.small" 
-#>  [3,] "small"    "THEN" "mpg" "is"  "medium"  
-#>  [4,] "large"    "THEN" "mpg" "is"  "small"   
-#>  [5,] "v.small"  "THEN" "mpg" "is"  "v.large" 
-#>  [6,] "medium"   "THEN" "mpg" "is"  "small"   
-#>  [7,] "large"    "THEN" "mpg" "is"  "small"   
-#>  [8,] "v.small"  "THEN" "mpg" "is"  "medium"  
-#>  [9,] "medium"   "THEN" "mpg" "is"  "medium"  
-#> [10,] "vv.small" "THEN" "mpg" "is"  "v.large" 
-#> [11,] "vv.small" "THEN" "mpg" "is"  "v.large" 
-#> [12,] "v.small"  "THEN" "mpg" "is"  "large"   
-#> [13,] "medium"   "THEN" "mpg" "is"  "v.small" 
-#> [14,] "large"    "THEN" "mpg" "is"  "v.small" 
-#> [15,] "medium"   "THEN" "mpg" "is"  "large"   
-#> [16,] "vv.large" "THEN" "mpg" "is"  "v.small" 
-#> [17,] "small"    "THEN" "mpg" "is"  "medium"  
-#> [18,] "medium"   "THEN" "mpg" "is"  "v.small" 
-#> [19,] "medium"   "THEN" "mpg" "is"  "medium"  
-#> [20,] "vv.large" "THEN" "mpg" "is"  "vv.small"
-#> [21,] "v.small"  "THEN" "mpg" "is"  "vv.large"
+#>  [3,] "vv.small" "THEN" "mpg" "is"  "v.large" 
+#>  [4,] "v.small"  "THEN" "mpg" "is"  "large"   
+#>  [5,] "small"    "THEN" "mpg" "is"  "medium"  
+#>  [6,] "vv.large" "THEN" "mpg" "is"  "vv.small"
+#>  [7,] "vv.large" "THEN" "mpg" "is"  "v.small" 
+#>  [8,] "small"    "THEN" "mpg" "is"  "medium"  
+#>  [9,] "medium"   "THEN" "mpg" "is"  "small"   
+#> [10,] "medium"   "THEN" "mpg" "is"  "v.small" 
+#> [11,] "small"    "THEN" "mpg" "is"  "small"   
+#> [12,] "large"    "THEN" "mpg" "is"  "v.small" 
+#> [13,] "medium"   "THEN" "mpg" "is"  "small"   
+#> [14,] "large"    "THEN" "mpg" "is"  "small"   
+#> [15,] "medium"   "THEN" "mpg" "is"  "medium"  
+#> [16,] "v.small"  "THEN" "mpg" "is"  "medium"  
+#> [17,] "v.small"  "THEN" "mpg" "is"  "medium"  
+#> [18,] "medium"   "THEN" "mpg" "is"  "medium"  
+#> [19,] "medium"   "THEN" "mpg" "is"  "v.small" 
+#> [20,] "vv.small" "THEN" "mpg" "is"  "vv.large"
 #> 
 #> $varinp.mf
 #>        vv.small    v.small      small     medium      large    v.large
@@ -383,80 +378,77 @@ print(learner$model)
 #> 
 #> $degree.ante
 #>                
-#>  [1,] 0.6394387
-#>  [2,] 0.3682885
-#>  [3,] 0.5336987
-#>  [4,] 0.7157868
-#>  [5,] 0.6020333
-#>  [6,] 0.3682885
-#>  [7,] 0.4827548
-#>  [8,] 0.3667926
-#>  [9,] 0.3773828
-#> [10,] 0.9048872
-#> [11,] 0.6876643
-#> [12,] 0.4725141
-#> [13,] 0.3867503
-#> [14,] 0.4700406
-#> [15,] 0.4725141
-#> [16,] 0.4725141
-#> [17,] 0.4725141
-#> [18,] 0.4558405
-#> [19,] 0.4036843
-#> [20,] 0.4282333
-#> [21,] 0.4375647
+#>  [1,] 0.8493658
+#>  [2,] 0.6804180
+#>  [3,] 0.5714337
+#>  [4,] 0.5268721
+#>  [5,] 0.5204501
+#>  [6,] 0.5204501
+#>  [7,] 0.5204501
+#>  [8,] 0.5204501
+#>  [9,] 0.5184522
+#> [10,] 0.4248785
+#> [11,] 0.3887382
+#> [12,] 0.4180323
+#> [13,] 0.3770927
+#> [14,] 0.3887382
+#> [15,] 0.4036843
+#> [16,] 0.4208254
+#> [17,] 0.4689965
+#> [18,] 0.3773828
+#> [19,] 0.4180323
+#> [20,] 0.3693427
 #> 
 #> $rule.data.num
 #>       [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10] [,11]
-#>  [1,]    1    8   18   24   29   36   44   54   63    67    73
-#>  [2,]    7   11   21   26   33   42   47   50   57    67    72
-#>  [3,]    7   12   18   23   31   42   46   51   57    66    74
-#>  [4,]    1   10   21   25   30   36   46   52   57    68    73
-#>  [5,]    7    8   15   22   33   39   43   53   63    65    76
-#>  [6,]    1   11   18   23   32   39   45   53   63    67    73
-#>  [7,]    1    9   21   27   30   36   46   52   57    68    73
-#>  [8,]    7    8   15   23   32   39   44   53   63    65    74
-#>  [9,]    1    9   15   23   32   39   44   56   63    67    74
-#> [10,]    7    9   15   22   35   39   43   53   63    64    76
-#> [11,]    7    9   15   22   32   42   44   52   63    64    76
-#> [12,]    7    9   15   23   34   42   44   52   57    65    75
-#> [13,]    7   14   21   26   31   42   49   50   57    67    72
-#> [14,]    1   11   21   26   32   36   47   51   57    68    72
-#> [15,]    1    9   15   23   32   39   43   54   63    67    75
-#> [16,]    1   11   21   28   30   36   47   52   57    70    72
-#> [17,]    7   11   18   23   32   39   44   52   57    66    74
-#> [18,]    1   11   21   26   30   36   47   51   57    67    72
-#> [19,]    1    8   18   25   30   36   44   54   63    67    74
-#> [20,]    1   11   21   28   30   36   46   52   57    70    71
-#> [21,]    7    8   15   22   33   39   43   54   63    65    77
+#>  [1,]    7    9   15   22   35   39   43   53   63    64    76
+#>  [2,]    1    9   21   26   29   36   46   52   57    67    72
+#>  [3,]    7    9   15   22   32   42   45   52   63    64    76
+#>  [4,]    7    8   15   22   33   39   43   53   63    65    75
+#>  [5,]    7   12   18   23   32   39   45   52   57    66    74
+#>  [6,]    1   12   21   28   30   36   48   52   57    70    71
+#>  [7,]    1   12   21   28   30   36   48   52   57    70    72
+#>  [8,]    7   12   18   23   32   39   45   51   57    66    74
+#>  [9,]    1   10   21   25   30   36   47   52   57    67    73
+#> [10,]    7   12   21   26   33   42   49   50   57    67    72
+#> [11,]    7   14   18   23   31   42   46   51   57    66    73
+#> [12,]    1   12   21   26   32   36   48   51   57    68    72
+#> [13,]    1   12   18   23   32   39   45   53   63    67    73
+#> [14,]    1    9   21   27   30   36   46   52   57    68    73
+#> [15,]    1    8   18   25   30   36   45   54   63    67    74
+#> [16,]    1    8   15   23   32   36   44   54   63    65    74
+#> [17,]    7    8   15   23   32   39   44   53   63    65    74
+#> [18,]    1    9   15   23   32   39   44   56   63    67    74
+#> [19,]    1   12   21   26   30   36   48   51   57    67    72
+#> [20,]    7    8   15   22   33   39   43   54   63    64    77
 #> 
 #> $degree.rule
-#>                 
-#>  [1,] 0.63943868
-#>  [2,] 0.59833097
-#>  [3,] 0.58412991
-#>  [4,] 0.58291143
-#>  [5,] 0.53595025
-#>  [6,] 0.47954988
-#>  [7,] 0.47954988
-#>  [8,] 0.44846023
-#>  [9,] 0.44846023
-#> [10,] 0.43028283
-#> [11,] 0.43028283
-#> [12,] 0.23238180
-#> [13,] 0.23238180
-#> [14,] 0.16342988
-#> [15,] 0.12622293
-#> [16,] 0.11465186
-#> [17,] 0.04741392
-#> [18,] 0.01639307
-#> [19,] 0.00000000
-#> [20,] 0.00000000
-#> [21,] 0.00000000
+#>                   
+#>  [1,] 8.493658e-01
+#>  [2,] 6.804180e-01
+#>  [3,] 5.714337e-01
+#>  [4,] 5.268721e-01
+#>  [5,] 5.204501e-01
+#>  [6,] 5.204501e-01
+#>  [7,] 5.204501e-01
+#>  [8,] 5.204501e-01
+#>  [9,] 5.184522e-01
+#> [10,] 4.431361e-01
+#> [11,] 4.358034e-01
+#> [12,] 2.404400e-01
+#> [13,] 2.201318e-01
+#> [14,] 2.201318e-01
+#> [15,] 1.390045e-01
+#> [16,] 1.063274e-01
+#> [17,] 1.063274e-01
+#> [18,] 1.063274e-01
+#> [19,] 7.390642e-05
+#> [20,] 0.000000e+00
 #> 
 #> $range.data.ori
 #>      [,1] [,2] [,3]  [,4] [,5] [,6] [,7] [,8] [,9] [,10] [,11]
-#> [1,]    0    1    4  75.7 2.76    3   52 14.5    0 1.513  10.4
-#> [2,]    1    8    8 460.0 4.93    5  335 22.9    1 5.424  32.4
+#> [1,]    0    1    4  71.1 2.76    3   52 14.5    0 1.513  10.4
+#> [2,]    1    6    8 460.0 4.93    5  264 22.9    1 5.424  33.9
 #> 
 #> $type.mf
 #> [1] "GAUSSIAN"
@@ -493,9 +485,11 @@ print(learner$model)
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
 #> [1] "note: Some of your new data are out of the previously specified range"
+#> [1] "note: Some of your new data are out of the previously specified range"
+#> [1] "note: Some of your new data are out of the previously specified range"
 
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 2.331889 
+#> 9.110103 
 ```

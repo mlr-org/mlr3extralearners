@@ -42,6 +42,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -201,7 +202,7 @@ print(learner)
 #> ── <LearnerClassifDecisionStump> (classif.decision_stump): Decision Stump ──────
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -222,21 +223,21 @@ print(learner$model)
 #> 
 #> Classifications
 #> 
-#> V11 <= 0.17045 : R
-#> V11 > 0.17045 : M
+#> V11 <= 0.19795000000000001 : R
+#> V11 > 0.19795000000000001 : M
 #> V11 is missing : M
 #> 
 #> Class distributions
 #> 
-#> V11 <= 0.17045
+#> V11 <= 0.19795000000000001
 #> M    R   
-#> 0.13043478260869565  0.8695652173913043  
-#> V11 > 0.17045
+#> 0.19642857142857142  0.8035714285714286  
+#> V11 > 0.19795000000000001
 #> M    R   
-#> 0.7204301075268817   0.27956989247311825 
+#> 0.7831325301204819   0.21686746987951808 
 #> V11 is missing
 #> M    R   
-#> 0.5251798561151079   0.4748201438848921  
+#> 0.5467625899280576   0.45323741007194246 
 #> 
 
 
@@ -246,5 +247,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2753623 
+#>  0.3043478 
 ```

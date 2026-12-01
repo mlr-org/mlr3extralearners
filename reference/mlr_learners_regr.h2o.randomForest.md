@@ -190,23 +190,23 @@ print(learner$model)
 #> ==============
 #> 
 #> H2ORegressionModel: drf
-#> Model ID:  DRF_model_R_1789486566152_112 
+#> Model ID:  DRF_model_R_1796126294605_112 
 #> Model Summary: 
 #>   number_of_trees number_of_internal_trees model_size_in_bytes min_depth
-#> 1              50                       50               10587         4
+#> 1              50                       50               10674         4
 #>   max_depth mean_depth min_leaves max_leaves mean_leaves
-#> 1         9    6.06000          8         16    12.24000
+#> 1        10    5.94000          8         16    12.36000
 #> 
 #> 
 #> H2ORegressionMetrics: drf
 #> ** Reported on training data. **
 #> ** Metrics reported on Out-Of-Bag training samples **
 #> 
-#> MSE:  4.396321
-#> RMSE:  2.096741
-#> MAE:  1.603602
-#> RMSLE:  0.1184401
-#> Mean Residual Deviance :  4.396321
+#> MSE:  4.895738
+#> RMSE:  2.212632
+#> MAE:  1.84721
+#> RMSLE:  0.1193419
+#> Mean Residual Deviance :  4.895738
 #> 
 #> 
 #> 
@@ -219,5 +219,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#>   10.539 
+#> 4.136637 
 ```

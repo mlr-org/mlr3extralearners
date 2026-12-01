@@ -150,6 +150,9 @@
 - [`mlr_learners_classif.lightgbm`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.lightgbm.md)
   [`LearnerClassifLightGBM`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.lightgbm.md)
   : Classification LightGBM Learner
+- [`mlr_learners_classif.limix`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.limix.md)
+  [`LearnerClassifLimiX`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.limix.md)
+  : LimiX Classification Learner
 - [`mlr_learners_classif.logistic`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.logistic.md)
   [`LearnerClassifLogistic`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.logistic.md)
   : Classification Logistic Regression Learner
@@ -225,6 +228,9 @@
 - [`mlr_learners_classif.rotationForest`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.rotationForest.md)
   [`LearnerClassifRotationForest`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.rotationForest.md)
   : Classification Rotation Forest Learner
+- [`mlr_learners_classif.rpf`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.rpf.md)
+  [`LearnerClassifRandomPlantedForest`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.rpf.md)
+  : Classification Random Planted Forest Learner
 - [`mlr_learners_classif.saeDNN`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.saeDNN.md)
   [`LearnerClassifSaeDNN`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.saeDNN.md)
   : Classification Stacked Autoencoder Deep Neural Network Learner
@@ -360,6 +366,9 @@
 - [`mlr_learners_regr.frbs`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.frbs.md)
   [`LearnerRegrFrbs`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.frbs.md)
   : Regression Fuzzy Rule-based System Learner
+- [`mlr_learners_regr.fuser`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.fuser.md)
+  [`LearnerRegrFuser`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.fuser.md)
+  : Fused Lasso Regression Learner
 - [`mlr_learners_regr.gam`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gam.md)
   [`LearnerRegrGam`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gam.md)
   : Regression Generalized Additive Model Learner
@@ -381,12 +390,21 @@
 - [`mlr_learners_regr.glmboost`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.glmboost.md)
   [`LearnerRegrGLMBoost`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.glmboost.md)
   : Boosted Generalized Linear Regression Learner
+- [`mlr_learners_regr.gpboost`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpboost.md)
+  [`LearnerRegrGPBoost`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpboost.md)
+  : Regression GPBoost Learner
 - [`mlr_learners_regr.gpfit`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpfit.md)
   [`LearnerRegrGPfit`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpfit.md)
   : Regression Gaussian Process Learner (GPfit)
+- [`mlr_learners_regr.gpytorch`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpytorch.md)
+  [`LearnerRegrGPyTorch`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpytorch.md)
+  : GPyTorch Gaussian Process Regression Learner
 - [`mlr_learners_regr.grf`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.grf.md)
   [`LearnerRegrGRF`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.grf.md)
   : Generalized Random Forest Regression Learner
+- [`mlr_learners_regr.gwrf`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gwrf.md)
+  [`LearnerRegrGWRF`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gwrf.md)
+  : Regression Geographically Weighted Random Forest Learner
 - [`mlr_learners_regr.h2o.deeplearning`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.h2o.deeplearning.md)
   [`LearnerRegrH2ODeeplearning`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.h2o.deeplearning.md)
   : Regression H2O Deep Learning Learner
@@ -414,6 +432,9 @@
 - [`mlr_learners_regr.lightgbm`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.lightgbm.md)
   [`LearnerRegrLightGBM`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.lightgbm.md)
   : Regression LightGBM Learner
+- [`mlr_learners_regr.limix`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.limix.md)
+  [`LearnerRegrLimiX`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.limix.md)
+  : LimiX Regression Learner
 - [`mlr_learners_regr.linear_regression`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.linear_regression.md)
   [`LearnerRegrLinearRegression`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.linear_regression.md)
   : Regression Linear Regression Learner From Weka
@@ -472,6 +493,9 @@
 - [`mlr_learners_regr.rfsrc`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rfsrc.md)
   [`LearnerRegrRandomForestSRC`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rfsrc.md)
   : Regression Random Forest SRC Learner
+- [`mlr_learners_regr.rpf`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rpf.md)
+  [`LearnerRegrRandomPlantedForest`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rpf.md)
+  : Regression Random Planted Forest Learner
 - [`mlr_learners_regr.rsm`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rsm.md)
   [`LearnerRegrRSM`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rsm.md)
   : Regression Response Surface Model Learner
@@ -487,12 +511,21 @@
 - [`mlr_learners_regr.smo_reg`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.smo_reg.md)
   [`LearnerRegrSMOreg`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.smo_reg.md)
   : Regression Support Vector Machine Learner
+- [`mlr_learners_regr.stochtree`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.stochtree.md)
+  [`LearnerRegrStochtree`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.stochtree.md)
+  : Stochastic Tree Ensemble BART Regression Learner
+- [`mlr_learners_regr.stochtree_bcf`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.stochtree_bcf.md)
+  [`LearnerRegrStochtreeBCF`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.stochtree_bcf.md)
+  : Stochastic Tree Ensemble Bayesian Causal Forest Regression Learner
 - [`mlr_learners_regr.tabfm`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.tabfm.md)
   [`LearnerRegrTabFM`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.tabfm.md)
   : TabFM Regression Learner
 - [`mlr_learners_regr.tabpfn`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.tabpfn.md)
   [`LearnerRegrTabPFN`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.tabpfn.md)
   : TabPFN Regression Learner
+- [`mlr_learners_regr.xbart`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.xbart.md)
+  [`LearnerRegrXBART`](https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.xbart.md)
+  : Regression Accelerated Bayesian Additive Regression Trees Learner
 
 ## Survival Learners
 

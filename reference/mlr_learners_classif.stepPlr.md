@@ -21,6 +21,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [stepPlr](https://CRAN.R-project.org/package=stepPlr)
 
 ## Parameters
@@ -138,7 +139,7 @@ print(learner)
 #> ── <LearnerClassifStepPlr> (classif.stepPlr): Logistic Regression with a L2 Pena
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and stepPlr
+#> • Packages: mlr3, mlr3extralearners, and stepPlr
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, and numeric
 #> • Encapsulation: none (fallback: -)
@@ -161,25 +162,25 @@ print(learner$model)
 #> 
 #> Coefficients:
 #> Intercept        V1       V10       V11       V12       V13       V14       V15 
-#>  17.94039 -27.16430   6.48247 -27.47452 -13.69680  -0.38761  -1.22001  30.83475 
+#>  15.46669  -3.92513 -60.35914  26.52417 -57.75797   8.78246  11.38031 -12.27127 
 #>       V16       V17       V18       V19        V2       V20       V21       V22 
-#>   0.30215 -18.63065  16.39218   8.87125 -97.23155  -1.49126 -10.92651 -23.86807 
+#>  36.67344 -37.26447  10.53169  19.60734 -21.50472 -14.60882   6.36603 -19.80447 
 #>       V23       V24       V25       V26       V27       V28       V29        V3 
-#>  29.18998 -44.92044  37.74152 -19.99875  34.87553 -26.68253   3.78024  30.33694 
+#>  12.98858 -39.30284  41.63075 -25.95059  25.01189  -9.22985  -6.83715   4.62154 
 #>       V30       V31       V32       V33       V34       V35       V36       V37 
-#> -21.40130  33.55208 -10.56595  -0.27057  11.16131  14.82931  -4.51163  22.65998 
+#> -17.18258  33.85334 -16.87193   2.48467  16.75033 -10.62851  13.81906   7.10347 
 #>       V38       V39        V4       V40       V41       V42       V43       V44 
-#>  11.46181 -13.58652  -3.38047   2.90265 -21.28012  -8.30131 -28.55850   0.95166 
+#>   7.50710 -23.17219   7.23644  18.27092   5.15692 -25.09513 -21.11110  39.78767 
 #>       V45       V46       V47       V48       V49        V5       V50       V51 
-#> -23.92246  -4.47288  -1.25053 -32.17234 -44.47783  -9.49752  68.61109 -63.79810 
+#> -61.88810  -8.64318  51.12815 -53.30960 -40.00295  -6.62984  36.34957 -19.48027 
 #>       V52       V53       V54       V55       V56       V57       V58       V59 
-#> -70.45352 -16.63528  -2.21638  10.95035  15.12118  24.10457  10.22046 -26.81201 
+#>  -5.80118   5.46549   6.66198   6.20846   2.71078  12.74491  -9.49402 -15.06455 
 #>        V6       V60        V7        V8        V9 
-#>  12.05005  -7.55901 -12.33045  42.90588 -29.57520 
+#>  18.99046  -8.40471 -22.85715  73.95039   0.75142 
 #> 
-#>     Null deviance: 190.61 on 138 degrees of freedom
-#> Residual deviance: 17.38 on 94.76 degrees of freedom
-#>             Score: deviance + 4.9 * df = 235.68 
+#>     Null deviance: 191.82 on 138 degrees of freedom
+#> Residual deviance: 9.57 on 96.32 degrees of freedom
+#>             Score: deviance + 4.9 * df = 220.15 
 
 
 # Make predictions for the test rows
@@ -188,5 +189,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2608696 
+#>  0.2898551 
 ```

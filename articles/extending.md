@@ -1,14 +1,23 @@
 # Creating a new Learner
 
+If you work with an AI coding agent, the repository ships the agent
+skill
+[`mlr3-add-learner`](https://github.com/mlr-org/mlr3extralearners/tree/main/.claude/skills/mlr3-add-learner)
+in `.claude/skills/`. Claude Code picks it up automatically in a clone
+of the repository when you ask it to add a learner, e.g., “add a learner
+for [`MASS::rlm`](https://rdrr.io/pkg/MASS/man/rlm.html)”. The skill
+covers learners that wrap an R package and learners that wrap a Python
+package, including the tests and the documentation. You remain
+responsible for the contribution, so use this vignette to review what
+the agent produced.
+
 Many learners are already included in the `mlr3` ecosystem, but there
 are still many more that have not been implemented and so in this
 vignette we will look at how to add a new `Learner` to `mlr3`. Here we
 will already assume a lot of knowledge, so it is best to read the
 [mlr3book](https://mlr3book.mlr-org.com/) first! If you want to
 contribute a new `Learner` to `mlr3extralearners` it is recommended to
-first open an issue to discuss the learner. We will not use it in this
-vignette for the sake of clarity, but recommend using it in practice to
-avoid writing a lot of boilerplate code.
+first open an issue to discuss the learner.
 
 We will first demonstrate what the final class looks like and then we
 will explain it line by line (and method by method). As a working
@@ -104,6 +113,12 @@ include:
 
 - `id`: The ID of the new learner.
 - `packages`: The upstream package name(s) of the implemented learner.
+  `mlr3` loads these packages before training and predicting, also in
+  the worker process when the learner is encapsulated or runs in
+  parallel. A learner that is part of `mlr3extralearners` lists
+  `"mlr3extralearners"` first,
+  e.g. `packages = c("mlr3extralearners", "rpart")`, so that the helper
+  functions and S3 methods of the package are available in the worker.
 - `param_set`: A set of hyperparameters and their descriptions provided
   as a
   [`paradox::ParamSet`](https://paradox.mlr-org.com/reference/ParamSet.html).
@@ -137,17 +152,15 @@ which are:
   information (e.g. learners from `mlr3torch` have this property)
 
 While these properties are rarely needed, it is still important to know
-how to implement them if they do apply. For the first two properties,
-see the [documentation of
-`Learner`](https://mlr3.mlr-org.com/reference/Learner.html) or for a
-concrete implementation the [`XGBoost`
-learners](https://github.com/mlr-org/mlr3learners/blob/main/R/LearnerClassifXgboost.R).
-The documentation on marshaling can be found by running
+how to implement them if they do apply. The first two properties are
+covered in the section [Internal validation and
+tuning](#internal-validation-and-tuning). The documentation on
+marshaling can be found by running
 [`?marshaling`](https://mlr3.mlr-org.com/reference/marshaling.html), and
-for an example on how to implement this see
-[`mlr3torch::LearnerTorch`](https://github.com/mlr-org/mlr3torch/blob/main/R/LearnerTorch.R).
-In any case, if you suspect your learner to have any of these properties
-it is best to first discuss the implementation with the `mlr-org` team.
+the section [Marshaling](#marshaling) shows how to implement it for
+learners that wrap a Python package. In any case, if you suspect your
+learner to have any of these properties it is best to first discuss the
+implementation with the `mlr-org` team.
 
 As a final note, we want to mention that a `Learner` should be
 constructable even when the packages that it uses are not loaded, so the
@@ -273,10 +286,22 @@ hyperparameters. To get the hyperparameters, we call
 `self$param_set$get_values(tag = "train")` and thereby query all
 parameters that are using during `"train"`. Then, the dataset is
 extracted from the `Task`. Because the learner has the property
-`"weights"`, we insert the weights of the task if there are any, by
-calling `$.get_weights()` to retrieve them. Then we obtain the formula
-from the task using `task$formula()` and access the training data using
-`task$data()`. Last, we call the upstream function
+`"weights"`, we insert the weights of the task by calling
+`private$.get_weights(task)`. The method returns the values of the task
+column with the role `weights_learner`, or `NULL` if the task has no
+such column or the user set `learner$use_weights` to `"ignore"`. Always
+retrieve the weights through this method instead of accessing
+`task$weights_learner` directly, because otherwise the `use_weights`
+field has no effect. If the upstream function cannot handle `NULL` as
+weights, pass a replacement via the argument `no_weights_val`,
+e.g. `private$.get_weights(task, no_weights_val = rep(1, task$nrow))`. A
+learner without the `"weights"` property must not call
+`$.get_weights()`, and by default it throws an error when it is trained
+on a task with a `weights_learner` column. Weights with the column role
+`weights_measure` are only used for scoring, so a learner never has to
+deal with them. Then we obtain the formula from the task using
+`task$formula()` and access the training data using `task$data()`. Last,
+we call the upstream function
 [`rpart::rpart()`](https://rdrr.io/pkg/rpart/man/rpart.html) with the
 data and pass all hyperparameters via argument `.args` using the
 [`mlr3misc::invoke()`](https://mlr3misc.mlr-org.com/reference/invoke.html)
@@ -390,6 +415,323 @@ importance = function() {
 }
 ```
 
+## Internal validation and tuning
+
+Some learners, such as boosting algorithms or neural networks, can
+monitor their performance on validation data during training. The same
+data can be used to tune a hyperparameter internally, e.g., the number
+of boosting iterations or epochs via early stopping. The
+`classif.fastai` learner supports both and serves as the example in this
+section.
+
+### Internal validation
+
+A learner that supports internal validation has the `"validation"`
+property and the two active bindings `$validate` and
+`$internal_valid_scores`. The `$validate` field lets the user configure
+how the validation data is constructed, and its value is stored in the
+private field `.validate`.
+
+``` r
+active = list(
+  #' @field internal_valid_scores (named `list()` or `NULL`)\cr
+  #' The validation scores of the final model.
+  internal_valid_scores = function() {
+    self$state$internal_valid_scores
+  },
+
+  #' @field validate (`numeric(1)` or `character(1)` or `NULL`)\cr
+  #' How to construct the internal validation data.
+  #' This parameter can be either `NULL`, a ratio, `"test"`, or `"predefined"`.
+  validate = function(rhs) {
+    if (!missing(rhs)) {
+      private$.validate = assert_validate(rhs)
+    }
+    private$.validate
+  }
+),
+
+private = list(
+  .validate = NULL
+)
+```
+
+`mlr3` constructs the validation data according to `$validate` and makes
+it available in `$.train()` as `task$internal_valid_task`, which is
+`NULL` if no validation is configured. The `$.train()` method passes
+this data to the upstream function and keeps the resulting scores in the
+model.
+
+The private method `$.extract_internal_valid_scores()` then returns the
+final validation scores as a named
+[`list()`](https://rdrr.io/r/base/list.html) of `numeric(1)`. `mlr3`
+calls it after training and stores the result in the state of the
+learner, from where `$internal_valid_scores` reads it. In
+`classif.fastai`, the model keeps the scores of all epochs in the
+`eval_protocol` table, and the extractor returns the last row (slightly
+simplified):
+
+``` r
+
+.extract_internal_valid_scores = function() {
+  if (is.null(self$model$eval_protocol)) {
+    return(NULL)
+  }
+  metric = self$model$tab_learner$metrics[[0]]$name
+  set_names(list(self$model$eval_protocol[nrow(self$model$eval_protocol), metric]), metric)
+}
+```
+
+### Internal tuning
+
+A learner that can tune a hyperparameter during training has the
+`"internal_tuning"` property. Internal tuning often relies on the
+internal validation data, but it does not have to.
+
+The parameter that is tuned internally must be tagged with
+`"internal_tuning"`. Its definition also needs three additional
+arguments:
+
+- `in_tune_fn` converts the search space of the parameter into the
+  values to set for internal tuning, and can check that internal tuning
+  is configured correctly.
+- `disable_in_tune` lists the parameter values to set in order to turn
+  internal tuning off.
+- `aggr` aggregates the internally tuned values of several resampling
+  iterations into one value.
+
+In `classif.fastai`, the number of epochs is tuned by early stopping,
+which is activated by setting the `patience` parameter:
+
+``` r
+
+p_n_epoch = p_int(1L,
+  tags = c("train", "hotstart", "internal_tuning"),
+  default = 5L,
+  aggr = crate(function(x) as.integer(ceiling(mean(unlist(x)))), .parent = topenv()),
+  in_tune_fn = crate(function(domain, param_vals) {
+    if (is.null(param_vals$patience)) {
+      stop("Parameter 'patience' must be set to use internal tuning.")
+    }
+    assert_integerish(domain$upper, len = 1L, any.missing = FALSE)
+  }, .parent = topenv()),
+  disable_in_tune = list(patience = NULL)
+)
+```
+
+Analogous to internal validation, the learner needs the active binding
+`$internal_tuned_values` and the private method
+`$.extract_internal_tuned_values()`. The extractor returns the
+internally tuned values as a named
+[`list()`](https://rdrr.io/r/base/list.html), or `NULL` if internal
+tuning is not active.
+
+``` r
+active = list(
+  #' @field internal_tuned_values (named `list()` or `NULL`)\cr
+  #' The internally tuned values.
+  internal_tuned_values = function() {
+    self$state$internal_tuned_values
+  }
+),
+
+private = list(
+  .extract_internal_tuned_values = function() {
+    if (is.null(self$state$param_vals$patience) || is.null(self$model$eval_protocol)) {
+      return(NULL)
+    }
+    list(n_epoch = max(self$model$eval_protocol$epoch) + 1)
+  }
+)
+```
+
+## Learners that wrap a Python package
+
+Some learners wrap a Python package, e.g., `tabpfn`, `botorch`, or
+`fastai`. These learners use the `reticulate` package, which embeds a
+Python session in the R session and lets you import Python modules and
+call their functions from R. The `classif.tabpfn` learner is a good
+template for a new Python learner.
+
+### Declaring the Python dependencies
+
+Python packages are not listed in the `DESCRIPTION` file. The `packages`
+argument of the constructor only lists R packages. This is
+`"reticulate"` for most learners, e.g., `classif.tabpfn`. A learner that
+also goes through an R wrapper package lists it as well, e.g.,
+`classif.fastai` declares the `fastai` R package. The `$initialize()`
+method must not call any `reticulate` function.
+
+Instead, call
+[`assert_python_packages()`](https://mlr3extralearners.mlr-org.com/reference/assert_python_packages.md)
+at the very beginning of both `$.train()` and `$.predict()`, before any
+module is imported. The function registers the Python requirements with
+[`reticulate::py_require()`](https://rstudio.github.io/reticulate/reference/py_require.html)
+and then checks that the modules are available. The module name is
+derived from the requirement by removing the version constraint, so the
+function only works for packages whose pip name equals the name of the
+imported module. If the names differ, e.g., `scikit-learn` is imported
+as `sklearn`, extend
+[`assert_python_packages()`](https://mlr3extralearners.mlr-org.com/reference/assert_python_packages.md)
+in `R/assertions.R` with a `modules` argument that takes the module
+names explicitly, instead of working around the check inside the
+learner. The `mlr3-add-learner` skill describes this change in
+`references/python-learner.md`. If the user did not configure a Python
+installation, `reticulate` creates an ephemeral environment that
+satisfies the requirements of all learners used in the session. The user
+therefore does not need to install any Python package manually.
+Pip-style version constraints such as `"fastcore<2.0.0"` are allowed,
+but keep the requirements as loose as possible, because pins of
+different learners can conflict.
+
+### Converting between R and Python
+
+`reticulate` converts basic types such as scalars, vectors, and named
+lists automatically when a Python function is called. Python objects
+without an R equivalent, e.g., a fitted model, are not converted. They
+are returned as a reference with the S3 class `python.builtin.object`,
+whose methods and attributes are accessed with `$`.
+
+Use
+[`reticulate::r_to_py()`](https://rstudio.github.io/reticulate/reference/r-py-conversion.html)
+to convert the data before passing it to Python and
+[`reticulate::py_to_r()`](https://rstudio.github.io/reticulate/reference/r-py-conversion.html)
+to convert the predictions back. A few conversions need special care:
+
+- A `double` such as `5` arrives as the float `5.0` in Python.
+  Parameters defined with
+  [`p_int()`](https://paradox.mlr-org.com/reference/Domain.html) are
+  already integers, cast other values with
+  [`as.integer()`](https://rdrr.io/r/base/integer.html).
+- Python’s `None` has no R equivalent that can be stored in a parameter
+  set. Allow the string `"None"` as a special value and replace it with
+  [`reticulate::py_none()`](https://rstudio.github.io/reticulate/reference/py_none.html)
+  in `$.train()`.
+- Indices are zero-based in Python. Let the user pass R indices and
+  subtract one before passing them on.
+- Missing values in integer and logical columns of a data frame are
+  silently corrupted. An integer `NA` arrives as `-2147483648` and a
+  logical `NA` as `False`, and pandas does not report either as missing.
+  Cast these columns to `double` first, so that `NA` is converted to
+  `NaN`.
+
+The following is a simplified version of the `$.train()` and
+`$.predict()` methods of `classif.tabpfn`:
+
+``` r
+.train = function(task) {
+  assert_python_packages(c("torch", "tabpfn"))
+  tabpfn = reticulate::import("tabpfn")
+
+  pars = self$param_set$get_values(tags = "train")
+  if (identical(pars$random_state, "None")) {
+    pars$random_state = reticulate::py_none()
+  }
+
+  x_py = reticulate::r_to_py(as.data.frame(task$data(cols = task$feature_names)))
+  y_py = reticulate::r_to_py(task$truth())
+
+  classifier = mlr3misc::invoke(tabpfn$TabPFNClassifier, .args = pars)
+  fitted = mlr3misc::invoke(classifier$fit, X = x_py, y = y_py)
+
+  structure(list(fitted = fitted), class = "tabpfn_model")
+},
+
+.predict = function(task) {
+  assert_python_packages(c("torch", "tabpfn"))
+  model = self$model$fitted
+
+  x_py = reticulate::r_to_py(as.data.frame(task$data(cols = task$feature_names)))
+
+  if (self$predict_type == "response") {
+    response = reticulate::py_to_r(model$predict(X = x_py))
+    list(response = response)
+  } else {
+    prob = reticulate::py_to_r(model$predict_proba(X = x_py))
+    colnames(prob) = reticulate::py_to_r(model$classes_)
+    list(prob = prob)
+  }
+}
+```
+
+The cast of integer and logical features to `double` is left out here,
+the actual learner does it in the internal helper `tabpfn_data()`.
+
+Note that `$.train()` does not return the Python object itself but a
+list with its own S3 class, here `"tabpfn_model"`. This class is needed
+for marshaling.
+
+### Marshaling
+
+A Python object only exists in the Python session of the current R
+process. It is lost when the learner is saved to disk or sent to another
+R process, which happens during parallelization and with the `"callr"`
+and `"mirai"` encapsulation methods. Every Python learner therefore has
+the `"marshal"` property. `mlr3` then marshals the model automatically
+whenever it crosses a process boundary, so no further code is needed to
+make encapsulation and parallelization work.
+
+The learner needs the public methods `$marshal()` and `$unmarshal()` and
+the active binding `$marshaled`, which only call helper functions from
+`mlr3`:
+
+``` r
+public = list(
+  #' @description
+  #' Marshal the learner's model.
+  #' @param ... (any)\cr
+  #'   Additional arguments passed to [`mlr3::marshal_model()`][mlr3::marshaling()].
+  marshal = function(...) {
+    learner_marshal(.learner = self, ...)
+  },
+
+  #' @description
+  #' Unmarshal the learner's model.
+  #' @param ... (any)\cr
+  #'   Additional arguments passed to [`mlr3::unmarshal_model()`][mlr3::marshaling()].
+  unmarshal = function(...) {
+    learner_unmarshal(.learner = self, ...)
+  }
+),
+
+active = list(
+  #' @field marshaled (`logical(1)`)\cr
+  #' Whether the learner has been marshaled.
+  marshaled = function() {
+    learner_marshaled(self)
+  }
+)
+```
+
+The model itself is marshaled by the S3 methods
+[`marshal_model()`](https://mlr3.mlr-org.com/reference/marshaling.html)
+and
+[`unmarshal_model()`](https://mlr3.mlr-org.com/reference/marshaling.html)
+for the class of the model. Python objects are serialized with Python’s
+`pickle` module. `mlr3extralearners` provides the internal helpers
+`marshal_python_model()` and `unmarshal_python_model()` for this. They
+pickle the element `slot` of the model to a raw vector and back, and
+keep all other elements of the model, which must be plain R objects. The
+`packages` argument takes the Python requirements that are needed to
+unpickle the object.
+
+``` r
+
+#' @export
+marshal_model.tabpfn_model = function(model, inplace = FALSE, ...) {
+  marshal_python_model(model, slot = "fitted", packages = c("torch", "tabpfn"))
+}
+
+#' @export
+unmarshal_model.tabpfn_model_marshaled = function(model, inplace = FALSE, ...) {
+  unmarshal_python_model(model, slot = "fitted", packages = c("torch", "tabpfn"))
+}
+```
+
+The class of the marshaled model is the class of the model with the
+suffix `"_marshaled"`. Run `devtools::document()` afterwards to register
+the S3 methods in the `NAMESPACE`.
+
 ## Testing the learner
 
 Once your learner is created, you should write tests to verify its
@@ -426,6 +768,57 @@ learner$importance()
     ## 724.18935 721.08062 702.29023 573.72817 442.05737 395.01237  31.36333  15.68167
 
 If it runs without erroring, that’s a very good start!
+
+### Weights
+
+If the learner has the `"weights"` property, check that the weights
+actually reach the upstream function. The autotest below only verifies
+that `$.get_weights()` is called during training, not that its result is
+passed on. To check this, assign the column role `weights_learner` to a
+weight column and compare the result with the unweighted learner from
+above. Here we give the cars with a manual transmission (`am == 1`) 30
+times the weight of the other cars.
+
+``` r
+
+manual = task$data(cols = "am")$am == 1
+
+task_weighted = tsk("mtcars")
+task_weighted$cbind(data.frame(w = ifelse(manual, 30, 1)))
+task_weighted$set_col_roles("w", roles = "weights_learner")
+
+learner_weighted = LearnerRegrRpartSimple$new()
+learner_weighted$train(task_weighted)
+
+rows = task$row_ids[manual]
+learner$predict(task, row_ids = rows)$score(msr("regr.mse"))
+```
+
+    ## regr.mse 
+    ## 13.99279
+
+``` r
+
+learner_weighted$predict(task_weighted, row_ids = rows)$score(msr("regr.mse"))
+```
+
+    ## regr.mse 
+    ## 7.060662
+
+The weighted learner fits the cars with a manual transmission much
+better than the unweighted learner, so the weights are used. When
+`use_weights` is set to `"ignore"`, the result has to be the same as
+without weights.
+
+``` r
+
+learner_weighted$use_weights = "ignore"
+learner_weighted$train(task_weighted)
+learner_weighted$predict(task_weighted, row_ids = rows)$score(msr("regr.mse"))
+```
+
+    ## regr.mse 
+    ## 13.99279
 
 ### Autotest
 
@@ -470,6 +863,38 @@ test_that("autotest", {
 
     # Test passed with 20 successes 🥇.
 
+### Running the tests in mlr3extralearners
+
+Install the package before you test a learner that you add to
+`mlr3extralearners`. `devtools::test()` loads the source code with
+`load_all()`, but two checks use the installed package:
+
+- The encapsulation stage of the autotest trains the learner in a
+  `mirai` daemon. The daemon is a separate R process that loads the
+  installed `mlr3extralearners`. Without a fresh install, the stage
+  fails because the daemon cannot find the new learner.
+- `expect_learner()` with `check_man = TRUE` searches the help index of
+  the installed package for the manual page of the learner. Run
+  `devtools::document()` first, so that the manual page exists when you
+  install.
+
+``` r
+
+devtools::document()
+devtools::install(quick = TRUE, upgrade = FALSE)
+devtools::test(filter = "^C50_classif_C50")
+```
+
+Install again after every change to the learner file, otherwise the
+daemon runs the old code.
+
+`devtools::test()` runs `tests/testthat/setup.R`, which starts one
+persistent daemon for the encapsulation stage. If you run a test file
+line by line in an interactive session, source `tests/testthat/helper.R`
+and `tests/testthat/setup.R` first. Without the persistent daemon,
+`mirai` starts a new R process for every encapsulated call, which makes
+the autotest much slower.
+
 ### Skipping tests for optional dependencies
 
 Always add an explicit skip at the top of test files for all learners,
@@ -483,56 +908,89 @@ skip_if_not_installed("RpkgName")
 This ensures tests fail gracefully on GitHub Actions, where we have a
 specific workflow that doesn’t install packages listed in `Suggests`.
 
-For `Python`-based learners, use the corresponding `reticulate` helper:
+For Python learners, skip the tests if the Python environment of the
+learner is not available:
 
 ``` r
 
-skip_if_not_installed_py("PythonpkgName")
+skip_if_not_installed("reticulate")
+skip_if_not_installed("callr")
+skip_if_no_python_env("tabpfn")
 ```
 
 ### Special considerations for Python learners
 
-`Python`-based learners (via reticulate) **must be isolated from the
-main R session** during testing. This is required for both correctness
-and stability.
-
-In particular:
-
-- Python learners often depend on Python `torch`, while some R learners
-  depend on the R `torch` package, which loads `libtorch`.
-- Loading multiple `libtorch` binaries (from R and Python, or from
-  different builds) in the same R session can lead to crashes.
-- Different Python learners often require conflicting package
-  dependencies.
-
-Therefore, all Python learner tests must be executed in a fresh R
-session using `callr`.
-
-A minimal pattern looks like this:
+The tests of a Python learner do not use the ephemeral environment that
+`reticulate` creates for users. They run in a virtual environment with
+pinned package versions, so that the tests are reproducible. Each group
+of learners that share their requirements has its own environment, which
+is defined in `R/install_python_test_envs.R`:
 
 ``` r
 
-skip_if_not_installed_py("torch", "tabpfn")
-test_that("autotest: classif.tabpfn", {
-  expect_true(callr::r(function() {
-    Sys.setenv(RETICULATE_PYTHON = "managed")
+tabpfn = list(
+  python = "3.12",
+  packages = c(
+    "torch==2.13.0",
+    "tabpfn==8.1.0"
+  )
+)
+```
 
-    library(mlr3)
-    library(mlr3extralearners)
+Create the environment locally with
+`mlr3extralearners:::install_python_test_envs("tabpfn")`. The pins only
+define the tested versions, the requirements of the learner itself stay
+unpinned.
 
-    lapply(
-      list.files(system.file("testthat", package = "mlr3"),
-                 pattern = "^helper.*\\.[rR]",
-                 full.names = TRUE),
-      source
-    )
+Python learners **must be isolated from the main R session** during
+testing:
 
+- `reticulate` binds one Python installation per R session, so learners
+  with different environments cannot be tested in the same session.
+- Python learners often depend on Python `torch`, while some R learners
+  depend on the R `torch` package. Loading several `libtorch` binaries
+  in the same R session can lead to crashes.
+
+Therefore, the body of every test is wrapped in `run_py_test()`. The
+function runs the code in a fresh R session with the environment of the
+group activated, the `mlr3` test helpers sourced, and a `mirai` daemon
+set up for the encapsulation stage of the autotest.
+
+``` r
+
+test_that("autotest", {
+  expect_true(run_py_test("tabpfn", function() {
     learner = lrn("classif.tabpfn")
     expect_learner(learner)
 
+    # reproducibility is not guaranteed, hence check_replicable = FALSE
     result = run_autotest(learner, check_replicable = FALSE)
-    testthat::expect_true(result, info = result$error)
-    TRUE
+    expect_true(result, info = result$error)
+  }))
+})
+```
+
+The fresh R session loads the installed version of `mlr3extralearners`,
+so install the package with `devtools::install()` before running the
+tests.
+
+Also test that marshaling works. Python objects cannot be compared after
+unmarshaling, so compare the predictions instead:
+
+``` r
+
+test_that("marshaling works", {
+  expect_true(run_py_test("tabpfn", function() {
+    learner = lrn("classif.tabpfn")
+    task = tsk("iris")
+    learner$train(task)
+    prediction = learner$predict(task)
+
+    expect_invisible(learner$marshal())
+    expect_true(learner$marshaled)
+    expect_invisible(learner$unmarshal())
+    expect_false(learner$marshaled)
+    expect_equal(learner$predict(task), prediction)
   }))
 })
 ```
@@ -699,8 +1157,13 @@ requirements that have to be satisfied:
   `.extralrns_dict$add("<learner-id>", <LearnerClassName>)` to the
   bottom of the learner file to add the learner to the learners
   `Dictionary`.
+- List `"mlr3extralearners"` as the first entry of the `packages`
+  argument of the learner.
 - Add the learner dependencies to *Suggests* (and not e.g. to *Imports*)
-  in the DESCRIPTION file.
+  in the DESCRIPTION file. State the minimum working version,
+  e.g. `aorsf (>= 0.1.6)`. This is the latest CRAN or GitHub release at
+  the time you add the learner. Raise the version whenever an upstream
+  change breaks the learner and the fix depends on the new release.
 - The learner must be properly documented. Check the other learners for
   how to do this.
 - Conforming to the `mlr3` [style

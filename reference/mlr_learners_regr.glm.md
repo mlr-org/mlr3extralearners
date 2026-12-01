@@ -44,6 +44,8 @@ instantiated via
 | epsilon | numeric | 1e-08 |  | \\(-\infty, \infty)\\ |
 | maxit | numeric | 25 |  | \\(-\infty, \infty)\\ |
 | trace | logical | FALSE | TRUE, FALSE | \- |
+| tol | numeric | \- |  | \\\[0, \infty)\\ |
+| wtol | numeric | 0 |  | \\\[0, \infty)\\ |
 | dispersion | untyped | NULL |  | \- |
 | type | character | link | response, link, terms | \- |
 | use_pred_offset | logical | TRUE | TRUE, FALSE | \- |
@@ -57,6 +59,12 @@ instantiated via
   - Adjusted default: `"response"`
 
   - Reason for change: Response scale more natural for predictions.
+
+## Custom mlr3 parameters
+
+- `tol` and `wtol` are passed to
+  [`stats::glm.control()`](https://rdrr.io/r/stats/glm.control.html) and
+  require R \>= 4.7.0.
 
 ## Offset
 
@@ -213,13 +221,13 @@ print(learner$model)
 #> 
 #> Coefficients:
 #> (Intercept)           am         carb          cyl         disp         drat  
-#>     8.39926      4.64796      0.57790     -0.15838      0.01280      1.90680  
+#>   14.016179     7.467691    -1.149660    -1.199050     0.008255    -1.644621  
 #>        gear           hp         qsec           vs           wt  
-#>    -1.18209     -0.03731      1.06830     -1.00840     -2.92654  
+#>   -0.768912     0.025837     1.713214    -4.054790    -3.902981  
 #> 
 #> Degrees of Freedom: 20 Total (i.e. Null);  10 Residual
-#> Null Deviance:       643.3 
-#> Residual Deviance: 81.36     AIC: 112
+#> Null Deviance:       852.2 
+#> Residual Deviance: 111.8     AIC: 118.7
 
 
 # Make predictions for the test rows
@@ -228,5 +236,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 10.05175 
+#>  16.9762 
 ```

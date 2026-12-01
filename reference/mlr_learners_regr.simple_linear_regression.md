@@ -47,6 +47,7 @@ instantiated via
 - Feature Types: “integer”, “numeric”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -207,7 +208,7 @@ print(learner)
 #> ── <LearnerRegrSimpleLinearRegression> (regr.simple_linear_regression): Simple L
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response]
 #> • Feature Types: integer and numeric
 #> • Encapsulation: none (fallback: -)
@@ -226,7 +227,7 @@ learner$train(task, row_ids = ids$train)
 print(learner$model)
 #> Linear regression on wt
 #> 
-#> -5.26 * wt + 37.65
+#> -5.52 * wt + 37.45
 #> 
 #> Predicting 0 if attribute value is missing.
 #> 
@@ -238,5 +239,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 7.543995 
+#> 12.89315 
 ```

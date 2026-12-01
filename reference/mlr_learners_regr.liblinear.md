@@ -37,17 +37,18 @@ instantiated via
 
 ## Parameters
 
-|          |         |         |             |                       |
-|----------|---------|---------|-------------|-----------------------|
-| Id       | Type    | Default | Levels      | Range                 |
-| type     | integer | 11      |             | \\\[11, 13\]\\        |
-| cost     | numeric | 1       |             | \\\[0, \infty)\\      |
-| bias     | numeric | 1       |             | \\(-\infty, \infty)\\ |
-| svr_eps  | numeric | NULL    |             | \\\[0, \infty)\\      |
-| cross    | integer | 0       |             | \\\[0, \infty)\\      |
-| verbose  | logical | FALSE   | TRUE, FALSE | \-                    |
-| findC    | logical | FALSE   | TRUE, FALSE | \-                    |
-| useInitC | logical | TRUE    | TRUE, FALSE | \-                    |
+|                |         |         |             |                       |
+|----------------|---------|---------|-------------|-----------------------|
+| Id             | Type    | Default | Levels      | Range                 |
+| type           | integer | 11      |             | \\\[11, 13\]\\        |
+| cost           | numeric | 1       |             | \\\[0, \infty)\\      |
+| bias           | numeric | 1       |             | \\(-\infty, \infty)\\ |
+| svr_eps        | numeric | NULL    |             | \\\[0, \infty)\\      |
+| cross          | integer | 0       |             | \\\[0, \infty)\\      |
+| verbose        | logical | FALSE   | TRUE, FALSE | \-                    |
+| findC          | logical | FALSE   | TRUE, FALSE | \-                    |
+| useInitC       | logical | TRUE    | TRUE, FALSE | \-                    |
+| regularizeBias | logical | TRUE    | TRUE, FALSE | \-                    |
 
 ## Initial parameter values
 
@@ -188,10 +189,10 @@ print(learner$model)
 #> [1] 11
 #> 
 #> $W
-#>              am        carb       cyl        disp      drat      gear
-#> [1,] 0.07824988 0.001793619 0.1785851 -0.03029218 0.3143768 0.2995432
-#>                hp     qsec         vs         wt       Bias
-#> [1,] -0.001758149 1.375343 0.08167308 0.08658895 0.07005974
+#>            am      carb      cyl        disp     drat     gear        hp
+#> [1,] 2.380666 -1.505558 1.046828 0.003764305 2.362247 2.328178 0.0123076
+#>           qsec       vs        wt      Bias
+#> [1,] 0.4265786 1.575258 -3.453206 0.1821671
 #> 
 #> $Bias
 #> [1] 1
@@ -209,5 +210,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 14.84343 
+#> 19.15671 
 ```

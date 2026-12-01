@@ -21,6 +21,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [klaR](https://CRAN.R-project.org/package=klaR)
 
 ## Parameters
@@ -148,7 +149,7 @@ print(learner)
 #> ── <LearnerClassifRda> (classif.rda): Regularized Discriminant Analysis ────────
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and klaR
+#> • Packages: mlr3, mlr3extralearners, and klaR
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -169,16 +170,16 @@ print(learner$model)
 #> rda(formula = formula, data = data)
 #> 
 #> Regularization parameters: 
-#>     gamma    lambda 
-#> 0.4013720 0.5323512 
+#>      gamma     lambda 
+#> 0.05885495 0.78830707 
 #> 
 #> Prior probabilities of groups: 
 #>         M         R 
-#> 0.4964029 0.5035971 
+#> 0.5755396 0.4244604 
 #> 
 #> Misclassification rate: 
-#>        apparent: 4.317 %
-#> cross-validated: 13.815 %
+#>        apparent: 0.719 %
+#> cross-validated: 14.386 %
 
 
 # Make predictions for the test rows
@@ -187,5 +188,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.1594203 
+#>  0.2898551 
 ```

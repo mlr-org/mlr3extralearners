@@ -42,6 +42,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -201,7 +202,7 @@ print(learner)
 #> ── <LearnerRegrDecisionStump> (regr.decision_stump): Decision Stump ────────────
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response]
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -222,9 +223,9 @@ print(learner$model)
 #> 
 #> Classifications
 #> 
-#> wt <= 3.16 : 23.442857142857147
-#> wt > 3.16 : 15.478571428571428
-#> wt is missing : 18.133333333333333
+#> cyl <= 5.0 : 28.4
+#> cyl > 5.0 : 16.962500000000002
+#> cyl is missing : 19.685714285714283
 #> 
 
 
@@ -234,5 +235,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 36.16108 
+#> 21.37882 
 ```

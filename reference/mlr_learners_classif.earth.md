@@ -195,13 +195,13 @@ learner$train(task, row_ids = ids$train)
 print(learner$model)
 #> GLM (family binomial, link logit):
 #>  nulldev  df       dev  df   devratio     AIC iters converged
-#>  192.515 138     34.45 124      0.821   64.45     8         1
+#>  192.112 138   32.6653 123       0.83   64.67     9         1
 #> 
-#> Earth selected 15 of 22 terms, and 10 of 60 predictors
+#> Earth selected 16 of 22 terms, and 11 of 60 predictors
 #> Termination condition: RSq changed by less than 0.001 at 22 terms
-#> Importance: V12, V49, V21, V50, V46, V42, V52, V27, V26, V36, V1-unused, ...
-#> Number of terms at each degree of interaction: 1 14 (additive model)
-#> Earth GCV 0.1144828    RSS 9.965772    GRSq 0.5480491    RSq 0.7128436
+#> Importance: V11, V31, V36, V43, V17, V27, V60, V49, V26, V23, V50, ...
+#> Number of terms at each degree of interaction: 1 15 (additive model)
+#> Earth GCV 0.1124321    RSS 9.434589    GRSq 0.5548531    RSq 0.727358
 
 
 # Make predictions for the test rows

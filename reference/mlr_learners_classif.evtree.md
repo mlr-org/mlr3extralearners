@@ -106,7 +106,7 @@ print(learner)
 #> ── <LearnerClassifEvtree> (classif.evtree): Evolutionary learning of globally op
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and evtree
+#> • Packages: mlr3, mlr3extralearners, and evtree
 #> • Predict Types: [response] and prob
 #> • Feature Types: integer, numeric, and factor
 #> • Encapsulation: none (fallback: -)
@@ -135,18 +135,18 @@ print(learner$model)
 #> 
 #> Fitted party:
 #> [1] root
-#> |   [2] V49 < 0.0777
-#> |   |   [3] V22 < 0.7333
-#> |   |   |   [4] V37 < 0.2413
-#> |   |   |   |   [5] V49 < 0.0364: R (n = 15, err = 13.3%)
-#> |   |   |   |   [6] V49 >= 0.0364: M (n = 11, err = 0.0%)
-#> |   |   |   [7] V37 >= 0.2413: R (n = 36, err = 0.0%)
-#> |   |   [8] V22 >= 0.7333
-#> |   |   |   [9] V43 < 0.1788
-#> |   |   |   |   [10] V8 < 0.14: R (n = 14, err = 7.1%)
-#> |   |   |   |   [11] V8 >= 0.14: M (n = 8, err = 12.5%)
-#> |   |   |   [12] V43 >= 0.1788: M (n = 31, err = 9.7%)
-#> |   [13] V49 >= 0.0777: M (n = 24, err = 12.5%)
+#> |   [2] V11 < 0.2143
+#> |   |   [3] V45 < 0.1669: R (n = 43, err = 7.0%)
+#> |   |   [4] V45 >= 0.1669
+#> |   |   |   [5] V4 < 0.0378: R (n = 7, err = 28.6%)
+#> |   |   |   [6] V4 >= 0.0378: M (n = 13, err = 7.7%)
+#> |   [7] V11 >= 0.2143
+#> |   |   [8] V51 < 0.0167
+#> |   |   |   [9] V7 < 0.214
+#> |   |   |   |   [10] V52 < 0.0052: R (n = 8, err = 12.5%)
+#> |   |   |   |   [11] V52 >= 0.0052: M (n = 28, err = 14.3%)
+#> |   |   |   [12] V7 >= 0.214: R (n = 8, err = 0.0%)
+#> |   |   [13] V51 >= 0.0167: M (n = 32, err = 6.2%)
 #> 
 #> Number of inner nodes:    6
 #> Number of terminal nodes: 7
@@ -158,5 +158,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2753623 
+#>  0.2463768 
 ```

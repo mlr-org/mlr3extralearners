@@ -1,6 +1,7 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://mlr3extralearners.mlr-org.com/404.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/AGENTS.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/CLAUDE.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/CODE_OF_CONDUCT.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/CONTRIBUTING.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/LICENSE-text.html</loc></url>
@@ -64,6 +65,7 @@
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.ksvm.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.liblinear.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.lightgbm.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.limix.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.logistic.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.lssvm.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.lvq1.html</loc></url>
@@ -89,6 +91,7 @@
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.reptree.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.rfsrc.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.rotationForest.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.rpf.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.saeDNN.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.sda.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_classif.sdlda.html</loc></url>
@@ -135,6 +138,7 @@
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.exhaustive_search.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.fnn.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.frbs.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.fuser.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gam.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gamboost.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gaussian_processes.html</loc></url>
@@ -142,8 +146,11 @@
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gbm.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.glm.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.glmboost.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpboost.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpfit.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gpytorch.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.grf.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.gwrf.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.h2o.deeplearning.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.h2o.gbm.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.h2o.glm.html</loc></url>
@@ -153,6 +160,7 @@
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.laGP.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.liblinear.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.lightgbm.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.limix.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.linear_regression.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.lmer.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.m5p.html</loc></url>
@@ -172,13 +180,17 @@
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.random_tree.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.reptree.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rfsrc.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rpf.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rsm.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.rvm.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.sgd.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.simple_linear_regression.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.smo_reg.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.stochtree.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.stochtree_bcf.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.tabfm.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.tabpfn.html</loc></url>
+<url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_regr.xbart.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_surv.aorsf.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_surv.bart.html</loc></url>
 <url><loc>https://mlr3extralearners.mlr-org.com/reference/mlr_learners_surv.blackboost.html</loc></url>

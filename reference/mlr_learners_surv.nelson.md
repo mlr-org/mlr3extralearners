@@ -170,7 +170,7 @@ ids = partition(task)
 learner$train(task, row_ids = ids$train)
 
 print(learner$model)
-#> Call: survfit(formula = task$formula(1), data = task$data())
+#> Call: survfit(formula = task$formula("1"), data = task$data())
 #> 
 #>        n events median 0.95LCL 0.95UCL
 #> [1,] 670    217     NA      NA      NA

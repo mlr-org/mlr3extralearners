@@ -22,6 +22,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [randomForestSRC](https://CRAN.R-project.org/package=randomForestSRC)
 
 ## Parameters
@@ -243,7 +244,7 @@ print(learner)
 #> ── <LearnerClassifImbalancedRandomForestSRC> (classif.imbalanced_rfsrc): Imbalan
 #> • Model: -
 #> • Parameters: importance=TRUE
-#> • Packages: mlr3 and randomForestSRC
+#> • Packages: mlr3, mlr3extralearners, and randomForestSRC
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -261,10 +262,10 @@ learner$train(task, row_ids = ids$train)
 
 print(learner$model)
 #>                          Sample size: 139
-#>            Frequency of class labels: M=71, R=68
+#>            Frequency of class labels: M=72, R=67
 #>                      Number of trees: 3000
 #>            Forest terminal node size: 1
-#>        Average no. of terminal nodes: 17.0657
+#>        Average no. of terminal nodes: 16.693
 #> No. of variables tried at each split: 8
 #>               Total no. of variables: 60
 #>        Resampling used to grow trees: swor
@@ -273,47 +274,47 @@ print(learner$model)
 #>                               Family: class
 #>                       Splitting rule: auc *random*
 #>        Number of random split points: 10
-#>                     Imbalanced ratio: 1.0441
-#>                    (OOB) Brier score: 0.1369293
-#>         (OOB) Normalized Brier score: 0.54771721
-#>                            (OOB) AUC: 0.91031483
-#>                       (OOB) Log-loss: 0.4328054
-#>                         (OOB) PR-AUC: 0.91147849
-#>                         (OOB) G-mean: 0.81157737
-#>    (OOB) Requested performance error: 0.18842263
+#>                     Imbalanced ratio: 1.0746
+#>                    (OOB) Brier score: 0.12580115
+#>         (OOB) Normalized Brier score: 0.50320461
+#>                            (OOB) AUC: 0.94465174
+#>                       (OOB) Log-loss: 0.41197839
+#>                         (OOB) PR-AUC: 0.94659311
+#>                         (OOB) G-mean: 0.88050566
+#>    (OOB) Requested performance error: 0.50320461, 0.25160231, 0.25160231
 #> 
 #> Confusion matrix:
 #> 
 #>           predicted
-#>   observed  M  R class.error
-#>          M 60 11      0.1549
-#>          R 15 53      0.2206
+#>   observed  M  R class.error class.freq
+#>          M 68  4      0.0556         72
+#>          R 12 55      0.1791         67
 #> 
-#>       (OOB) Misclassification rate: 0.1870504
+#>       (OOB) Misclassification rate: 0.1151079
 #> 
 #> Random-classifier baselines (uniform):
-#>    Brier: 0.25   Normalized Brier: 1   Log-loss: 0.69314718
+#>    Brier: 0.25   Normalized Brier: 1   Log-loss: 0.69314718   PR-AUC: 0.48201439
 print(learner$importance())
-#>          V36          V27          V28          V51          V15          V16 
-#>  0.024750240  0.023303744  0.023303744  0.018327055  0.015460032  0.015460032 
-#>          V17          V20          V33          V18          V35          V37 
-#>  0.015460032  0.015460032  0.015460032  0.008853136  0.008853136  0.008853136 
-#>          V52          V23          V24          V30          V32          V34 
-#>  0.008853136  0.007692850  0.007692850  0.007692850  0.007692850  0.007692850 
-#>          V38          V43           V5          V55           V6          V60 
-#>  0.007692850  0.007692850  0.007692850  0.007692850  0.007692850  0.007692850 
-#>           V8           V4          V45          V49           V1          V14 
-#>  0.007692850  0.001021495  0.001021495  0.001021495  0.000000000  0.000000000 
-#>          V19           V2          V22          V25          V26          V29 
-#>  0.000000000  0.000000000  0.000000000  0.000000000  0.000000000  0.000000000 
-#>          V41          V42          V44          V46          V48          V50 
-#>  0.000000000  0.000000000  0.000000000  0.000000000  0.000000000  0.000000000 
-#>          V53          V54          V56          V57          V58           V7 
-#>  0.000000000  0.000000000  0.000000000  0.000000000  0.000000000  0.000000000 
-#>           V9           V3          V31          V39          V40          V59 
-#> -0.005595398 -0.007620612 -0.007620612 -0.007620612 -0.007620612 -0.007620612 
-#>          V10          V12          V47          V21          V11          V13 
-#> -0.013415411 -0.014419052 -0.014419052 -0.015170983 -0.028837171 -0.028837171 
+#>          V12          V11          V23          V21           V9          V51 
+#> 0.1555311593 0.0986379442 0.0620242833 0.0547478785 0.0512358818 0.0468665809 
+#>          V52          V48          V36          V49          V45          V16 
+#> 0.0468639866 0.0422420946 0.0370459455 0.0365392876 0.0326742721 0.0287517851 
+#>          V27          V20          V10          V22          V17          V43 
+#> 0.0283621405 0.0253884168 0.0245875338 0.0236355583 0.0228636908 0.0225596784 
+#>          V37          V31          V15          V46          V26          V28 
+#> 0.0206825510 0.0192488566 0.0186743754 0.0140492582 0.0136128439 0.0133423200 
+#>          V24          V47          V44          V13          V25          V39 
+#> 0.0130494472 0.0127973567 0.0124101650 0.0122476719 0.0121789878 0.0109187951 
+#>          V18          V59          V14          V35           V5          V58 
+#> 0.0106513536 0.0097963795 0.0093531448 0.0090090137 0.0087983973 0.0087708079 
+#>           V4          V19          V38          V55           V8          V32 
+#> 0.0080383442 0.0080212257 0.0079230001 0.0073481468 0.0071827572 0.0063052548 
+#>          V29           V2           V6          V60           V3          V50 
+#> 0.0061360623 0.0058584135 0.0056824391 0.0051365678 0.0045906959 0.0044061703 
+#>          V33          V57          V42          V41          V40          V34 
+#> 0.0041768539 0.0040520109 0.0036350881 0.0036006633 0.0035634566 0.0035179546 
+#>           V1          V30          V54          V53          V56           V7 
+#> 0.0031537273 0.0027050037 0.0023926530 0.0017272197 0.0006047496 0.0004443049 
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
@@ -321,5 +322,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.1594203 
+#>   0.173913 
 ```

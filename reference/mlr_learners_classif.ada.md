@@ -193,17 +193,17 @@ print(learner$model)
 #> Final Confusion Matrix for Data:
 #>           Final Prediction
 #> True value  M  R
-#>          M 75  0
-#>          R  1 63
+#>          M 79  0
+#>          R  0 60
 #> 
-#> Train Error: 0.007 
+#> Train Error: 0 
 #> 
-#> Out-Of-Bag Error:  0.036  iteration= 31 
+#> Out-Of-Bag Error:  0.029  iteration= 46 
 #> 
 #> Additional Estimates of number of iterations:
 #> 
 #> train.err1 train.kap1 
-#>         46         46 
+#>         38         38 
 #> 
 
 
@@ -213,5 +213,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>   0.173913 
+#>  0.2173913 
 ```

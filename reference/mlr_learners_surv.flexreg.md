@@ -1,7 +1,7 @@
 # Survival Flexible Parametric Learner
 
 Flexible parametric learner. Calls
-[`flexsurv::flexsurvreg()`](http://chjackson.github.io/flexsurv-dev/reference/flexsurvreg.md)
+[`flexsurv::flexsurvreg()`](https://chjackson.github.io/flexsurv/reference/flexsurvreg.html)
 from [flexsurv](https://CRAN.R-project.org/package=flexsurv).
 
 ## Dictionary

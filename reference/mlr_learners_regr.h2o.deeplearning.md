@@ -221,29 +221,29 @@ print(learner$model)
 #> ==============
 #> 
 #> H2ORegressionModel: deeplearning
-#> Model ID:  DeepLearning_model_R_1789486566152_109 
+#> Model ID:  DeepLearning_model_R_1796126294605_109 
 #> Status of Neuron Layers: predicting mpg, regression, gaussian distribution, Quadratic loss, 42,601 weights/biases, 508.1 KB, 210 training samples, mini-batch size 1
 #>   layer units      type dropout       l1       l2 mean_rate rate_rms momentum
 #> 1     1    10     Input  0.00 %       NA       NA        NA       NA       NA
-#> 2     2   200 Rectifier  0.00 % 0.000000 0.000000  0.006661 0.003997 0.000000
-#> 3     3   200 Rectifier  0.00 % 0.000000 0.000000  0.020906 0.033470 0.000000
-#> 4     4     1    Linear      NA 0.000000 0.000000  0.000518 0.000380 0.000000
+#> 2     2   200 Rectifier  0.00 % 0.000000 0.000000  0.005519 0.005956 0.000000
+#> 3     3   200 Rectifier  0.00 % 0.000000 0.000000  0.025663 0.107216 0.000000
+#> 4     4     1    Linear      NA 0.000000 0.000000  0.010394 0.100595 0.000000
 #>   mean_weight weight_rms mean_bias bias_rms
 #> 1          NA         NA        NA       NA
-#> 2   -0.001006   0.097554  0.487969 0.008662
-#> 3   -0.001494   0.069941  0.995808 0.004756
-#> 4   -0.002769   0.086908 -0.000635 0.000000
+#> 2   -0.000196   0.098876  0.499159 0.001685
+#> 3   -0.000615   0.069482  0.999719 0.001164
+#> 4   -0.002376   0.102116 -0.000101 0.000000
 #> 
 #> 
 #> H2ORegressionMetrics: deeplearning
 #> ** Reported on training data. **
 #> ** Metrics reported on full training frame **
 #> 
-#> MSE:  9.129473
-#> RMSE:  3.021502
-#> MAE:  2.230904
-#> RMSLE:  0.1250012
-#> Mean Residual Deviance :  9.129473
+#> MSE:  5.89713
+#> RMSE:  2.428401
+#> MAE:  1.962159
+#> RMSLE:  0.1308514
+#> Mean Residual Deviance :  5.89713
 #> 
 #> 
 #> 
@@ -252,9 +252,13 @@ print(learner$model)
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
+#> Found more than one class "textConnection" in cache; using the first, from namespace 'BiocGenerics'
+#> Also defined by ‘RJSONIO’
+#> Found more than one class "textConnection" in cache; using the first, from namespace 'BiocGenerics'
+#> Also defined by ‘RJSONIO’
 
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 11.16122 
+#> 13.33876 
 ```

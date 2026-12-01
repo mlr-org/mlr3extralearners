@@ -25,6 +25,7 @@ instantiated via
 - Feature Types: “integer”, “numeric”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [sparsediscrim](https://CRAN.R-project.org/package=sparsediscrim)
 
 ## Parameters
@@ -139,7 +140,7 @@ print(learner)
 #> ── <LearnerClassifDiagLda> (classif.dlda): Diagonal Linear Discriminant Analysis
 #> • Model: -
 #> • Parameters: list()
-#> • Packages: mlr3 and sparsediscrim
+#> • Packages: mlr3, mlr3extralearners, and sparsediscrim
 #> • Predict Types: [response] and prob
 #> • Feature Types: integer and numeric
 #> • Encapsulation: none (fallback: -)
@@ -162,7 +163,7 @@ print(learner$model)
 #> Number of Features: 60 
 #> 
 #> Classes and Prior Probabilities:
-#>   M (53.24%), R (46.76%) 
+#>   M (49.64%), R (50.36%) 
 
 
 # Make predictions for the test rows
@@ -171,5 +172,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.3913043 
+#>  0.2753623 
 ```

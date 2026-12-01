@@ -219,21 +219,23 @@ print(learner$model)
 #> 
 #> Fitted party:
 #> [1] root
-#> |   [2] age <= 71
+#> |   [2] age <= 70
 #> |   |   [3] revascdays <= 171
-#> |   |   |   [4] revasc <= 0
-#> |   |   |   |   [5] los <= 3: 10.000 (n = 34)
-#> |   |   |   |   [6] los > 3: 45.000 (n = 45)
-#> |   |   |   [7] revasc > 0: Inf (n = 221)
-#> |   |   [8] revascdays > 171: Inf (n = 88)
-#> |   [9] age > 71
-#> |   |   [10] revascdays <= 173
-#> |   |   |   [11] revasc <= 0: 23.000 (n = 106)
-#> |   |   |   [12] revasc > 0: Inf (n = 124)
-#> |   |   [13] revascdays > 173: Inf (n = 52)
+#> |   |   |   [4] revasc <= 0: 36.000 (n = 68)
+#> |   |   |   [5] revasc > 0
+#> |   |   |   |   [6] age <= 63: Inf (n = 152)
+#> |   |   |   |   [7] age > 63: Inf (n = 73)
+#> |   |   [8] revascdays > 171: Inf (n = 87)
+#> |   [9] age > 70
+#> |   |   [10] revascdays <= 167
+#> |   |   |   [11] revasc <= 0
+#> |   |   |   |   [12] stchange <= 0: 103.000 (n = 33)
+#> |   |   |   |   [13] stchange > 0: 18.000 (n = 72)
+#> |   |   |   [14] revasc > 0: Inf (n = 127)
+#> |   |   [15] revascdays > 167: Inf (n = 58)
 #> 
-#> Number of inner nodes:    6
-#> Number of terminal nodes: 7
+#> Number of inner nodes:    7
+#> Number of terminal nodes: 8
 
 
 # Make predictions for the test rows
@@ -242,5 +244,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> surv.cindex 
-#>   0.8231541 
+#>   0.7979483 
 ```

@@ -53,6 +53,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -220,7 +221,7 @@ print(learner)
 #> ── <LearnerClassifSGD> (classif.sgd): Stochastic Gradient Descent ──────────────
 #> • Model: -
 #> • Parameters: F=0
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -241,67 +242,67 @@ print(learner$model)
 #> 
 #> Class = 
 #> 
-#>         -1.8437 (normalized) V1
-#>  +      -1.6644 (normalized) V10
-#>  +      -2.7278 (normalized) V11
-#>  +      -2.727  (normalized) V12
-#>  +       1.2036 (normalized) V13
-#>  +       0.9627 (normalized) V14
-#>  +       0.1621 (normalized) V15
-#>  +       1.0875 (normalized) V16
-#>  +       0.1007 (normalized) V17
-#>  +      -0.2093 (normalized) V18
-#>  +       0.412  (normalized) V19
-#>  +      -2.2852 (normalized) V2
-#>  +      -0.7977 (normalized) V20
-#>  +      -0.3867 (normalized) V21
-#>  +      -0.4966 (normalized) V22
-#>  +      -0.7564 (normalized) V23
-#>  +      -0.02   (normalized) V24
-#>  +       0.3809 (normalized) V25
-#>  +       1.1855 (normalized) V26
-#>  +       0.8138 (normalized) V27
-#>  +      -1.5625 (normalized) V28
-#>  +      -0.6477 (normalized) V29
-#>  +       0.9069 (normalized) V3
-#>  +      -0.9086 (normalized) V30
-#>  +       4.0622 (normalized) V31
-#>  +      -2.0826 (normalized) V32
-#>  +      -1.319  (normalized) V33
-#>  +       1.8644 (normalized) V34
-#>  +      -1.2671 (normalized) V35
-#>  +       1.4957 (normalized) V36
-#>  +       2.4462 (normalized) V37
-#>  +      -0.2787 (normalized) V38
-#>  +      -0.2824 (normalized) V39
-#>  +      -0.3846 (normalized) V4
-#>  +       2.2644 (normalized) V40
-#>  +       0.2835 (normalized) V41
-#>  +      -0.8292 (normalized) V42
-#>  +      -0.714  (normalized) V43
-#>  +      -1.2753 (normalized) V44
-#>  +      -3.1456 (normalized) V45
-#>  +      -1.1038 (normalized) V46
-#>  +       0.0943 (normalized) V47
-#>  +      -0.4191 (normalized) V48
-#>  +      -2.0185 (normalized) V49
-#>  +       1.6712 (normalized) V5
-#>  +       2.9136 (normalized) V50
-#>  +      -1.8425 (normalized) V51
-#>  +      -1.8143 (normalized) V52
-#>  +      -1.596  (normalized) V53
-#>  +      -2.438  (normalized) V54
-#>  +       1.4164 (normalized) V55
-#>  +       1.3362 (normalized) V56
-#>  +       2.6471 (normalized) V57
-#>  +      -1.8159 (normalized) V58
-#>  +       0.1833 (normalized) V59
-#>  +       0.1941 (normalized) V6
-#>  +       1.6422 (normalized) V60
-#>  +       2.0864 (normalized) V7
-#>  +       0.3652 (normalized) V8
-#>  +      -1.3649 (normalized) V9
-#>  +       1.64  
+#>         -2.7157 (normalized) V1
+#>  +      -0.0228 (normalized) V10
+#>  +      -3.3795 (normalized) V11
+#>  +      -1.8663 (normalized) V12
+#>  +      -0.6774 (normalized) V13
+#>  +       1.4236 (normalized) V14
+#>  +       0.5038 (normalized) V15
+#>  +       1.3143 (normalized) V16
+#>  +      -0.6757 (normalized) V17
+#>  +      -1.5703 (normalized) V18
+#>  +      -2.3927 (normalized) V19
+#>  +      -0.2199 (normalized) V2
+#>  +       0.7579 (normalized) V20
+#>  +      -0.0718 (normalized) V21
+#>  +      -0.5866 (normalized) V22
+#>  +      -0.2763 (normalized) V23
+#>  +      -0.2736 (normalized) V24
+#>  +       0.3681 (normalized) V25
+#>  +       0.3974 (normalized) V26
+#>  +       0.2652 (normalized) V27
+#>  +      -0.6751 (normalized) V28
+#>  +      -0.6432 (normalized) V29
+#>  +       2.4066 (normalized) V3
+#>  +      -2.5793 (normalized) V30
+#>  +       3.5248 (normalized) V31
+#>  +      -0.8718 (normalized) V32
+#>  +      -0.3061 (normalized) V33
+#>  +       0.6753 (normalized) V34
+#>  +      -0.3952 (normalized) V35
+#>  +       1.6746 (normalized) V36
+#>  +       2.2906 (normalized) V37
+#>  +      -2.1387 (normalized) V38
+#>  +       0.3045 (normalized) V39
+#>  +      -0.6562 (normalized) V4
+#>  +       2.5978 (normalized) V40
+#>  +       0.8646 (normalized) V41
+#>  +      -0.3697 (normalized) V42
+#>  +      -3.2276 (normalized) V43
+#>  +      -0.1823 (normalized) V44
+#>  +      -1.1241 (normalized) V45
+#>  +      -1.4101 (normalized) V46
+#>  +      -1.823  (normalized) V47
+#>  +      -1.6255 (normalized) V48
+#>  +      -2.739  (normalized) V49
+#>  +      -0.6986 (normalized) V5
+#>  +       3.1815 (normalized) V50
+#>  +      -1.4901 (normalized) V51
+#>  +      -0.8302 (normalized) V52
+#>  +      -0.2396 (normalized) V53
+#>  +      -0.7316 (normalized) V54
+#>  +       0.7718 (normalized) V55
+#>  +       0.8153 (normalized) V56
+#>  +       4.614  (normalized) V57
+#>  +      -1.8299 (normalized) V58
+#>  +      -2.0655 (normalized) V59
+#>  +       1.2101 (normalized) V6
+#>  +      -2.0995 (normalized) V60
+#>  +       1.3613 (normalized) V7
+#>  +       1.0581 (normalized) V8
+#>  +      -1.3696 (normalized) V9
+#>  +       5.12  
 
 
 # Make predictions for the test rows
@@ -310,5 +311,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.3478261 
+#>  0.2463768 
 ```

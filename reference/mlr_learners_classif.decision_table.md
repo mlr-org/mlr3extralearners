@@ -68,6 +68,7 @@ instantiated via
 - Feature Types: “logical”, “integer”, “numeric”, “factor”, “ordered”
 
 - Required Packages: [mlr3](https://CRAN.R-project.org/package=mlr3),
+  [mlr3extralearners](https://CRAN.R-project.org/package=mlr3extralearners),
   [RWeka](https://CRAN.R-project.org/package=RWeka)
 
 ## Parameters
@@ -241,7 +242,7 @@ print(learner)
 #> ── <LearnerClassifDecisionTable> (classif.decision_table): Decision Table ──────
 #> • Model: -
 #> • Parameters: E=acc
-#> • Packages: mlr3 and RWeka
+#> • Packages: mlr3, mlr3extralearners, and RWeka
 #> • Predict Types: [response] and prob
 #> • Feature Types: logical, integer, numeric, factor, and ordered
 #> • Encapsulation: none (fallback: -)
@@ -261,16 +262,16 @@ print(learner$model)
 #> Decision Table:
 #> 
 #> Number of training instances: 139
-#> Number of Rules : 15
+#> Number of Rules : 6
 #> Non matches covered by Majority class.
 #>  Best first.
 #>  Start set: no attributes
 #>  Search direction: forward
 #>  Stale search after 5 node expansions
-#>  Total number of subsets evaluated: 510
-#>  Merit of best subset found:   81.295
+#>  Total number of subsets evaluated: 458
+#>  Merit of best subset found:   82.014
 #> Evaluation (for feature selection): CV (leave one out) 
-#> Feature set: 4,6,48,49,1
+#> Feature set: 2,4,28,1
 
 
 # Make predictions for the test rows
@@ -279,5 +280,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.3478261 
+#>  0.3623188 
 ```
