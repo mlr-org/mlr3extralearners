@@ -284,28 +284,28 @@ print(learner$model)
 #> V32(1): Class 
 #> V33(1): Class 
 #> V34(1): Class 
-#> V35(2): Class 
+#> V35(1): Class 
 #> V36(2): Class 
-#> V37(2): Class 
+#> V37(1): Class 
 #> V38(1): Class 
-#> V39(2): Class 
+#> V39(1): Class 
 #> V4(1): Class 
 #> V40(1): Class 
 #> V41(1): Class 
 #> V42(1): Class 
 #> V43(1): Class 
-#> V44(2): Class 
+#> V44(1): Class 
 #> V45(2): Class 
-#> V46(1): Class 
-#> V47(1): Class 
+#> V46(2): Class 
+#> V47(2): Class 
 #> V48(2): Class 
-#> V49(1): Class 
-#> V5(1): Class 
+#> V49(2): Class 
+#> V5(2): Class 
 #> V50(1): Class 
 #> V51(2): Class 
 #> V52(1): Class 
 #> V53(1): Class 
-#> V54(2): Class 
+#> V54(1): Class 
 #> V55(1): Class 
 #> V56(1): Class 
 #> V57(1): Class 
@@ -316,11 +316,11 @@ print(learner$model)
 #> V7(1): Class 
 #> V8(1): Class 
 #> V9(2): Class 
-#> LogScore Bayes: -1231.3433003463238
-#> LogScore BDeu: -1257.1118069649854
-#> LogScore MDL: -1265.0822553713147
-#> LogScore ENTROPY: -1188.597909407789
-#> LogScore AIC: -1219.597909407789
+#> LogScore Bayes: -1154.3651211826023
+#> LogScore BDeu: -1178.4157273600194
+#> LogScore MDL: -1184.7896388592123
+#> LogScore ENTROPY: -1113.2397668288174
+#> LogScore AIC: -1142.2397668288174
 #> 
 
 
@@ -330,5 +330,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2028986 
+#>  0.2318841 
 ```

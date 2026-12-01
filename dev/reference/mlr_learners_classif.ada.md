@@ -193,17 +193,17 @@ print(learner$model)
 #> Final Confusion Matrix for Data:
 #>           Final Prediction
 #> True value  M  R
-#>          M 68  2
-#>          R  1 68
+#>          M 76  1
+#>          R  1 61
 #> 
-#> Train Error: 0.022 
+#> Train Error: 0.014 
 #> 
-#> Out-Of-Bag Error:  0.065  iteration= 31 
+#> Out-Of-Bag Error:  0.072  iteration= 46 
 #> 
 #> Additional Estimates of number of iterations:
 #> 
 #> train.err1 train.kap1 
-#>         46         46 
+#>         49         49 
 #> 
 
 

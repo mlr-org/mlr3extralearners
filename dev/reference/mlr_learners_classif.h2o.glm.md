@@ -212,72 +212,72 @@ print(learner$model)
 #> ==============
 #> 
 #> H2OBinomialModel: glm
-#> Model ID:  GLM_model_R_1796043036076_57 
+#> Model ID:  GLM_model_R_1796126764953_56 
 #> GLM Model: summary
 #>     family  link                               regularization
-#> 1 binomial logit Elastic Net (alpha = 0.5, lambda = 0.04173 )
+#> 1 binomial logit Elastic Net (alpha = 0.5, lambda = 0.04044 )
 #>   number_of_predictors_total number_of_active_predictors number_of_iterations
-#> 1                         60                          31                    6
+#> 1                         60                          32                    7
 #>     training_frame
-#> 1 data_sid_a799_11
+#> 1 data_sid_87eb_11
 #> 
 #> Coefficients: glm coefficients
 #>       names coefficients standardized_coefficients
-#> 1 Intercept     3.425025                 -0.291182
-#> 2        V1    -6.544912                 -0.168120
+#> 1 Intercept     3.496031                 -0.565750
+#> 2        V1   -10.765203                 -0.245727
 #> 3       V10     0.000000                  0.000000
-#> 4       V11    -3.437462                 -0.426725
-#> 5       V12    -1.799686                 -0.242204
+#> 4       V11    -2.062724                 -0.269116
+#> 5       V12    -2.149431                 -0.289904
 #> 
 #> ---
 #>    names coefficients standardized_coefficients
-#> 56   V59    -5.467372                 -0.034153
+#> 56   V59     0.000000                  0.000000
 #> 57    V6     0.000000                  0.000000
 #> 58   V60     0.000000                  0.000000
-#> 59    V7     1.361105                  0.088941
+#> 59    V7     1.725727                  0.103181
 #> 60    V8     0.000000                  0.000000
-#> 61    V9    -0.255834                 -0.029231
+#> 61    V9    -2.523825                 -0.288373
 #> 
 #> H2OBinomialMetrics: glm
 #> ** Reported on training data. **
 #> 
-#> MSE:  0.1072808
-#> RMSE:  0.3275375
-#> LogLoss:  0.3536679
-#> Mean Per-Class Error:  0.1127859
-#> AUC:  0.9480249
-#> AUCPR:  0.946397
-#> Gini:  0.8960499
-#> R^2:  0.5690701
-#> Residual Deviance:  98.31967
-#> AIC:  162.3197
+#> MSE:  0.1099028
+#> RMSE:  0.3315159
+#> LogLoss:  0.3647157
+#> Mean Per-Class Error:  0.1021609
+#> AUC:  0.9480103
+#> AUCPR:  0.9208791
+#> Gini:  0.8960205
+#> R^2:  0.5456928
+#> Residual Deviance:  101.391
+#> AIC:  167.391
 #> 
 #> Confusion Matrix (vertical: actual; across: predicted) for F1-optimal threshold:
 #>         M  R    Error     Rate
-#> M      63 11 0.148649   =11/74
-#> R       5 60 0.076923    =5/65
-#> Totals 68 71 0.115108  =16/139
+#> M      71 11 0.134146   =11/82
+#> R       4 53 0.070175    =4/57
+#> Totals 75 64 0.107914  =15/139
 #> 
 #> Maximum Metrics: Maximum metrics at their respective thresholds
 #>                         metric threshold     value idx
-#> 1                       max f1  0.469113  0.882353  70
-#> 2                       max f2  0.329290  0.916905  88
-#> 3                 max f0point5  0.623322  0.903614  45
-#> 4                 max accuracy  0.469113  0.884892  70
-#> 5                max precision  0.983005  1.000000   0
-#> 6                   max recall  0.244136  1.000000 100
-#> 7              max specificity  0.983005  1.000000   0
-#> 8             max absolute_mcc  0.469113  0.772983  70
-#> 9   max min_per_class_accuracy  0.491330  0.851351  66
-#> 10 max mean_per_class_accuracy  0.469113  0.887214  70
-#> 11                     max tns  0.983005 74.000000   0
-#> 12                     max fns  0.983005 64.000000   0
-#> 13                     max fps  0.000885 74.000000 138
-#> 14                     max tps  0.244136 65.000000 100
-#> 15                     max tnr  0.983005  1.000000   0
-#> 16                     max fnr  0.983005  0.984615   0
-#> 17                     max fpr  0.000885  1.000000 138
-#> 18                     max tpr  0.244136  1.000000 100
+#> 1                       max f1  0.417368  0.876033  63
+#> 2                       max f2  0.389759  0.936455  70
+#> 3                 max f0point5  0.534115  0.862069  50
+#> 4                 max accuracy  0.417368  0.892086  63
+#> 5                max precision  0.968027  1.000000   0
+#> 6                   max recall  0.213887  1.000000  97
+#> 7              max specificity  0.968027  1.000000   0
+#> 8             max absolute_mcc  0.389759  0.786675  70
+#> 9   max min_per_class_accuracy  0.429043  0.865854  60
+#> 10 max mean_per_class_accuracy  0.389759  0.899765  70
+#> 11                     max tns  0.968027 82.000000   0
+#> 12                     max fns  0.968027 56.000000   0
+#> 13                     max fps  0.005656 82.000000 138
+#> 14                     max tps  0.213887 57.000000  97
+#> 15                     max tnr  0.968027  1.000000   0
+#> 16                     max fnr  0.968027  0.982456   0
+#> 17                     max fpr  0.005656  1.000000 138
+#> 18                     max tpr  0.213887  1.000000  97
 #> 
 #> Gains/Lift Table: Extract with `h2o.gainsLift(<model>, <data>)` or `h2o.gainsLift(<model>, valid=<T/F>, xval=<T/F>)`
 #> 
@@ -290,5 +290,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2608696 
+#>  0.2463768 
 ```

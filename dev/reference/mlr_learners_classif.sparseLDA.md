@@ -174,7 +174,7 @@ print(learner$model)
 #> classes = M, R 
 #> 
 #> Top 5 predictors (out of 60):
-#>  V42, V29, V9, V33, V16
+#>  V5, V43, V38, V33, V16
 
 
 # Make predictions for the test rows
@@ -183,5 +183,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.4927536 
+#>  0.4057971 
 ```

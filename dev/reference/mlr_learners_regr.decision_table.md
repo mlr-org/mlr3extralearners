@@ -262,16 +262,16 @@ print(learner$model)
 #> Decision Table:
 #> 
 #> Number of training instances: 21
-#> Number of Rules : 9
+#> Number of Rules : 3
 #> Non matches covered by Majority class.
 #>  Best first.
 #>  Start set: no attributes
 #>  Search direction: forward
 #>  Stale search after 5 node expansions
-#>  Total number of subsets evaluated: 55
-#>  Merit of best subset found:    2.893
+#>  Total number of subsets evaluated: 48
+#>  Merit of best subset found:    2.718
 #> Evaluation (for feature selection): CV (leave one out) 
-#> Feature set: 4,11,1
+#> Feature set: 4,1
 
 
 # Make predictions for the test rows
@@ -280,5 +280,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 5.183867 
+#> 18.63227 
 ```

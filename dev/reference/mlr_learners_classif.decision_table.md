@@ -262,7 +262,7 @@ print(learner$model)
 #> Decision Table:
 #> 
 #> Number of training instances: 139
-#> Number of Rules : 16
+#> Number of Rules : 13
 #> Non matches covered by Majority class.
 #>  Best first.
 #>  Start set: no attributes
@@ -271,7 +271,7 @@ print(learner$model)
 #>  Total number of subsets evaluated: 510
 #>  Merit of best subset found:   84.892
 #> Evaluation (for feature selection): CV (leave one out) 
-#> Feature set: 4,31,41,43,1
+#> Feature set: 4,36,48,49,1
 
 
 # Make predictions for the test rows
@@ -280,5 +280,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2028986 
+#>  0.3333333 
 ```

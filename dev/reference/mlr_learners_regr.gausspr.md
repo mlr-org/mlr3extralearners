@@ -173,10 +173,10 @@ print(learner$model)
 #> Problem type: regression 
 #> 
 #> Gaussian Radial Basis kernel function. 
-#>  Hyperparameter : sigma =  0.0537240010441582 
+#>  Hyperparameter : sigma =  0.0513981099221039 
 #> 
 #> Number of training instances learned : 21 
-#> Train error : 0.164647821 
+#> Train error : 0.219745196 
 
 
 # Make predictions for the test rows
@@ -185,5 +185,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 17.23662 
+#> 14.48785 
 ```

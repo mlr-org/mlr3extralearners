@@ -175,5 +175,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 20.93555 
+#> 16.59056 
 ```

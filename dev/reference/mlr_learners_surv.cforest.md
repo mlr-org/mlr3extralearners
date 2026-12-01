@@ -5909,8 +5909,8 @@ print(learner$model)
 #> $info$control$applyfun
 #> function (X, FUN, ...) 
 #> parallel::mclapply(X, FUN, ..., mc.set.seed = TRUE, mc.cores = cores)
-#> <bytecode: 0x5efb42b3ba80>
-#> <environment: 0x5efb42b38120>
+#> <bytecode: 0x610318bfdc08>
+#> <environment: 0x610318bfe0a0>
 #> 
 #> $info$control$saveinfo
 #> [1] FALSE
@@ -5929,8 +5929,8 @@ print(learner$model)
 #>     .select(model, trafo, data, subset, weights, whichvar, ctrl, 
 #>         FUN = .ctree_test)
 #> }
-#> <bytecode: 0x5efb231d7550>
-#> <environment: 0x5efb43eac308>
+#> <bytecode: 0x6102fdd43430>
+#> <environment: 0x610319717250>
 #> 
 #> $info$control$splitfun
 #> function (model, trafo, data, subset, weights, whichvar, ctrl) 
@@ -5940,8 +5940,8 @@ print(learner$model)
 #>     .split(model, trafo, data, subset, weights, whichvar, ctrl, 
 #>         FUN = .ctree_test)
 #> }
-#> <bytecode: 0x5efb231d5390>
-#> <environment: 0x5efb43eac3e8>
+#> <bytecode: 0x6102fdd3f900>
+#> <environment: 0x610319717330>
 #> 
 #> $info$control$svselectfun
 #> function (model, trafo, data, subset, weights, whichvar, ctrl) 
@@ -5951,8 +5951,8 @@ print(learner$model)
 #>     .select(model, trafo, data, subset, weights, whichvar, ctrl, 
 #>         FUN = .ctree_test)
 #> }
-#> <bytecode: 0x5efb231d7550>
-#> <environment: 0x5efb43eac4c8>
+#> <bytecode: 0x6102fdd43430>
+#> <environment: 0x610319717410>
 #> 
 #> $info$control$svsplitfun
 #> function (model, trafo, data, subset, weights, whichvar, ctrl) 
@@ -5962,8 +5962,8 @@ print(learner$model)
 #>     .split(model, trafo, data, subset, weights, whichvar, ctrl, 
 #>         FUN = .ctree_test)
 #> }
-#> <bytecode: 0x5efb231d5390>
-#> <environment: 0x5efb43eac618>
+#> <bytecode: 0x6102fdd3f900>
+#> <environment: 0x610319717560>
 #> 
 #> $info$control$teststat
 #> [1] "quadratic"
@@ -6007,8 +6007,8 @@ print(learner$model)
 #> $trafo
 #> function (subset, weights, info, estfun, object, ...) 
 #> list(estfun = Y, unweighted = TRUE)
-#> <bytecode: 0x5efb23389518>
-#> <environment: 0x5efb43e88a68>
+#> <bytecode: 0x6102fee78c68>
+#> <environment: 0x61031970de90>
 #> 
 #> $predictf
 #> ~age + los + revasc + revascdays + stchange + sysbp

@@ -17,7 +17,7 @@ Calls rFerns::rFerns() from rFerns."><meta name="robots" content="noindex"></hea
 
     <a class="navbar-brand me-2" href="../index.html">mlr3extralearners</a>
 
-    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.7.0.9000</small>
+    <small class="nav-text text-default me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.8.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -228,32 +228,32 @@ turns importance calculation off. To enable importance calculation by default,
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Forest of 1000 ferns of a depth 5.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  OOB error 20.86%; OOB confusion matrix:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  OOB error 19.42%; OOB confusion matrix:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          True</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Predicted  M  R</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         M 59 12</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         R 17 51</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         M 62 18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         R  9 50</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V11          V10          V12           V9          V51          V21 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.125104834  0.107730085  0.103826378  0.089444739  0.071634328  0.067081855 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V48          V49          V13          V28          V20          V36 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.065323038  0.063167613  0.055450262  0.047625703  0.045639449  0.045295180 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V44           V6          V52          V45          V27          V29 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.042275161  0.039966152  0.038367312  0.035556391  0.032887087  0.031808767 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V46           V4          V30          V22           V7          V32 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.031742194  0.031678617  0.031373060  0.030305220  0.030001889  0.029987661 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V47          V31          V37           V5          V35          V18 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.029589945  0.028652648  0.027852589  0.025667065  0.025280415  0.023140565 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V8          V19           V1          V14          V23          V43 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.022915920  0.021197186  0.020819331  0.020325811  0.018896089  0.018456630 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V2          V15          V38          V50          V26          V16 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.018201584  0.016525905  0.016345097  0.015978023  0.015521378  0.015262115 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V33          V58          V39          V17          V34          V55 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.014141973  0.013574648  0.012733703  0.012472525  0.011973662  0.011230965 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V59          V25          V42          V53          V57           V3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.009532164  0.009354725  0.008930872  0.007638208  0.006702239  0.006025723 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V60          V56          V40          V54          V24          V41 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.004243092  0.003303640  0.002246486  0.000819713 -0.002072900 -0.007148672 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V12          V11          V13          V49          V10          V48 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.110909005  0.094844413  0.081556754  0.079167247  0.077928245  0.075862454 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V9          V36          V21          V37          V20           V4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.068683299  0.063521745  0.062864664  0.056290137  0.051076170  0.050818197 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V45          V52          V22          V46          V47           V1 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.050320231  0.045108725  0.042383555  0.041941020  0.035230536  0.033841043 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V24          V27          V35           V6          V51           V5 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.032958148  0.030803655  0.029981521  0.029891029  0.029662760  0.028945581 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V33          V59          V14          V26          V23          V16 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.027220831  0.026233779  0.026125246  0.025234420  0.025189495  0.024317121 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V32          V15          V39          V18          V50          V30 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.023356134  0.023256742  0.022645697  0.022476994  0.022197743  0.021056681 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V34          V44           V3          V53          V29           V2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.020663201  0.018895908  0.018524266  0.018489228  0.017421663  0.017309307 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V25          V17           V8          V60          V57          V31 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.017217664  0.015480680  0.014472499  0.014312860  0.013528091  0.013149595 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V56          V19          V28          V43          V58           V7 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.012418615  0.012006253  0.011023322  0.010712849  0.009141455  0.008896361 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V55          V40          V38          V54          V42          V41 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.008345143  0.006532614  0.006462729  0.006289678  0.004739891 -0.002800181 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -261,7 +261,7 @@ turns importance calculation off. To enable importance calculation by default,
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2028986 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   0.173913 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

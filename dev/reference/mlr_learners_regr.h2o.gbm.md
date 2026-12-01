@@ -204,10 +204,10 @@ print(learner$model)
 #> ==============
 #> 
 #> H2ORegressionModel: gbm
-#> Model ID:  GBM_model_R_1796043036076_111 
+#> Model ID:  GBM_model_R_1796126764953_110 
 #> Model Summary: 
 #>   number_of_trees number_of_internal_trees model_size_in_bytes min_depth
-#> 1              50                       50                4186         1
+#> 1              50                       50                4187         1
 #>   max_depth mean_depth min_leaves max_leaves mean_leaves
 #> 1         1    1.00000          2          2     2.00000
 #> 
@@ -215,11 +215,11 @@ print(learner$model)
 #> H2ORegressionMetrics: gbm
 #> ** Reported on training data. **
 #> 
-#> MSE:  7.925545
-#> RMSE:  2.815234
-#> MAE:  2.070002
-#> RMSLE:  0.1150989
-#> Mean Residual Deviance :  7.925545
+#> MSE:  11.51656
+#> RMSE:  3.393605
+#> MAE:  2.707453
+#> RMSLE:  0.1608663
+#> Mean Residual Deviance :  11.51656
 #> 
 #> 
 #> 
@@ -232,5 +232,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 13.60609 
+#> 8.081906 
 ```

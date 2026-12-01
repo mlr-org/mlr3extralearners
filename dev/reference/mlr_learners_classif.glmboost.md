@@ -196,14 +196,12 @@ print(learner$model)
 #> NOTE: Coefficients from a Binomial model are half the size of coefficients
 #>  from a model fitted via glm(... , family = 'binomial').
 #> See Warning section in ?coef.mboost
-#>  (Intercept)          V11          V12          V15          V16          V21 
-#>   1.57916488  -1.95416817  -0.71428029   0.05549563   0.39408543  -0.68607812 
-#>          V28          V31          V36           V4          V43          V44 
-#>  -0.10061147   0.10337807   0.85269126  -0.76724422  -0.27085744  -0.99608926 
-#>          V45          V46          V49           V5          V52          V54 
-#>  -0.38652698  -0.50998200  -7.56712834  -0.66281488  -5.65096413  -1.47224159 
-#>          V57          V59          V60 
-#>  20.02287839 -18.45811168  -2.22424467 
+#>  (Intercept)           V1          V11          V15          V21          V22 
+#>   1.80427351  -6.56370264  -1.81428229   0.16909070  -0.08656226  -0.10372659 
+#>          V23          V24          V28          V31          V36          V44 
+#>  -0.46626636  -0.23882845  -0.30666406   0.36492455   0.83220942  -0.38117883 
+#>          V45          V48          V49          V51          V52          V55 
+#>  -1.51582390  -1.07750485  -5.93907342  -8.23357133 -10.69866677  12.93311749 
 #> attr(,"offset")
 #> [1] -0.06483891
 #> 
@@ -215,5 +213,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2028986 
+#>  0.2753623 
 ```

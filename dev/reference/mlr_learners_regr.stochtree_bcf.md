@@ -367,10 +367,10 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 8.797006 
+#> 6.491288 
 
 # Estimate the conditional average treatment effect for the test rows
 learner$treatment_effect(task, row_ids = ids$test)
-#>  [1] 4.198780 4.008275 4.722085 4.387514 4.074753 4.085837 4.040464 4.014687
-#>  [9] 4.808314 4.217192 4.768436
+#>  [1] 3.692540 3.191097 4.141642 3.805790 3.386982 3.338586 3.208160 3.194981
+#>  [9] 4.446723 3.354508 4.254954
 ```

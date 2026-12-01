@@ -231,7 +231,7 @@ print(learner$model)
 #> -----------------------------------------
 #>  M   R   
 #> V1   0   0   
-#> V10  0.02    0.01    
+#> V10  0.01    0.01    
 #> V11  0.02    0.01    
 #> V12  0.02    0.01    
 #> V13  0.02    0.01    
@@ -266,7 +266,7 @@ print(learner$model)
 #> V4   0   0   
 #> V40  0.02    0.02    
 #> V41  0.02    0.02    
-#> V42  0.02    0.02    
+#> V42  0.02    0.01    
 #> V43  0.02    0.01    
 #> V44  0.01    0.01    
 #> V45  0.01    0.01    
@@ -299,5 +299,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2753623 
+#>  0.3043478 
 ```
