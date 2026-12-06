@@ -33,7 +33,8 @@ Authors@R: c(
     person("Florian", "Delage", role = "ctb"),
     person("Antoine", "Debin", , "antoine.debin@gmail.com", role = "ctb"),
     person("Khalifa Ababacar", "Seck", , "seckhalifaa@gmail.com", role = "ctb"),
-    person("Daniel", "Agyapong", , "agyapongdaniel7777@gmail.com", role = "ctb")
+    person("Daniel", "Agyapong", , "agyapongdaniel7777@gmail.com", role = "ctb"),
+    person("Anas", "Benchikhi", , "anas.benchikhi.2018@gmail.com", role = "ctb")
   )
 Description: Extra learners for use in mlr3.
 License: LGPL-3
@@ -61,6 +62,7 @@ Suggests:
     adabag (>= 5.1),
     aorsf (>= 0.1.6),
     apcluster,
+    arulesCBA (>= 1.2.10),
     BART (>= 2.9.10),
     BiocManager,
     blockForest (>= 0.2.7),
@@ -115,6 +117,7 @@ Suggests:
     mlr3pipelines,
     mlr3resampling (>= 2026.9.24),
     mlr3spatiotempcv,
+    mlr3tuning,
     mvtnorm,
     ncvreg (>= 3.16.0),
     neuralnet (>= 1.44.2),

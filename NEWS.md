@@ -1,5 +1,7 @@
 # mlr3extralearners (development version)
 
+* New learner `classif.cba` fitting classification based on association rules (CBA) with `arulesCBA::CBA()`.
+
 # mlr3extralearners 1.8.0
 
 * All learners now list `mlr3extralearners` in their `$packages`, so that the package is loaded in the worker process when a learner is encapsulated or runs in parallel. This was missing for 65 learners, e.g. the `RWeka` learners (#478).
