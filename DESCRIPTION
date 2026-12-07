@@ -72,7 +72,7 @@ Suggests:
     catboost (>= 1.2.10),
     class (>= 7.3-24),
     coin (>= 1.4-6),
-    CoxBoost (>= 1.5.2),
+    CoxBoost (>= 1.5.3),
     crs (>= 0.15-46),
     Cubist (>= 0.6.0),
     curl,
