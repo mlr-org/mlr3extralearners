@@ -31,7 +31,7 @@
 #'   Tune it on a log scale.
 #'   Large values lead to underfitting (strong shrinkage of the coefficients),
 #'   small values to overfitting (close to the pure L0 penalty, unstable when the features are correlated).
-#'   With `nGamma = 1L` only `gamma = gammaMax` is used, which allows to tune `gammaMax` directly,
+#'   With `nGamma = 1L` only `gamma = gammaMax` is used, which makes it possible to tune `gammaMax` directly,
 #'   as in the example below.
 #' - `maxSuppSize` (default 100) is the largest number of non-zero coefficients on the path,
 #'   so it bounds the complexity of the selected model.
@@ -108,7 +108,7 @@ LearnerRegrL0Learn = R6Class("LearnerRegrL0Learn",
         gammaMin = p_dbl(lower = 0, default = 1e-4, tags = "train", depends = gamma_depends),
         partialSort = p_lgl(default = TRUE, tags = "train"),
         maxIters = p_int(lower = 1L, default = 200L, tags = "train"),
-        rtol = p_dbl(lower = 0, upper = 1, default = 1e-6, tags = "train"),
+        rtol = p_dbl(lower = 0, upper = 1 - 1e-8, default = 1e-6, tags = "train"),
         atol = p_dbl(lower = 0, default = 1e-9, tags = "train"),
         activeSet = p_lgl(default = TRUE, tags = "train"),
         activeSetNum = p_int(lower = 1L, default = 3L, tags = "train"),

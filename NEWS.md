@@ -1,6 +1,6 @@
 # mlr3extralearners (development version)
 
-* New learner `regr.l0learn` fitting sparse linear regression with L0, L0L1, or L0L2 penalties with `L0Learn::L0Learn.cvfit()`, which chooses the penalty parameters by internal cross-validation.
+* New learner `regr.l0learn` fitting sparse linear regression with L0, L0L1, or L0L2 penalties with `L0Learn::L0Learn.cvfit()`, which chooses the penalty parameters by internal cross-validation (#642).
 
 # mlr3extralearners 1.8.0
 

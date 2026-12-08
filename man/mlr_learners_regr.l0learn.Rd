@@ -35,7 +35,7 @@ Typical values range from \code{1e-4} to \code{10}, and extreme values from \cod
 Tune it on a log scale.
 Large values lead to underfitting (strong shrinkage of the coefficients),
 small values to overfitting (close to the pure L0 penalty, unstable when the features are correlated).
-With \code{nGamma = 1L} only \code{gamma = gammaMax} is used, which allows to tune \code{gammaMax} directly,
+With \code{nGamma = 1L} only \code{gamma = gammaMax} is used, which makes it possible to tune \code{gammaMax} directly,
 as in the example below.
 \item \code{maxSuppSize} (default 100) is the largest number of non-zero coefficients on the path,
 so it bounds the complexity of the selected model.
@@ -103,7 +103,7 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
    gammaMin \tab numeric \tab 1e-04 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
    partialSort \tab logical \tab TRUE \tab TRUE, FALSE \tab - \cr
    maxIters \tab integer \tab 200 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   rtol \tab numeric \tab 1e-06 \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
+   rtol \tab numeric \tab 1e-06 \tab  \tab \eqn{[0, 0.99999999]}{[0, 0.99999999]} \cr
    atol \tab numeric \tab 1e-09 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
    activeSet \tab logical \tab TRUE \tab TRUE, FALSE \tab - \cr
    activeSetNum \tab integer \tab 3 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr

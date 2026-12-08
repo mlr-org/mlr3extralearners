@@ -1,12 +1,16 @@
 skip_if_not_installed("L0Learn")
 
+true_features = paste0("x", 1:5)
+
 simulate_sparse_task = function(n_rows = 200L, n_features = 50L) {
   set.seed(1)
   feature_mat = matrix(rnorm(n_rows * n_features), n_rows, n_features,
     dimnames = list(NULL, paste0("x", seq_len(n_features))))
-  target_vec = as.numeric(feature_mat[, 1:5] %*% rep(2, 5) + rnorm(n_rows))
+  target_vec = as.numeric(feature_mat[, true_features] %*% rep(2, length(true_features)) + rnorm(n_rows))
   as_task_regr(data.frame(y = target_vec, feature_mat), target = "y", id = "sparse")
 }
+
+simulate_small_task = function() simulate_sparse_task(n_rows = 100L, n_features = 20L)
 
 test_that("autotest", {
   learner = lrn("regr.l0learn", nFolds = 3L)
@@ -37,7 +41,7 @@ test_that("the true support is recovered and the learner beats featureless", {
   learner = lrn("regr.l0learn", nFolds = 5L)
   expect_lt(test_mse(learner), test_mse(lrn("regr.featureless")) / 5)
   selected = learner$selected_features()
-  expect_subset(paste0("x", 1:5), selected)
+  expect_subset(true_features, selected)
   expect_lt(length(selected), 15L)
 })
 
@@ -56,7 +60,7 @@ test_that("the 1se rule gives a smaller model within one standard error", {
 })
 
 test_that("L0L2 penalty selects gamma from the grid", {
-  task = simulate_sparse_task(n_rows = 100L, n_features = 20L)
+  task = simulate_small_task()
   n_gamma = 3L
   learner = lrn("regr.l0learn", penalty = "L0L2", nGamma = n_gamma, nLambda = 20L, nFolds = 3L)
   learner$train(task)
@@ -65,7 +69,7 @@ test_that("L0L2 penalty selects gamma from the grid", {
 })
 
 test_that("training does not change the global random number stream", {
-  task = simulate_sparse_task(n_rows = 100L, n_features = 20L)
+  task = simulate_small_task()
   set.seed(42)
   expected = runif(3L)
   set.seed(42)
@@ -75,7 +79,7 @@ test_that("training does not change the global random number stream", {
 
 test_that("unsupported fold counts and arguments give informative errors", {
   expect_error(lrn("regr.l0learn", nFolds = 10L)$train(tsk("mtcars")), "nFolds = 10")
-  task = simulate_sparse_task(n_rows = 100L, n_features = 20L)
+  task = simulate_small_task()
   expect_error(lrn("regr.l0learn", nFolds = 3L, excludeFirstK = 21L)$train(task), "excludeFirstK = 21")
   expect_error(lrn("regr.l0learn", algorithm = "CDPSI", lows = -1)$train(task), "CDPSI")
   expect_error(lrn("regr.l0learn", lambdaGrid = list(c(1, 2))))
