@@ -28,20 +28,20 @@ LearnerRegrRandomForestSRC = R6Class("LearnerRegrRandomForestSRC",
         ntree = p_int(default = 500L, lower = 1L, tags = "train"),
         mtry = p_int(lower = 1L, tags = "train"),
         mtry.ratio = p_dbl(lower = 0, upper = 1, tags = "train"),
-        nodesize = p_int(default = 15L, lower = 1L, tags = "train"),
+        nodesize = p_int(default = 5L, lower = 1L, tags = "train"),
         nodedepth = p_int(lower = 1L, tags = "train"),
         splitrule = p_fct(
-          levels = c("mse", "quantile.regr", "la.quantile.regr"),
+          levels = c("mse", "quantile.regr", "la.quantile.regr", "random"),
           default = "mse", tags = "train"),
-        nsplit = p_int(lower = 0, default = 10, tags = "train"),
+        nsplit = p_int(lower = 0L, tags = "train"),
         importance = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "none", "permute", "random", "anti"),
           tags = c("train", "predict")),
-        block.size = p_int(default = 10L, lower = 1L, tags = c("train", "predict")),
+        block.size = p_int(lower = 1L, special_vals = list(NULL), tags = c("train", "predict")),
         bootstrap = p_fct(
           default = "by.root",
-          levels = c("by.root", "by.node", "none", "by.user"), tags = "train"),
+          levels = c("by.root", "by.user", "none"), tags = "train"),
         samptype = p_fct(
           default = "swor", levels = c("swor", "swr"),
           tags = "train"),
@@ -73,9 +73,11 @@ LearnerRegrRandomForestSRC = R6Class("LearnerRegrRandomForestSRC",
           levels = c("FALSE", "all.trees"), tags = "train"),
         split.depth = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "all.trees", "by.tree"), tags = c("train", "predict")),
+          levels = c("FALSE", "all.trees", "by.tree"), tags = "train"),
         seed = p_int(upper = -1L, tags = c("train", "predict")),
-        do.trace = p_lgl(default = FALSE, tags = c("train", "predict")),
+        do.trace = p_dbl(
+          lower = 0, default = FALSE, special_vals = list(FALSE, TRUE), tags = c("train", "predict")
+        ),
         get.tree = p_uty(tags = "predict"),
         outcome = p_fct(
           default = "train", levels = c("train", "test"),
@@ -83,7 +85,9 @@ LearnerRegrRandomForestSRC = R6Class("LearnerRegrRandomForestSRC",
         ptn.count = p_int(default = 0L, lower = 0L, tags = "predict"),
         cores = p_int(default = 1L, lower = 1L, tags = c("train", "predict", "threads")),
         save.memory = p_lgl(default = FALSE, tags = "train"),
-        perf.type = p_fct(levels = "none", tags = "train"),
+        perf.type = p_fct(
+          default = NULL, levels = c("none", "default", "standard"), special_vals = list(NULL), tags = "train"
+        ),
         case.depth = p_lgl(default = FALSE, tags = c("train", "predict")),
         marginal.xvar	= p_uty(default = NULL, tags = "predict")
       )
@@ -130,10 +134,10 @@ LearnerRegrRandomForestSRC = R6Class("LearnerRegrRandomForestSRC",
     },
 
     #' @description
-    #' OOB error extracted from the model slot `err.rate`.
-    #' @return `numeric()`.
+    #' Returns the final overall out-of-bag (OOB) error.
+    #' @return `numeric(1)`, or `NA_real_` when OOB error is unavailable.
     oob_error = function() {
-      self$model$err.rate[self$model$ntree]
+      as.numeric(rfsrc_final_oob_errors(self$model)[1L])
     }
   ),
 

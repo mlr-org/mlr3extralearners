@@ -38,7 +38,8 @@
 #' @template seealso_learner
 #' @template example_rfsrc
 #' @export
-LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
+LearnerSurvRandomForestSRC = R6Class(
+  "LearnerSurvRandomForestSRC",
   inherit = mlr3proba::LearnerSurv,
 
   public = list(
@@ -46,44 +47,74 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
     #' Creates a new instance of this [R6][R6::R6Class] class.
     initialize = function() {
       param_set = ps(
-        ntree          = p_int(default = 500L, lower = 1L, tags = "train"),
-        mtry           = p_int(lower = 1L, tags = "train"),
-        mtry.ratio     = p_dbl(lower = 0, upper = 1, tags = "train"),
-        nodesize       = p_int(default = 15L, lower = 1L, tags = "train"),
-        nodedepth      = p_int(lower = 1L, tags = "train"),
-        splitrule      = p_fct(levels = c("logrank", "bs.gradient"), default = "logrank", tags = "train"),
-        nsplit         = p_int(lower = 0, default = 10, tags = "train"),
-        importance     = p_fct(default = "FALSE", levels = c("FALSE", "TRUE", "none", "anti", "permute", "random"), tags = c("train", "predict")), #nolint
-        block.size     = p_int(default = 10L, lower = 1L, tags = c("train", "predict")),
-        bootstrap      = p_fct(default = "by.root", levels = c("by.root", "by.node", "none", "by.user"), tags = "train"), #nolint
-        samptype       = p_fct(default = "swor", levels = c("swor", "swr"), tags = "train"),
-        samp           = p_uty(tags = "train"),
-        membership     = p_lgl(default = FALSE, tags = c("train", "predict")),
-        sampsize       = p_uty(tags = "train"),
+        ntree = p_int(default = 500L, lower = 1L, tags = "train"),
+        mtry = p_int(lower = 1L, tags = "train"),
+        mtry.ratio = p_dbl(lower = 0, upper = 1, tags = "train"),
+        nodesize = p_int(default = 15L, lower = 1L, tags = "train"),
+        nodedepth = p_int(lower = 1L, tags = "train"),
+        splitrule = p_fct(
+          levels = c("logrank", "bs.gradient", "logrankscore", "random"),
+          default = "logrank",
+          tags = "train"
+        ),
+        nsplit = p_int(lower = 0L, tags = "train"),
+        importance = p_fct(
+          default = "FALSE",
+          levels = c("FALSE", "TRUE", "none", "anti", "permute", "random"),
+          tags = c("train", "predict")
+        ), #nolint
+        block.size = p_int(lower = 1L, special_vals = list(NULL), tags = c("train", "predict")),
+        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.user", "none"), tags = "train"), #nolint
+        samptype = p_fct(default = "swor", levels = c("swor", "swr"), tags = "train"),
+        samp = p_uty(tags = "train"),
+        membership = p_lgl(default = FALSE, tags = c("train", "predict")),
+        sampsize = p_uty(tags = "train"),
         sampsize.ratio = p_dbl(0, 1, tags = "train"),
-        na.action      = p_fct(default = "na.omit", levels = c("na.omit", "na.impute"), tags = c("train", "predict")),
-        nimpute        = p_int(lower = 1L, default = 1L, special_vals = list(NULL), tags = "train"),
-        ntime          = p_int(lower = 0L, default = 150L, init = 0L, special_vals = list(NULL), tags = "train"),
-        proximity      = p_fct(default = "FALSE", levels = c("FALSE", "TRUE", "inbag", "oob", "all"), tags = c("train", "predict")), #nolint
-        distance       = p_fct(default = "FALSE", levels = c("FALSE", "TRUE", "inbag", "oob", "all"), tags = c("train", "predict")), #nolint
-        forest.wt      = p_fct(default = "FALSE", levels = c("FALSE", "TRUE", "inbag", "oob", "all"), tags = c("train", "predict")), #nolint
-        xvar.wt        = p_uty(tags = "train"),
-        split.wt       = p_uty(tags = "train"),
-        forest         = p_lgl(default = TRUE, tags = "train"),
-        var.used       = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), tags = "train"),
-        split.depth    = p_fct(default = "FALSE", levels = c("FALSE", "all.trees", "by.tree"), tags = c("train", "predict")), #nolint
-        seed           = p_int(upper = -1L, tags = c("train", "predict")),
-        do.trace       = p_lgl(default = FALSE, tags = c("train", "predict")),
-        get.tree       = p_uty(tags = "predict"),
-        outcome        = p_fct(default = "train", levels = c("train", "test"), tags = "predict"),
-        ptn.count      = p_int(default = 0L, lower = 0L, tags = "predict"),
-        estimator      = p_fct(default = "nelson", levels = c("nelson", "kaplan"), tags = "predict"),
-        cores          = p_int(default = 1L, lower = 1L, tags = c("train", "predict", "threads")),
-        use.uno        = p_lgl(default = TRUE, tags = "train"),
-        save.memory    = p_lgl(default = FALSE, tags = "train"),
-        perf.type      = p_fct(levels = "none", tags = "train"),
-        case.depth     = p_lgl(default = FALSE, tags = c("train", "predict")),
-        marginal.xvar  = p_uty(default = NULL, tags = "predict")
+        na.action = p_fct(default = "na.omit", levels = c("na.omit", "na.impute"), tags = c("train", "predict")),
+        nimpute = p_int(lower = 1L, default = 1L, tags = "train"),
+        ntime = p_int(lower = 0L, default = 150L, init = 0L, special_vals = list(NULL), tags = "train"),
+        proximity = p_fct(
+          default = "FALSE",
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
+          tags = c("train", "predict")
+        ), #nolint
+        distance = p_fct(
+          default = "FALSE",
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
+          tags = c("train", "predict")
+        ), #nolint
+        forest.wt = p_fct(
+          default = "FALSE",
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
+          tags = c("train", "predict")
+        ), #nolint
+        xvar.wt = p_uty(tags = "train"),
+        split.wt = p_uty(tags = "train"),
+        forest = p_lgl(default = TRUE, tags = "train"),
+        var.used = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), tags = "train"),
+        split.depth = p_fct(default = "FALSE", levels = c("FALSE", "all.trees", "by.tree"), tags = "train"),
+        seed = p_int(upper = -1L, tags = c("train", "predict")),
+        do.trace = p_dbl(
+          lower = 0,
+          default = FALSE,
+          special_vals = list(FALSE, TRUE),
+          tags = c("train", "predict")
+        ),
+        get.tree = p_uty(tags = "predict"),
+        outcome = p_fct(default = "train", levels = c("train", "test"), tags = "predict"),
+        ptn.count = p_int(default = 0L, lower = 0L, tags = "predict"),
+        estimator = p_fct(default = "nelson", levels = c("nelson", "kaplan"), tags = "predict"),
+        cores = p_int(default = 1L, lower = 1L, tags = c("train", "predict", "threads")),
+        use.uno = p_lgl(default = TRUE, tags = "train"),
+        save.memory = p_lgl(default = FALSE, tags = "train"),
+        perf.type = p_fct(
+          default = NULL,
+          levels = c("none", "default", "standard"),
+          special_vals = list(NULL),
+          tags = "train"
+        ),
+        case.depth = p_lgl(default = FALSE, tags = c("train", "predict")),
+        marginal.xvar = p_uty(default = NULL, tags = "predict")
       )
 
       super$initialize(
@@ -127,10 +158,10 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
     },
 
     #' @description
-    #' OOB error extracted from the model slot `err.rate`.
-    #' @return `numeric()`.
+    #' Returns the final overall out-of-bag (OOB) error.
+    #' @return `numeric(1)`, or `NA_real_` when OOB error is unavailable.
     oob_error = function() {
-      self$model$err.rate[self$model$ntree]
+      as.numeric(rfsrc_final_oob_errors(self$model)[1L])
     }
   ),
 
@@ -143,9 +174,13 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
       pv$cores = NULL
       pv$case.wt = private$.get_weights(task)
 
-      invoke(randomForestSRC::rfsrc,
-        formula = task$formula(), data = task$data(),
-        .args = pv, .opts = list(rf.cores = cores))
+      invoke(
+        randomForestSRC::rfsrc,
+        formula = task$formula(),
+        data = task$data(),
+        .args = pv,
+        .opts = list(rf.cores = cores)
+      )
     },
 
     .predict = function(task) {
@@ -158,8 +193,7 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
       cores = pv$cores %??% 1L # additionally implemented by author
       pv$cores = NULL
 
-      p = invoke(predict, object = self$model, newdata = newdata, .args = pv,
-                 .opts = list(rf.cores = cores))
+      p = invoke(predict, object = self$model, newdata = newdata, .args = pv, .opts = list(rf.cores = cores))
 
       # rfsrc uses Nelson-Aalen in chf and Kaplan-Meier for survival, as these
       # don't give equivalent results one must be chosen and the relevant functions are transformed

@@ -1,10 +1,8 @@
 toproper = function(str, split = " ", fixed = TRUE) {
   str = strsplit(str, split, fixed)
-  str = lapply(str,
-    function(x) {
-      paste0(toupper(substr(x, 1, 1)), tolower(substr(x, 2, 1000)), collapse = split)
-    }
-  )
+  str = lapply(str, function(x) {
+    paste0(toupper(substr(x, 1, 1)), tolower(substr(x, 2, 1000)), collapse = split)
+  })
   unlist(str)
 }
 
@@ -50,16 +48,17 @@ pprob_to_matrix = function(pp, task) {
 #' @return (named `list()`) with new hyperparameter settings.
 #' @noRd
 convert_ratio = function(pv, target, ratio, n) {
-  switch(to_decimal(c(target, ratio) %in% names(pv)) + 1L,
+  switch(
+    to_decimal(c(target, ratio) %in% names(pv)) + 1L,
     # !mtry && !mtry.ratio
     pv,
 
     # !mtry && mtry.ratio
-    { # nolint
+    {
+      # nolint
       pv[[target]] = max(ceiling(pv[[ratio]] * n), 1)
       remove_named(pv, ratio)
     },
-
 
     # mtry && !mtry.ratio
     pv,
@@ -68,6 +67,23 @@ convert_ratio = function(pv, target, ratio, n) {
     stopf("Hyperparameters '%s' and '%s' are mutually exclusive", target, ratio)
   )
 }
+
+# Extract the final OOB error from a fitted randomForestSRC model.
+# The error history is a vector for a single series or a matrix with one row per tree.
+# Return NA_real_ when the model contains no OOB error history.
+rfsrc_final_oob_errors = function(model) {
+  errors = model[["err.rate"]]
+  if (!length(errors)) {
+    return(NA_real_)
+  }
+
+  if (is.matrix(errors)) {
+    errors[nrow(errors), ]
+  } else {
+    errors[length(errors)]
+  }
+}
+
 # Helper functions for RWeka
 
 # Formats an RWeka argument into the mlr3 naming style
@@ -77,7 +93,9 @@ format_rweka_once = function(x) {
     x = substr(x, 2, nchar(x))
   }
   last_char = substr(x, nchar(x), nchar(x))
-  if (last_char == "-") x = substr(x, 1, nchar(x) - 1)
+  if (last_char == "-") {
+    x = substr(x, 1, nchar(x) - 1)
+  }
   x = gsub("-", "_", x, fixed = TRUE)
   x
 }
@@ -104,7 +122,8 @@ ordered_features = function(task, learner) {
   task$data(cols = intersect(cols, task$feature_names))
 }
 
-as_numeric_matrix = function(x) { # for svm / #181
+as_numeric_matrix = function(x) {
+  # for svm / #181
   x = as.matrix(x)
   if (is.logical(x)) {
     storage.mode(x) = "double"

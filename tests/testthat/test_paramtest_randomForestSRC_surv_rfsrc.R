@@ -30,7 +30,8 @@ test_that("paramtest surv.rfsrc predict", {
     "cores", # set as option(rf.cores)
     "estimator", # additionally implemented by author
     "perf.type", # scoring is done with measures
-    "var.used" # split counts are recorded during training
+    "var.used", # split counts are recorded during training
+    "split.depth" # unavailable when predicting on new data
   )
 
   paramtest = run_paramtest(learner, fun_list, exclude, "predict")

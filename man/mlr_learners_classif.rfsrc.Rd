@@ -32,13 +32,13 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
    ntree \tab integer \tab 500 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    mtry \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    mtry.ratio \tab numeric \tab - \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
-   nodesize \tab integer \tab 15 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   nodesize \tab integer \tab 1 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    nodedepth \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   splitrule \tab character \tab gini \tab gini, auc, entropy \tab - \cr
-   nsplit \tab integer \tab 10 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
+   splitrule \tab character \tab gini \tab gini, auc, entropy, random \tab - \cr
+   nsplit \tab integer \tab - \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
    importance \tab character \tab FALSE \tab FALSE, TRUE, none, permute, random, anti \tab - \cr
-   block.size \tab integer \tab 10 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   bootstrap \tab character \tab by.root \tab by.root, by.node, none, by.user \tab - \cr
+   block.size \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   bootstrap \tab character \tab by.root \tab by.root, by.user, none \tab - \cr
    samptype \tab character \tab swor \tab swor, swr \tab - \cr
    samp \tab untyped \tab - \tab  \tab - \cr
    membership \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
@@ -55,13 +55,13 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
    var.used \tab character \tab FALSE \tab FALSE, all.trees \tab - \cr
    split.depth \tab character \tab FALSE \tab FALSE, all.trees, by.tree \tab - \cr
    seed \tab integer \tab - \tab  \tab \eqn{(-\infty, -1]}{(-Inf, -1]} \cr
-   do.trace \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
+   do.trace \tab numeric \tab FALSE \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
    get.tree \tab untyped \tab - \tab  \tab - \cr
    outcome \tab character \tab train \tab train, test \tab - \cr
    ptn.count \tab integer \tab 0 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
    cores \tab integer \tab 1 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    save.memory \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
-   perf.type \tab character \tab - \tab gmean, misclass, brier, none \tab - \cr
+   perf.type \tab character \tab NULL \tab none, default, standard, misclass, brier, gmean, g.mean \tab - \cr
    case.depth \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
    marginal.xvar \tab untyped \tab NULL \tab  \tab - \cr
 }
@@ -76,6 +76,10 @@ Note that \code{mtry} and \code{mtry.ratio} are mutually exclusive.
 \item \code{sampsize}: This hyperparameter can alternatively be set via the added
 hyperparameter \code{sampsize.ratio} as \code{sampsize = max(ceiling(sampsize.ratio * n_obs), 1)}.
 Note that \code{sampsize} and \code{sampsize.ratio} are mutually exclusive.
+\code{sampsize} and \code{samptype} control root sampling with \code{bootstrap = "by.root"}.
+Use \code{samp} to supply in-bag counts with \code{bootstrap = "by.user"}.
+\item \code{block.size}: When unset, \code{rfsrc()} and \code{predict.rfsrc()} use \code{NULL} without importance and \code{10} with importance.
+\item \code{nsplit}: When unset, upstream uses \code{10} for the standard splitting rules and \code{1} for \code{splitrule = "random"}.
 \item \code{cores}: This value is set as the option \code{rf.cores} during training and is
 set to 1 by default.
 }
@@ -202,14 +206,14 @@ Set \code{var.used = "all.trees"} before training to record split counts.
 \if{html}{\out{<a id="method-LearnerClassifRandomForestSRC-oob_error"></a>}}
 \if{latex}{\out{\hypertarget{method-LearnerClassifRandomForestSRC-oob_error}{}}}
 \subsection{\code{LearnerClassifRandomForestSRC$oob_error()}}{
-  OOB error extracted from the model slot \code{err.rate}.
+  Returns the final overall out-of-bag (OOB) error.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{LearnerClassifRandomForestSRC$oob_error()}
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    \code{numeric()}.
+    \code{numeric(1)}, or \code{NA_real_} when OOB error is unavailable.
   }
 }
 

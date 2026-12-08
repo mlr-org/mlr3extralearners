@@ -8,6 +8,17 @@
 #'
 #' @inheritSection mlr_learners_classif.rfsrc Custom mlr3 parameters
 #'
+#' @section Sampling and performance:
+#' The random forest quantile classifier (RFQ, `method = "rfq"`) uses the training prevalence of the minority class
+#' as its probability threshold for class assignment.
+#' The balanced random forest (BRF, `method = "brf"`) changes how each tree is sampled to address class imbalance.
+#' BRF supplies its own case weights, sample size, and sampling with replacement.
+#' Use unweighted training data and leave `sampsize`, `sampsize.ratio`, and `samptype` unset for BRF.
+#' For RFQ and standard classification, setting `ratio` supplies a custom sample and replaces `bootstrap` and `samp`.
+#' With `perf.type = NULL`, RFQ and BRF use normalized Brier error, and standard classification uses misclassification error.
+#' The upstream training default for `block.size` is `NULL`, including when importance is enabled.
+#' With `fast = TRUE`, RFQ and standard classification use the defaults of `rfsrc.fast()` for sampling and forest storage.
+#'
 #' @templateVar id classif.imbalanced_rfsrc
 #' @template learner
 #'
@@ -24,33 +35,33 @@ LearnerClassifImbalancedRandomForestSRC = R6Class("LearnerClassifImbalancedRando
     #' Creates a new instance of this [R6][R6::R6Class] class.
     initialize = function() {
       ps = ps(
-        ntree = p_int(default = 500L, lower = 1L, tags = "train"),
+        ntree = p_int(default = 3000L, lower = 1L, tags = "train"),
         method = p_fct(
           default = "rfq",
           levels = c("rfq", "brf", "standard"),
           tags = "train"
         ),
-        block.size = p_int(default = 10L, lower = 1L, tags = c("train", "predict")),
+        block.size = p_int(default = NULL, lower = 1L, special_vals = list(NULL), tags = c("train", "predict")),
         fast = p_lgl(default = FALSE, tags = "train"),
         ratio = p_dbl(0, 1, tags = "train"),
         # rest of the parameters are from randomForestSRC::rfsrc()
         mtry = p_int(lower = 1L, tags = "train"),
         mtry.ratio = p_dbl(lower = 0, upper = 1, tags = "train"),
-        nodesize = p_int(default = 15L, lower = 1L, tags = "train"),
+        nodesize = p_int(default = 1L, lower = 1L, tags = "train"),
         nodedepth = p_int(lower = 1L, tags = "train"),
         splitrule = p_fct(
-            levels = c("gini", "auc", "entropy"),
-            default = "gini", tags = "train"),
-        nsplit = p_int(lower = 0, default = 10, tags = "train"),
+            levels = c("gini", "auc", "entropy", "random"),
+            default = "auc", tags = "train"),
+        nsplit = p_int(lower = 0L, tags = "train"),
         importance = p_fct(
             default = "FALSE",
             levels = c("FALSE", "TRUE", "none", "permute", "random", "anti"),
             tags = c("train", "predict")),
         bootstrap = p_fct(
             default = "by.root",
-            levels = c("by.root", "by.node", "none", "by.user"), tags = "train"),
+            levels = c("by.root", "by.user", "none"), tags = "train"),
         samptype = p_fct(
-            default = "swor", levels = c("swor", "swr"),
+            levels = c("swor", "swr"),
             tags = "train"),
         samp = p_uty(tags = "train"),
         membership = p_lgl(default = FALSE, tags = c("train", "predict")),
@@ -75,23 +86,30 @@ LearnerClassifImbalancedRandomForestSRC = R6Class("LearnerClassifImbalancedRando
           tags = c("train", "predict")),
         xvar.wt = p_uty(tags = "train"),
         split.wt = p_uty(tags = "train"),
-        forest = p_lgl(default = TRUE, tags = "train"),
+        forest = p_lgl(tags = "train"),
         var.used = p_fct(
           default = "FALSE",
           levels = c("FALSE", "all.trees"), tags = "train"),
         split.depth = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "all.trees"), tags = c("train", "predict")),
+          levels = c("FALSE", "all.trees", "by.tree"), tags = "train"),
         seed = p_int(upper = -1L, tags = c("train", "predict")),
-        do.trace = p_lgl(default = FALSE, tags = c("train", "predict")),
+        do.trace = p_dbl(
+          lower = 0, default = FALSE, special_vals = list(FALSE, TRUE), tags = c("train", "predict")
+        ),
         get.tree = p_uty(tags = "predict"),
         outcome = p_fct(
           default = "train", levels = c("train", "test"),
           tags = "predict"),
         ptn.count = p_int(default = 0L, lower = 0L, tags = "predict"),
         cores = p_int(default = 1L, lower = 1L, tags = c("train", "predict", "threads")),
-        save.memory = p_lgl(default = FALSE, tags = "train"),
-        perf.type = p_fct(levels = c("gmean", "misclass", "brier", "none"), tags = "train"), # nolint
+        save.memory = p_lgl(tags = "train"),
+        perf.type = p_fct(
+          default = NULL,
+          levels = c("none", "default", "standard", "misclass", "brier", "gmean", "g.mean"),
+          special_vals = list(NULL),
+          tags = "train"
+        ),
         case.depth = p_lgl(default = FALSE, tags = c("train", "predict")),
         marginal.xvar	= p_uty(default = NULL, tags = "predict")
       )
@@ -137,10 +155,10 @@ LearnerClassifImbalancedRandomForestSRC = R6Class("LearnerClassifImbalancedRando
     },
 
     #' @description
-    #' OOB error extracted from the model slot `err.rate`.
-    #' @return `numeric()`.
+    #' Returns the final overall out-of-bag (OOB) error.
+    #' @return `numeric(1)`, or `NA_real_` when OOB error is unavailable.
     oob_error = function() {
-      as.numeric(self$model$err.rate[self$model$ntree, 1])
+      as.numeric(rfsrc_final_oob_errors(self$model)[1L])
     }
   ),
 
@@ -152,6 +170,10 @@ LearnerClassifImbalancedRandomForestSRC = R6Class("LearnerClassifImbalancedRando
       cores = pv$cores %??% 1L
       pv$cores = NULL
       pv$case.wt = private$.get_weights(task) # nolint
+
+      if (identical(pv$method, "brf") && any(c("sampsize", "samptype", "case.wt") %in% names(pv))) {
+        stopf("BRF supplies its own case weights, sample size, and sampling type.")
+      }
 
       invoke(randomForestSRC::imbalanced.rfsrc,
              formula = task$formula(), data = task$data(),

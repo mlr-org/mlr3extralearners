@@ -40,22 +40,22 @@ LearnerCompRisksRandomForestSRC = R6Class(
         mtry.ratio = p_dbl(lower = 0, upper = 1, tags = "train"),
         nodesize = p_int(default = 15L, lower = 1L, tags = "train"),
         nodedepth = p_int(lower = 1L, tags = "train"),
-        splitrule = p_fct(levels = c("logrankCR", "logrank"), default = "logrankCR", tags = "train"),
-        nsplit = p_int(lower = 0, default = 10, tags = "train"),
+        splitrule = p_fct(levels = c("logrankCR", "logrank", "random"), default = "logrankCR", tags = "train"),
+        nsplit = p_int(lower = 0L, tags = "train"),
         importance = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "none", "anti", "permute", "random"),
           tags = c("train", "predict")
         ),
-        block.size = p_int(default = 10L, lower = 1L, tags = c("train", "predict")),
-        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.node", "none", "by.user"), tags = "train"), #nolint
+        block.size = p_int(lower = 1L, special_vals = list(NULL), tags = c("train", "predict")),
+        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.user", "none"), tags = "train"), #nolint
         samptype = p_fct(default = "swor", levels = c("swor", "swr"), tags = "train"),
         samp = p_uty(tags = "train"),
         membership = p_lgl(default = FALSE, tags = c("train", "predict")),
         sampsize = p_uty(tags = "train"),
         sampsize.ratio = p_dbl(0, 1, tags = "train"),
         na.action = p_fct(default = "na.omit", levels = c("na.omit", "na.impute"), tags = c("train", "predict")),
-        nimpute = p_int(lower = 1L, default = 1L, special_vals = list(NULL), tags = "train"),
+        nimpute = p_int(lower = 1L, default = 1L, tags = "train"),
         ntime = p_int(lower = 0L, default = 150L, init = 0L, special_vals = list(NULL), tags = "train"),
         cause = p_uty(tags = "train"),
         proximity = p_fct(
@@ -80,17 +80,21 @@ LearnerCompRisksRandomForestSRC = R6Class(
         split.depth = p_fct(
           default = "FALSE",
           levels = c("FALSE", "all.trees", "by.tree"),
-          tags = c("train", "predict")
+          tags = "train"
         ),
         seed = p_int(upper = -1L, tags = c("train", "predict")),
-        do.trace = p_lgl(default = FALSE, tags = c("train", "predict")),
+        do.trace = p_dbl(
+          lower = 0, default = FALSE, special_vals = list(FALSE, TRUE), tags = c("train", "predict")
+        ),
         get.tree = p_uty(tags = "predict"),
         outcome = p_fct(default = "train", levels = c("train", "test"), tags = "predict"),
         ptn.count = p_int(default = 0L, lower = 0L, tags = "predict"),
         cores = p_int(default = 1L, lower = 1L, init = 1, tags = c("train", "predict", "threads")),
         save.memory = p_lgl(default = FALSE, tags = "train"),
         use.uno = p_lgl(default = TRUE, tags = "train"),
-        perf.type = p_fct(levels = "none", tags = "train"),
+        perf.type = p_fct(
+          default = NULL, levels = c("none", "default", "standard"), special_vals = list(NULL), tags = "train"
+        ),
         case.depth = p_lgl(default = FALSE, tags = c("train", "predict")),
         marginal.xvar = p_uty(default = NULL, tags = "predict")
       )
@@ -164,7 +168,7 @@ LearnerCompRisksRandomForestSRC = R6Class(
     #' @param cause Integer (observed event type) or `"mean"` (default). Use a specific
     #' event type to retrieve its OOB error, or `"mean"` to compute the weighted
     #' average across causes.
-    #' @return `numeric()`.
+    #' @return `numeric(1)`, or `NA_real_` when OOB error is unavailable.
     oob_error = function(cause = "mean") {
       assert(check_int(cause), check_choice(cause, "mean"), .var.name = "cause")
       model = self$model
@@ -178,11 +182,11 @@ LearnerCompRisksRandomForestSRC = R6Class(
         stopf("Invalid cause. Use one of: %s, or 'mean'", paste(causes, collapse = ", "))
       }
 
-      if (length(causes) == 1L) {
-        return(model$err.rate[model$ntree])
+      oob_errors = rfsrc_final_oob_errors(model)
+      if (length(oob_errors) == 1L) {
+        return(oob_errors)
       }
 
-      oob_errors = model$err.rate[model$ntree, ]
       if (cause == "mean") {
         event = model$event.info$event # only event > 0 are included here
         w = prop.table(table(event))
