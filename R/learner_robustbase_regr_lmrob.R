@@ -1,4 +1,3 @@
-
 #' @title Robust Linear Regression Learner
 #' @author AdamG-wizz
 #' @name mlr_learners_regr.lmrob
@@ -13,7 +12,10 @@
 #' @section Initial parameter values:
 #' - `max_it`:
 #'   - Default: `50`
-#'   - Controls the maximum number of iterations.
+#'   - Controls the maximum number of IRWLS iterations.
+#' - `tuning_psi`:
+#'   - Default: `4.685061`
+#'   - Controls the tuning constant of the bisquare psi function.
 #'
 #' @template seealso_learner
 #' @template example
@@ -26,16 +28,25 @@ LearnerRegrLmrob = R6Class("LearnerRegrLmrob",
     #' Creates a new instance of this R6 class.
     initialize = function() {
       default_max_iterations = 50L
+      default_tuning_psi = 4.685061
 
       ps = ps(
         max_it = p_int(
           lower = 1L,
           default = default_max_iterations,
           tags = "train"
+        ),
+        tuning_psi = p_dbl(
+          lower = 0.1,
+          default = default_tuning_psi,
+          tags = "train"
         )
       )
 
-      ps$set_values(max_it = default_max_iterations)
+      ps$set_values(
+        max_it = default_max_iterations,
+        tuning_psi = default_tuning_psi
+      )
 
       super$initialize(
         id = "regr.lmrob",
@@ -53,9 +64,11 @@ LearnerRegrLmrob = R6Class("LearnerRegrLmrob",
   private = list(
     .train = function(task) {
       max_iterations = self$param_set$values$max_it
+      tuning_psi = self$param_set$values$tuning_psi
 
       model_control = robustbase::lmrob.control(
-        max.it = max_iterations
+        max.it = max_iterations,
+        tuning.psi = tuning_psi
       )
 
       robustbase::lmrob(

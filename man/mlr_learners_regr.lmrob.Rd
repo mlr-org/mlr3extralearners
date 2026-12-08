@@ -30,6 +30,7 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \tabular{llll}{
    Id \tab Type \tab Default \tab Range \cr
    max_it \tab integer \tab 50 \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   tuning_psi \tab numeric \tab 4.685061 \tab \eqn{[0.1, \infty)}{[0.1, Inf)} \cr
 }
 }
 
@@ -39,7 +40,12 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \item \code{max_it}:
 \itemize{
 \item Default: \code{50}
-\item Controls the maximum number of iterations.
+\item Controls the maximum number of IRWLS iterations.
+}
+\item \code{tuning_psi}:
+\itemize{
+\item Default: \code{4.685061}
+\item Controls the tuning constant of the bisquare psi function.
 }
 }
 }
