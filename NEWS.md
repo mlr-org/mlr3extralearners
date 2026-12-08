@@ -1,6 +1,6 @@
 # mlr3extralearners (development version)
 
-* New learner `regr.quantregForest` wrapping `quantregForest::quantregForest()`
+* New learner `lrn("regr.quantregForest)` from `LearnerQuantregForest` wrapping  `quantregForest::quantregForest()` 
 
 # mlr3extralearners 1.8.0
 
