@@ -21,7 +21,7 @@
 #'
 #'   hdda_threshold_learner = LearnerClassifHDDA$new()$configure(
 #'     id = "hdda_threshold",
-#'     threshold = paradox::to_tune(0.01, 0.5, logscale = TRUE))
+#'     threshold = paradox::to_tune(0.01, 0.5, logscale = TRUE)) # 0.01 and 0.5 come from my own testing experience on these two datasets.
 #'   hdda_threshold_tuned = mlr3tuning::auto_tuner(
 #'       learner = hdda_threshold_learner,
 #'       tuner = mlr3tuning::tnr("grid_search", resolution = 10),
