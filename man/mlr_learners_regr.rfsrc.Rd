@@ -185,7 +185,7 @@ RaphaelS1
 \if{html}{\out{<a id="method-LearnerRegrRandomForestSRC-selected_features"></a>}}
 \if{latex}{\out{\hypertarget{method-LearnerRegrRandomForestSRC-selected_features}{}}}
 \subsection{\code{LearnerRegrRandomForestSRC$selected_features()}}{
-  Selected features are extracted from the model slot \code{var.used}.
+  Returns the features used in at least one split, based on the model's \code{var.used} counts.
 Set \code{var.used = "all.trees"} before training to record split counts.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}

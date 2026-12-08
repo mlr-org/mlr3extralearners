@@ -110,7 +110,7 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
     },
 
     #' @description
-    #' Selected features are extracted from the model slot `var.used`.
+    #' Returns the features used in at least one split, based on the model's `var.used` counts.
     #' Set `var.used = "all.trees"` before training to record split counts.
     #' @return `character()`.
     selected_features = function() {
@@ -118,11 +118,12 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
         stopf("No model stored")
       }
 
-      if (is.null(self$model$var.used)) {
+      split_counts = self$model$var.used
+      if (is.null(split_counts)) {
         stopf("Set parameter 'var.used' to 'all.trees'.")
       }
 
-      names(self$model$var.used)
+      names(split_counts)[split_counts > 0L]
     },
 
     #' @description

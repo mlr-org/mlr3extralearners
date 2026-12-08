@@ -17,9 +17,12 @@ test_that("importance/selected", {
   expect_error(learner$importance(), "Set 'importance'")
   expect_error(learner$selected_features(), "Set parameter 'var.used'")
 
-  learner$param_set$set_values(var.used = "all.trees")
+  learner$param_set$set_values(var.used = "all.trees", ntree = 1L, nodedepth = 1L)
   test_rows = head(task$row_ids, 5L)
   learner$train(task, row_ids = setdiff(task$row_ids, test_rows))
-  expect_character(learner$selected_features(), min.len = 1L)
+  split_counts = learner$model$var.used
+  expect_true(any(split_counts == 0L))
+  expect_equal(sum(split_counts > 0L), 1L)
+  expect_identical(learner$selected_features(), names(split_counts)[split_counts > 0L])
   expect_identical(learner$predict(task, row_ids = test_rows)$row_ids, test_rows)
 })
