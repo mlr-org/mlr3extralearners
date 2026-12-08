@@ -19,7 +19,8 @@ test_that("importance/selected/oob_error", {
   expect_error(learner$selected_features(), "Set parameter 'var.used'")
 
   learner$param_set$values = list(
-    var.used = "all.trees", importance = "random"
+    var.used = "all.trees",
+    importance = "random"
   )
   learner$train(task)
   expect_character(learner$selected_features())
@@ -35,19 +36,44 @@ test_that("importance/selected/oob_error", {
   expect_error(learner$oob_error(cause = 3), "Invalid cause")
 })
 
-test_that("cmprsk.rfsrc stores CIFs at shared time points", {
+test_that("cmprsk.rfsrc stores CIFs at cause-specific event times on the full grid", {
+  withr::local_seed(42L)
   task = tsk("pbc")
-  learner = lrn("cmprsk.rfsrc", ntree = 20)
-  learner$train(task, row_ids = 1:250)
-
-  prediction = learner$predict(task, row_ids = 251:260)
-  times = as.numeric(learner$model$time.interest)
-  expect_identical(prediction$times, list("1" = times, "2" = times))
-  expect_identical(
-    lapply(prediction$cif, dim),
-    list("1" = c(10L, length(times)), "2" = c(10L, length(times)))
+  train_rows = task$row_ids[1:250]
+  test_row = task$row_ids[251L]
+  expected_times = set_names(
+    lapply(task$causes, function(cause) {
+      task$unique_event_times(rows = train_rows, cause = cause)
+    }),
+    as.character(task$causes)
   )
 
-  prediction = learner$predict(task, row_ids = 251L)
-  expect_identical(lapply(prediction$cif, dim), list("1" = c(1L, length(times)), "2" = c(1L, length(times))))
+  # all the below values for `ntime` result in a full grid from randomForestSRC side
+  # with all event times from all causes, and we subset them to the cause-specific times
+  for (ntime in list(0L, NULL, length(train_rows))) {
+    learner = lrn("cmprsk.rfsrc", ntree = 20L, ntime = ntime)
+    learner$train(task, row_ids = train_rows)
+
+    prediction = learner$predict(task, row_ids = test_row)
+    expect_identical(prediction$times, expected_times)
+    expect_identical(
+      lapply(prediction$cif, dim),
+      lapply(expected_times, function(x) c(1L, length(x)))
+    )
+  }
+
+  # When `ntime` is set to 1, the grid is reduced to a single time point for all causes
+  learner = lrn("cmprsk.rfsrc", ntree = 20L, ntime = 1L)
+  learner$train(task, row_ids = train_rows)
+
+  prediction = learner$predict(task, row_ids = test_row)
+  expected_time = as.numeric(learner$model$time.interest)
+  expect_length(expected_time, 1L)
+  expect_identical(prediction$times, list("1" = expected_time, "2" = expected_time))
+  expect_identical(lapply(prediction$cif, dim), list("1" = c(1L, 1L), "2" = c(1L, 1L)))
+})
+
+test_that("cmprsk.rfsrc trains without censoring or with an absent cause", {
+  withr::local_seed(42L)
+  test_absent_causes(lrn("cmprsk.rfsrc", ntree = 20L))
 })

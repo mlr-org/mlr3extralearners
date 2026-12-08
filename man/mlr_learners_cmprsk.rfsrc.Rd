@@ -73,10 +73,14 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \section{Initial parameter values}{
 
 \itemize{
-\item \code{ntime}: Number of time points to coerce the observed event times for use
-in the estimated cumulative incidence functions during prediction.
-We changed the default value of \code{150} to \code{0}, meaning we now use all the
-\strong{unique event times from the train set} across all competing causes.
+\item \code{ntime}: Initialized to \code{0} (\code{randomForestSRC} defaults to \code{150}).
+The forest predicts on the full grid of unique training event times pooled across causes
+when \code{ntime} is \code{0}, \code{NULL}, or at least the number of points in that grid.
+In these cases, the learner stores each observed cause's cumulative incidence function (CIF)
+at that \strong{cause's unique training event times}.
+A positive \code{ntime} below that count gives all observed causes the same reduced grid
+selected by \code{randomForestSRC}.
+Causes absent from training always have a zero CIF stored only at time 0.
 }
 }
 

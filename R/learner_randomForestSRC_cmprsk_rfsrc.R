@@ -12,10 +12,14 @@
 #' @inheritSection mlr_learners_classif.rfsrc Custom mlr3 parameters
 #'
 #' @section Initial parameter values:
-#' - `ntime`: Number of time points to coerce the observed event times for use
-#' in the estimated cumulative incidence functions during prediction.
-#' We changed the default value of `150` to `0`, meaning we now use all the
-#' **unique event times from the train set** across all competing causes.
+#' - `ntime`: Initialized to `0` (`randomForestSRC` defaults to `150`).
+#'   The forest predicts on the full grid of unique training event times pooled across causes
+#'   when `ntime` is `0`, `NULL`, or at least the number of points in that grid.
+#'   In these cases, the learner stores each observed cause's cumulative incidence function (CIF)
+#'   at that **cause's unique training event times**.
+#'   A positive `ntime` below that count gives all observed causes the same reduced grid
+#'   selected by `randomForestSRC`.
+#'   Causes absent from training always have a zero CIF stored only at time 0.
 #'
 #' @references
 #' `r format_bib("ishwaran2014rsf")`
@@ -211,22 +215,53 @@ LearnerCompRisksRandomForestSRC = R6Class(
         .opts = list(rf.cores = cores)
       )
 
-      # Extract CIF array: [n_obs x times x causes]
-      cif_array = prediction$cif
-      n_causes = dim(cif_array)[3L]
-      causes = as.character(seq_len(n_causes))
+      event_info = self$model$event.info
+      # randomForestSRC orders CIF array slices by increasing event code
+      observed_causes = as.character(sort(event_info$event.type))
+      time_interest = as.numeric(prediction$time.interest)
 
-      # Split CIF array into list of matrices per cause
-      cif_list = set_names(map(seq_len(n_causes), function(cause) {
-        mat = cif_array[, , cause]
-        # Ensure that the matrix has the correct dimensions even if there's only one observation
-        if (is.null(dim(mat))) matrix(mat, nrow = nrow(newdata)) else mat
-      }), causes)
+      # Check if the grid is equal to all training event times (across causes)
+      all_event_times = event_info$time[event_info$cens > 0L]
+      use_event_times = setequal(time_interest, all_event_times)
 
-      # all causes share the same time points
-      times = set_names(rep(list(as.numeric(prediction$time.interest)), n_causes), causes)
+      cif_list = list()
+      times = list()
+      for (i in seq_along(observed_causes)) {
+        cause = observed_causes[i]
 
-      structure(list(cif = cif_list), times = times)
+        columns = if (use_event_times) {
+          # Get the cause-specific event times
+          event_times = sort(unique(event_info$time[event_info$cens == cause]))
+          match(event_times, time_interest)
+        } else {
+          # Use the provided time grid
+          seq_along(time_interest)
+        }
+
+        times[[cause]] = time_interest[columns]
+        cif_list[[cause]] = if (length(observed_causes) == 1L) {
+          # Edge case: only one observed cause, randomForestSRC fits a survival forest
+          # CIF(t) = 1 - S(t) (rest CIFs = 0)
+          1 - prediction$survival[, columns, drop = FALSE]
+        } else {
+          # CIF array dimensions: [obs x times x causes]
+          mat = prediction$cif[, columns, i, drop = FALSE]
+          # Drop only the cause dimension
+          dim(mat) = dim(mat)[1:2]
+          mat
+        }
+      }
+
+      # Add absent causes with CIF(t=0) = 0
+      causes = as.character(task$causes)
+      absent_causes = setdiff(causes, observed_causes)
+      if (length(absent_causes)) {
+        times[absent_causes] = list(0)
+        cif_list[absent_causes] = list(matrix(0, nrow = task$nrow, ncol = 1L))
+      }
+
+      # Return the CIFs in task cause order
+      structure(list(cif = cif_list[causes]), times = times[causes])
     }
   )
 )
