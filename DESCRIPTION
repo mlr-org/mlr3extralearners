@@ -34,6 +34,7 @@ Authors@R: c(
     person("Antoine", "Debin", , "antoine.debin@gmail.com", role = "ctb"),
     person("Khalifa Ababacar", "Seck", , "seckhalifaa@gmail.com", role = "ctb"),
     person("Daniel", "Agyapong", , "agyapongdaniel7777@gmail.com", role = "ctb")
+    person("Jordan", "Pawa", , "jordanpawakom@gmail.com", role = "ctb")
   )
 Description: Extra learners for use in mlr3.
 License: LGPL-3
@@ -158,6 +159,7 @@ Suggests:
     tgp (>= 2.4-23),
     torch (>= 0.16.3),
     XBART (>= 1.1),
+    grf (>= 1.1),
     xgboost (>= 3.2.1.1)
 VignetteBuilder:
     knitr,
