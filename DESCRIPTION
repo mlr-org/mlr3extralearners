@@ -100,6 +100,7 @@ Suggests:
     kernlab (>= 0.9-33),
     klaR (>= 1.7-4),
     knitr,
+    L0Learn (>= 2.1.0),
     laGP (>= 1.5-9),
     lgr,
     LiblineaR (>= 2.50-1),
