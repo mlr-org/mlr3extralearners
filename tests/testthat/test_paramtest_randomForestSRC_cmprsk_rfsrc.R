@@ -28,7 +28,8 @@ test_that("paramtest cmprsk.rfsrc predict", {
     "m.target", # for multivariate families only
     "cores", # set as option(rf.cores)
     "estimator", # additionally implemented by author
-    "perf.type" # scoring is done with measures
+    "perf.type", # scoring is done with measures
+    "var.used" # split counts are recorded during training
   )
 
   paramtest = run_paramtest(learner, fun_list, exclude, "predict")

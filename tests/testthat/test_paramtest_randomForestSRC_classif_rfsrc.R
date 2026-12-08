@@ -29,7 +29,8 @@ test_that("paramtest classif.rfsrc predict", {
     "newdata", # handled internally
     "m.target", # all classes returned
     "cores", # is set as option(rf.cores)
-    "perf.type" # scoring is done with measures
+    "perf.type", # scoring is done with measures
+    "var.used" # split counts are recorded during training
   )
 
   paramtest = run_paramtest(learner, fun_list, exclude, tag = "predict")

@@ -1,10 +1,8 @@
 skip_if_not_installed("randomForestSRC")
 test_that("autotest", {
   withr::local_seed(1)
-  learner = lrn("classif.rfsrc", ntree = 100, importance = "random", na.action = "na.impute")
+  learner = lrn("classif.rfsrc", ntree = 100, importance = "random", na.action = "na.impute", var.used = "all.trees")
   expect_learner(learner)
-  # remove property as prediction doesn't work due to rsfrc bug
-  learner$properties = setdiff(learner$properties, "selected_features")
 
   result = run_autotest(learner, exclude = "uf8_feature_names")
   expect_true(result, info = result$error)
@@ -18,11 +16,11 @@ test_that("importance/selected", {
   expect_error(learner$importance(), "Set 'importance'")
   expect_error(learner$selected_features(), "Set parameter 'var.used'")
 
-  # when selected_features() works, prediction fails
   learner$param_set$set_values(var.used = "all.trees")
-  learner$train(task)
-  expect_character(learner$selected_features())
-  expect_error(learner$predict(task), "Prediction is not supported")
+  test_rows = head(task$row_ids, 5L)
+  learner$train(task, row_ids = setdiff(task$row_ids, test_rows))
+  expect_character(learner$selected_features(), min.len = 1L)
+  expect_identical(learner$predict(task, row_ids = test_rows)$row_ids, test_rows)
 })
 
 test_that("convert_ratio", {

@@ -127,7 +127,7 @@ Suggests:
     qgam (>= 2.0.0),
     randomForest (>= 4.7-1.2),
     randomPlantedForest (>= 0.5.0),
-    randomForestSRC (>= 3.6.2),
+    randomForestSRC (>= 3.10.0),
     ranger (>= 0.18.0),
     remotes,
     reticulate (>= 1.47.0),

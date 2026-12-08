@@ -2,10 +2,8 @@ skip_if_not_installed("randomForestSRC")
 
 test_that("autotest", {
   withr::local_seed(42)
-  learner = lrn("cmprsk.rfsrc", ntree = 20, importance = "TRUE", na.action = "na.impute")
+  learner = lrn("cmprsk.rfsrc", ntree = 20, importance = "TRUE", na.action = "na.impute", var.used = "all.trees")
   expect_learner(learner)
-  # remove property as prediction doesn't work due to rsfrc bug
-  learner$properties = setdiff(learner$properties, "selected_features")
 
   result = run_autotest(learner, N = 42, check_replicable = FALSE)
   expect_true(result, info = result$error)
@@ -24,7 +22,6 @@ test_that("importance/selected/oob_error", {
   )
   learner$train(task)
   expect_character(learner$selected_features())
-  expect_error(learner$predict(task), "Prediction is not supported")
 
   expect_numeric(learner$importance(), names = "named") # cause = 1 by default
   expect_numeric(learner$importance(cause = 2), names = "named")

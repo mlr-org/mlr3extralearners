@@ -70,7 +70,7 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
         xvar.wt        = p_uty(tags = "train"),
         split.wt       = p_uty(tags = "train"),
         forest         = p_lgl(default = TRUE, tags = "train"),
-        var.used       = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), tags = c("train", "predict")), #nolint
+        var.used       = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), tags = "train"),
         split.depth    = p_fct(default = "FALSE", levels = c("FALSE", "all.trees", "by.tree"), tags = c("train", "predict")), #nolint
         seed           = p_int(upper = -1L, tags = c("train", "predict")),
         do.trace       = p_lgl(default = FALSE, tags = c("train", "predict")),
@@ -111,10 +111,7 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
 
     #' @description
     #' Selected features are extracted from the model slot `var.used`.
-    #'
-    #' **Note**: Due to a known issue in `randomForestSRC`, enabling `var.used = "all.trees"`
-    #' causes prediction to fail. Therefore, this setting should be used exclusively
-    #' for feature selection purposes and not when prediction is required.
+    #' Set `var.used = "all.trees"` before training to record split counts.
     #' @return `character()`.
     selected_features = function() {
       if (is.null(self$model)) {
@@ -153,10 +150,6 @@ LearnerSurvRandomForestSRC = R6Class("LearnerSurvRandomForestSRC",
     .predict = function(task) {
       newdata = ordered_features(task, self)
       pv = self$param_set$get_values(tags = "predict")
-
-      if (!is.null(pv$var.used) && pv$var.used == "all.trees") {
-        stopf("Prediction is not supported when var.used = 'all.trees'. Use this setting only when extracting selected features.") #nolint
-      }
 
       # default estimator is nelson, hence nelson selected if NULL
       estimator = pv$estimator %??% "nelson"

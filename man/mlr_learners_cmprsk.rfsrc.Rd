@@ -216,10 +216,7 @@ If only one cause was observed, returns the importance scores from the fitted su
 \if{latex}{\out{\hypertarget{method-LearnerCompRisksRandomForestSRC-selected_features}{}}}
 \subsection{\code{LearnerCompRisksRandomForestSRC$selected_features()}}{
   Returns the features used in at least one split, based on the model's \code{var.used} counts.
-
-\strong{Note}: Due to a known issue in \code{randomForestSRC}, enabling \code{var.used = "all.trees"}
-causes prediction to fail. Therefore, this setting should be used exclusively
-for feature selection purposes and not when prediction is required.
+Set \code{var.used = "all.trees"} before training to record these counts.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{LearnerCompRisksRandomForestSRC$selected_features()}

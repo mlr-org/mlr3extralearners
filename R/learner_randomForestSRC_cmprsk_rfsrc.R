@@ -76,7 +76,7 @@ LearnerCompRisksRandomForestSRC = R6Class(
         xvar.wt = p_uty(tags = "train"),
         split.wt = p_uty(tags = "train"),
         forest = p_lgl(default = TRUE, tags = "train"),
-        var.used = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), tags = c("train", "predict")), #nolint
+        var.used = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), tags = "train"),
         split.depth = p_fct(
           default = "FALSE",
           levels = c("FALSE", "all.trees", "by.tree"),
@@ -138,10 +138,7 @@ LearnerCompRisksRandomForestSRC = R6Class(
 
     #' @description
     #' Returns the features used in at least one split, based on the model's `var.used` counts.
-    #'
-    #' **Note**: Due to a known issue in `randomForestSRC`, enabling `var.used = "all.trees"`
-    #' causes prediction to fail. Therefore, this setting should be used exclusively
-    #' for feature selection purposes and not when prediction is required.
+    #' Set `var.used = "all.trees"` before training to record these counts.
     #' @return `character()`.
     selected_features = function() {
       if (is.null(self$model)) {
@@ -218,12 +215,6 @@ LearnerCompRisksRandomForestSRC = R6Class(
     .predict = function(task) {
       newdata = ordered_features(task, self)
       pv = self$param_set$get_values(tags = "predict")
-
-      if (!is.null(pv$var.used) && pv$var.used == "all.trees") {
-        mlr3misc::error_learner_predict(
-          "Prediction is not supported when var.used = 'all.trees'. Use this setting only when extracting selected features."
-        )
-      }
 
       cores = pv$cores # additionally implemented by author
       pv$cores = NULL

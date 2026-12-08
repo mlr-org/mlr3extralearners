@@ -30,7 +30,8 @@ test_that("paramtest regr.rfsrc predict", {
     "newdata", # handled internally
     "m.target", # for multivariate families only
     "cores", # set as option(rf.cores)
-    "perf.type" # scoring is done with measures
+    "perf.type", # scoring is done with measures
+    "var.used" # split counts are recorded during training
   )
 
   paramtest = run_paramtest(learner, fun_list, exclude, "predict")
