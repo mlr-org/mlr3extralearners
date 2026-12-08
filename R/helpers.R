@@ -68,9 +68,48 @@ convert_ratio = function(pv, target, ratio, n) {
   )
 }
 
-# Extract the final OOB error from a fitted randomForestSRC model.
-# The error history is a vector for a single series or a matrix with one row per tree.
-# Return NA_real_ when the model contains no OOB error history.
+# Shared helpers for randomForestSRC learners
+
+# Remove hybrid proximity and distance settings from the training arguments.
+# Hybrid matrices compare prediction rows with training rows.
+rfsrc_train_args = function(pv) {
+  for (id in c("proximity", "distance")) {
+    if (identical(pv[[id]], "hybrid")) {
+      pv[[id]] = NULL
+    }
+  }
+  pv
+}
+
+# Remove in-bag and out-of-bag matrix settings from the arguments for new-data prediction.
+# The wrappers always supply new data to predict(), which does not accept these modes.
+rfsrc_predict_args = function(pv) {
+  for (id in c("proximity", "distance", "forest.wt")) {
+    if (isTRUE(pv[[id]] %in% c("inbag", "oob"))) {
+      pv[[id]] = NULL
+    }
+  }
+  pv
+}
+
+# Return the names of features used in at least one split, based on the fitted forest's
+# split counts recorded by var.used = "all.trees".
+rfsrc_selected_features = function(model) {
+  if (is.null(model)) {
+    stopf("No model stored")
+  }
+
+  split_counts = model$var.used
+  if (is.null(split_counts)) {
+    stopf("Set parameter 'var.used' to 'all.trees'.")
+  }
+
+  names(split_counts)[split_counts > 0L]
+}
+
+# Extract the final value from a vector of OOB errors or the final row from an error matrix.
+# Classification uses the overall error in the first column, and competing risks uses
+# one column per observed cause. Return NA_real_ if no OOB errors were recorded.
 rfsrc_final_oob_errors = function(model) {
   errors = model[["err.rate"]]
   if (!length(errors)) {
