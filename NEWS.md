@@ -7,7 +7,7 @@
 * `cmprsk.rfsrc` now returns the correct importance scores and out-of-bag errors for observed causes when some causes are absent from training.
 * `selected_features()` now uses the correct cause-specific coefficients in `cmprsk.coxboost`.
 * The `randomForestSRC` learners record split counts during training with `var.used = "all.trees"` and can predict with the same fitted forest. Their `selected_features()` methods return only features used in at least one split.
-* The `randomForestSRC` learners align parameter defaults and choices with version 3.10.0 and return `NA` when out-of-bag error is unavailable.
+* Updated parameter defaults, accepted values, and training and prediction options across all `randomForestSRC` learners for compatibility with CRAN version 3.10.0. The learners now return `NA` when out-of-bag error is unavailable.
 
 # mlr3extralearners 1.8.0
 
