@@ -1,6 +1,7 @@
 # mlr3extralearners (development version)
 
 * Update CoxBoost version to `1.5.3`.
+* Raise the minimum versions to `mlr3misc` 0.24.0 and `mlr3proba` 0.9.0 (fixes Kaplan-Meier formula issue when using it as a fallback learner in tests).
 * `cmprsk.coxboost` and `cmprsk.rfsrc` learners now return CIFs with cause-specific training event time grids by default, as enabled by `mlr3cmprsk@v0.0.9`. This significantly reduces the CIF predictions size, without losing any resolution due to the CIF constant interpolation convention in `mlr3cmprsk`. Both learners store a single zero at time 0 for each cause absent from training, regardless of the requested time grid.
 * `cmprsk.rfsrc` now returns the correct importance scores and out-of-bag errors for observed causes when some causes are absent from training.
 * `selected_features()` now uses the correct cause-specific coefficients in `cmprsk.coxboost`.
