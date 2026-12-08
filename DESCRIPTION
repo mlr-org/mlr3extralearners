@@ -115,6 +115,7 @@ Suggests:
     mlr3pipelines,
     mlr3resampling (>= 2026.9.24),
     mlr3spatiotempcv,
+    mlr3tuning,
     mvtnorm,
     ncvreg (>= 3.16.0),
     neuralnet (>= 1.44.2),
