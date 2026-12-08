@@ -42,6 +42,11 @@ test_that("cmprsk.coxboost supports internal cv and custom times", {
   )
 })
 
+test_that("cmprsk.coxboost rejects optimCoxBoostPenalty without cv", {
+  learner = lrn("cmprsk.coxboost", stepno = 10, penalty = "optimCoxBoostPenalty")
+  expect_error(learner$train(task, row_ids = task$row_ids[1:250]), "requires `cv = TRUE`")
+})
+
 test_that("cmprsk.coxboost stores CIFs at cause-specific event times", {
   train_rows = task$row_ids[1:250]
   learner = lrn("cmprsk.coxboost", stepno = 5)
@@ -59,11 +64,6 @@ test_that("cmprsk.coxboost stores CIFs at cause-specific event times", {
     lapply(prediction$cif, dim),
     lapply(expected_times, function(x) c(1L, length(x)))
   )
-})
-
-test_that("cmprsk.coxboost rejects optimCoxBoostPenalty without cv", {
-  learner = lrn("cmprsk.coxboost", stepno = 10, penalty = "optimCoxBoostPenalty")
-  expect_error(learner$train(task, row_ids = task$row_ids[1:250]), "requires `cv = TRUE`")
 })
 
 test_that("cmprsk.coxboost trains without censoring or with an absent cause", {
