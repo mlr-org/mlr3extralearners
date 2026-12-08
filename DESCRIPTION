@@ -158,7 +158,8 @@ Suggests:
     tgp (>= 2.4-23),
     torch (>= 0.16.3),
     XBART (>= 1.1),
-    xgboost (>= 3.2.1.1)
+    xgboost (>= 3.2.1.1),
+    ipred
 VignetteBuilder:
     knitr,
     rmarkdown
