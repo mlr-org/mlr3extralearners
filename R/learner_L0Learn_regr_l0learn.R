@@ -97,14 +97,15 @@ LearnerRegrL0Learn = R6Class("LearnerRegrL0Learn",
     #' @description
     #' Creates a new instance of this [R6][R6::R6Class] class.
     initialize = function() {
+      gamma_depends = quote(penalty %in% c("L0L1", "L0L2"))
       param_set = ps(
         penalty = p_fct(c("L0", "L0L1", "L0L2"), default = "L0", tags = "train"),
         algorithm = p_fct(c("CD", "CDPSI"), default = "CD", tags = "train"),
         maxSuppSize = p_int(lower = 1L, default = 100L, tags = "train"),
         nLambda = p_int(lower = 1L, default = 100L, tags = "train"),
-        nGamma = p_int(lower = 1L, default = 10L, tags = "train", depends = quote(penalty %in% c("L0L1", "L0L2"))),
-        gammaMax = p_dbl(lower = 0, default = 10, tags = "train", depends = quote(penalty %in% c("L0L1", "L0L2"))),
-        gammaMin = p_dbl(lower = 0, default = 1e-4, tags = "train", depends = quote(penalty %in% c("L0L1", "L0L2"))),
+        nGamma = p_int(lower = 1L, default = 10L, tags = "train", depends = gamma_depends),
+        gammaMax = p_dbl(lower = 0, default = 10, tags = "train", depends = gamma_depends),
+        gammaMin = p_dbl(lower = 0, default = 1e-4, tags = "train", depends = gamma_depends),
         partialSort = p_lgl(default = TRUE, tags = "train"),
         maxIters = p_int(lower = 1L, default = 200L, tags = "train"),
         rtol = p_dbl(lower = 0, upper = 1, default = 1e-6, tags = "train"),
@@ -149,19 +150,19 @@ LearnerRegrL0Learn = R6Class("LearnerRegrL0Learn",
 
   private = list(
     .train = function(task) {
-      x = as_numeric_matrix(task$data(cols = task$feature_names))
-      pv = self$param_set$get_values(tags = "train")
-      selection = pv$selection %??% "min"
-      pv$selection = NULL
-      pv = l0learn_prepare_args(pv, ncol(x))
-      fit = l0learn_cvfit(x, task$truth(), pv)
-      l0learn_select(fit, selection, pv$nFolds %??% 10L, nrow(x))
+      feature_mat = as_numeric_matrix(task$data(cols = task$feature_names))
+      param_vals = self$param_set$get_values(tags = "train")
+      selection = param_vals$selection %??% "min"
+      param_vals$selection = NULL
+      cvfit_args = l0learn_prepare_args(param_vals, ncol(feature_mat))
+      cv_fit = l0learn_cvfit(feature_mat, task$truth(), cvfit_args)
+      l0learn_select(cv_fit, selection, cvfit_args$nFolds, nrow(feature_mat))
     },
 
     .predict = function(task) {
-      x = as_numeric_matrix(ordered_features(task, self))
+      feature_mat = as_numeric_matrix(ordered_features(task, self))
       coefs = l0learn_coef(self$model)
-      list(response = as.numeric(coefs$a0 + x %*% coefs$beta))
+      list(response = as.numeric(coefs$a0 + feature_mat %*% coefs$beta))
     }
   )
 )
