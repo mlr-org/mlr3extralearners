@@ -1,6 +1,6 @@
 # mlr3extralearners (development version)
 
-* New learner `classif.tree` wrapping `tree::tree()`
+* New learner `lrn("classif.tree")` from `LearnerClassifTree` wrapping `tree::tree()`
 
 # mlr3extralearners 1.8.0
 
