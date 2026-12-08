@@ -5,8 +5,7 @@
 #'     requireNamespace("mlr3tuning", quietly = TRUE) &&
 #'     requireNamespace("kknn", quietly = TRUE) &&
 #'     requireNamespace("glmnet", quietly = TRUE) &&
-#'     requireNamespace("ggplot2", quietly = TRUE) &&
-#'     requireNamespace("evaluate", quietly = TRUE)) {
+#'     requireNamespace("ggplot2", quietly = TRUE)) {
 #'
 #'   # Setting up task list ----
 #'   tasks = list(mlr3::tsk("sonar"), mlr3::tsk("wine"))
