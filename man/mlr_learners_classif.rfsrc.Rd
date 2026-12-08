@@ -138,6 +138,8 @@ ISSN 1573-0565.
 }
 \author{
 RaphaelS1
+
+bblodfon
 }
 \section{Super classes}{
 \code{\link[mlr3:Learner]{mlr3::Learner}} -> \code{\link[mlr3:LearnerClassif]{mlr3::LearnerClassif}} -> \code{LearnerClassifRandomForestSRC}

@@ -1,5 +1,6 @@
 #' @title Classification Imbalanced Random Forest Src Learner
 #' @author HarutyunyanLiana
+#' @author bblodfon
 #' @name mlr_learners_classif.imbalanced_rfsrc
 #'
 #' @description

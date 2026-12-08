@@ -1,5 +1,6 @@
 #' @title Regression Random Forest SRC Learner
 #' @author RaphaelS1
+#' @author bblodfon
 #' @name mlr_learners_regr.rfsrc
 #'
 #' @description

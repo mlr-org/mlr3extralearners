@@ -1,5 +1,6 @@
 #' @title Survival Random Forest SRC Learner
 #' @author RaphaelS1
+#' @author bblodfon
 #' @name mlr_learners_surv.rfsrc
 #'
 #' @description
