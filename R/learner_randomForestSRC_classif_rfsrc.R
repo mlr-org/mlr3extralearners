@@ -18,8 +18,17 @@
 #'  Note that `sampsize` and `sampsize.ratio` are mutually exclusive.
 #'  `sampsize` and `samptype` control root sampling with `bootstrap = "by.root"`.
 #'  Use `samp` to supply in-bag counts with `bootstrap = "by.user"`.
-#' - `block.size`: When unset, `rfsrc()` and `predict.rfsrc()` use `NULL` without importance and `10` with importance.
-#' - `nsplit`: When unset, upstream uses `10` for the standard splitting rules and `1` for `splitrule = "random"`.
+#' - `block.size`: When unset, `rfsrc()` uses `NULL` without variable importance and `10` with it.
+#' - `mtry`: When unset, upstream rounds up the square root of the number of features, or one third for regression.
+#'  Random splitting uses one candidate feature per split.
+#' - `nsplit`: When unset, `rfsrc()` uses `10` for standard splitting rules and `1` for `splitrule = "random"`.
+#' - `na.action`: Use `"na.impute"` for missing predictors at prediction time.
+#'  Upstream 3.10.0 can crash with `"na.random"` when the prediction data have missing values.
+#' - `proximity` and `distance`: `"hybrid"` applies only at prediction time.
+#'  For both parameters and `forest.wt`, the `"inbag"` and `"oob"` options apply only during training.
+#' - `importance` and `block.size` apply during training because prediction supplies no test outcomes.
+#' - `outcome` and `ptn.count` retain their defaults of `"train"` and `0` for prediction.
+#'  Upstream requires test outcomes for `outcome = "test"`, and pruning with `ptn.count` can suppress predictions.
 #' - `cores`: This value is set as the option `rf.cores` during training and is
 #' set to 1 by default.
 #'
@@ -38,26 +47,27 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
     initialize = function() {
       ps = ps(
         ntree = p_int(default = 500L, lower = 1L, tags = "train"),
-        mtry = p_int(lower = 1L, tags = "train"),
+        mtry = p_int(lower = 1L, default = NULL, special_vals = list(NULL), tags = "train"),
         mtry.ratio = p_dbl(lower = 0, upper = 1, tags = "train"),
         nodesize = p_int(default = 1L, lower = 1L, tags = "train"),
-        nodedepth = p_int(lower = 1L, tags = "train"),
+        nodedepth = p_int(lower = 1L, default = NULL, special_vals = list(NULL), tags = "train"),
         splitrule = p_fct(
-          levels = c("gini", "auc", "entropy", "random"),
+          levels = c("gini", "auc", "entropy", "random", "gini.unwt", "gini.hvwt"),
           default = "gini", tags = "train"),
-        nsplit = p_int(lower = 0L, tags = "train"),
+        nsplit = p_int(lower = 0L, default = NULL, special_vals = list(NULL), tags = "train"),
         importance = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "none", "permute", "random", "anti"),
-          tags = c("train", "predict")),
-        block.size = p_int(lower = 1L, special_vals = list(NULL), tags = c("train", "predict")),
+          special_vals = list(FALSE, TRUE),
+          tags = "train"),
+        block.size = p_int(lower = 1L, special_vals = list(NULL, FALSE, TRUE), tags = "train"),
         bootstrap = p_fct(
           default = "by.root",
           levels = c("by.root", "by.user", "none"), tags = "train"),
         samptype = p_fct(
           default = "swor", levels = c("swor", "swr"),
           tags = "train"),
-        samp = p_uty(tags = "train"),
+        samp = p_uty(default = NULL, tags = "train"),
         membership = p_lgl(default = FALSE, tags = c("train", "predict")),
         sampsize = p_uty(tags = "train"),
         sampsize.ratio = p_dbl(0, 1, tags = "train"),
@@ -67,34 +77,37 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
         nimpute = p_int(default = 1L, lower = 1L, tags = "train"),
         proximity = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all", "hybrid"),
+          special_vals = list(FALSE, TRUE),
           tags = c("train", "predict")),
         distance = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all", "hybrid"),
+          special_vals = list(FALSE, TRUE),
           tags = c("train", "predict")),
         forest.wt = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
+          special_vals = list(FALSE, TRUE),
           tags = c("train", "predict")),
-        xvar.wt = p_uty(tags = "train"),
-        split.wt = p_uty(tags = "train"),
+        xvar.wt = p_uty(default = NULL, tags = "train"),
+        split.wt = p_uty(default = NULL, tags = "train"),
         forest = p_lgl(default = TRUE, tags = "train"),
         var.used = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "all.trees"), tags = "train"),
+          levels = c("FALSE", "all.trees"), special_vals = list(FALSE), tags = "train"),
         split.depth = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "all.trees", "by.tree"), tags = "train"),
-        seed = p_int(upper = -1L, tags = c("train", "predict")),
+          levels = c("FALSE", "all.trees", "by.tree"), special_vals = list(FALSE), tags = "train"),
+        seed = p_int(upper = -1L, default = NULL, special_vals = list(NULL), tags = c("train", "predict")),
         do.trace = p_dbl(
           lower = 0, default = FALSE, special_vals = list(FALSE, TRUE), tags = c("train", "predict")
         ),
-        get.tree = p_uty(tags = "predict"),
+        get.tree = p_uty(default = NULL, tags = "predict"),
         outcome = p_fct(
-          default = "train", levels = c("train", "test"),
+          default = "train", levels = "train",
           tags = "predict"),
-        ptn.count = p_int(default = 0L, lower = 0L, tags = "predict"),
+        ptn.count = p_int(default = 0L, lower = 0L, upper = 0L, tags = "predict"),
         cores = p_int(default = 1L, lower = 1L, tags = c("train", "predict", "threads")),
         save.memory = p_lgl(default = FALSE, tags = "train"),
         perf.type = p_fct(
@@ -104,7 +117,7 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
           tags = "train"
         ),
         case.depth = p_lgl(default = FALSE, tags = c("train", "predict")),
-        marginal.xvar	= p_uty(default = NULL, tags = "predict")
+        marginal.xvar = p_uty(default = NULL, tags = "predict")
       )
 
       super$initialize(
@@ -138,16 +151,7 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
     #' Set `var.used = "all.trees"` before training to record split counts.
     #' @return `character()`.
     selected_features = function() {
-      if (is.null(self$model)) {
-        stopf("No model stored")
-      }
-
-      split_counts = self$model$var.used
-      if (is.null(split_counts)) {
-        stopf("Set parameter 'var.used' to 'all.trees'.")
-      }
-
-      names(split_counts)[split_counts > 0L]
+      rfsrc_selected_features(self$model)
     },
 
     #' @description
@@ -160,7 +164,7 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
 
   private = list(
     .train = function(task) {
-      pv = self$param_set$get_values(tags = "train")
+      pv = rfsrc_train_args(self$param_set$get_values(tags = "train"))
       pv = convert_ratio(pv, "mtry", "mtry.ratio", length(task$feature_names))
       pv = convert_ratio(pv, "sampsize", "sampsize.ratio", task$nrow)
       cores = pv$cores %??% 1L
@@ -174,7 +178,7 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
 
     .predict = function(task) {
       newdata = data.table::setDF(ordered_features(task, self))
-      pv = self$param_set$get_values(tags = "predict")
+      pv = rfsrc_predict_args(self$param_set$get_values(tags = "predict"))
 
       cores = pv$cores %??% 1L
       pv$cores = NULL
