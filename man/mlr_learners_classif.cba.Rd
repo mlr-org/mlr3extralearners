@@ -84,7 +84,7 @@ tuned_learner$predict(task, row_ids = ids$test)$score()
 }
 \references{
 Liu, Bing, Hsu, Wynne, Ma, Yiming (1998).
-\dQuote{Integrating Classification and Association Rule Mining.}
+"Integrating Classification and Association Rule Mining."
 In \emph{Proceedings of the Fourth International Conference on Knowledge Discovery and Data Mining}, 80--86.
 }
 \seealso{

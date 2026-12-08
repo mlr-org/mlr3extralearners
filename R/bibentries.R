@@ -1187,13 +1187,5 @@ bibentries = c(
     pages = "219--235",
     year = "2020",
     doi = "10.1093/biostatistics/kxy035"
-  ),
-  liu1998integrating = bibentry("inproceedings",
-    title = "Integrating Classification and Association Rule Mining",
-    author = "Liu, Bing and Hsu, Wynne and Ma, Yiming",
-    booktitle = "Proceedings of the Fourth International Conference on Knowledge Discovery and Data Mining",
-    pages = "80--86",
-    year = "1998",
-    publisher = "AAAI Press"
   )
 ) # nolint end

@@ -27,7 +27,9 @@
 #' @template learner
 #'
 #' @references
-#' `r format_bib("liu1998integrating")`
+#' Liu, Bing, Hsu, Wynne, Ma, Yiming (1998).
+#' "Integrating Classification and Association Rule Mining."
+#' In *Proceedings of the Fourth International Conference on Knowledge Discovery and Data Mining*, 80--86.
 #'
 #' @template seealso_learner
 #' @examplesIf learner_is_runnable("classif.cba") && requireNamespace("mlr3tuning", quietly = TRUE)
