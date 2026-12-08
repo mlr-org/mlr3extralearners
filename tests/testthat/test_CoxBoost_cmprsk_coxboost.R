@@ -26,6 +26,35 @@ test_that("cmprsk.coxboost supports selected_features() per cause", {
   expect_error(learner$selected_features(cause = 3), "Invalid cause")
 })
 
+test_that("cmprsk.coxboost selects features by observed cause code", {
+  withr::local_seed(42L)
+  time = 1:96
+  event = rep(0:3, 24L)
+  task = mlr3cmprsk::as_task_cmprsk(
+    data.frame(
+      time = time,
+      event = event,
+      x = log(time),
+      z = rnorm(length(time))
+    )
+  )
+
+  for (cmprsk in c("csh", "ccsh")) {
+    learner = lrn("cmprsk.coxboost", cmprsk = cmprsk, stepno = 5L)
+    learner$train(task, row_ids = task$row_ids[event %in% c(0L, 1L, 3L)])
+    coefs = stats::coef(learner$model)[["3"]]
+    expect_true(any(coefs != 0))
+    expect_identical(learner$selected_features(cause = 3L), names(coefs)[coefs != 0])
+    expect_error(learner$selected_features(cause = 2L), "Invalid cause")
+
+    learner$train(task, row_ids = task$row_ids[event %in% c(0L, 2L)])
+    coefs = stats::coef(learner$model)
+    expect_true(any(coefs != 0))
+    expect_identical(learner$selected_features(cause = 2L), names(coefs)[coefs != 0])
+    expect_identical(learner$selected_features(at_step = 0L, cause = 2L), character())
+  }
+})
+
 test_that("cmprsk.coxboost supports internal cv and custom times", {
   learner = lrn("cmprsk.coxboost", cv = TRUE, maxstepno = 5, K = 3, penalty = 100)
   expect_silent(learner$train(task, row_ids = task$row_ids[1:250]))

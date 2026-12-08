@@ -36,6 +36,28 @@ test_that("importance/selected/oob_error", {
   expect_error(learner$oob_error(cause = 3), "Invalid cause")
 })
 
+test_that("cmprsk.rfsrc selects only features used in splits", {
+  withr::local_seed(42L)
+  time = 1:96
+  event = rep(0:3, 24L)
+  task = mlr3cmprsk::as_task_cmprsk(
+    data.frame(
+      time = time,
+      event = event,
+      x = log(time),
+      z = rnorm(length(time))
+    )
+  )
+
+  for (observed in list(c(1L, 3L), 2L)) {
+    learner = lrn("cmprsk.rfsrc", ntree = 1L, nodedepth = 1L, nodesize = 2L, var.used = "all.trees")
+    learner$train(task, row_ids = task$row_ids[event %in% c(0L, observed)])
+    counts = learner$model$var.used
+    expect_equal(sum(counts > 0L), 1L)
+    expect_identical(learner$selected_features(), names(counts)[counts > 0L])
+  }
+})
+
 test_that("cmprsk.rfsrc retrieves importance and OOB errors for observed causes", {
   withr::local_seed(42L)
   event = rep(c(0L, 1L, 2L, 2L, 3L), 16L) # 1, 2 and 3 cause codes included

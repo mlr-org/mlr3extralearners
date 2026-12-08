@@ -3,6 +3,7 @@
 * Update CoxBoost version to `1.5.3`.
 * `cmprsk.coxboost` and `cmprsk.rfsrc` learners now return CIFs with cause-specific training event time grids by default, as enabled by `mlr3cmprsk@v0.0.9`. This significantly reduces the CIF predictions size, without losing any resolution due to the CIF constant interpolation convention in `mlr3cmprsk`. Both learners store a single zero at time 0 for each cause absent from training, regardless of the requested time grid.
 * `cmprsk.rfsrc` now returns the correct importance scores and out-of-bag errors for observed causes when some causes are absent from training.
+* `selected_features()` now uses the correct cause-specific coefficients in `cmprsk.coxboost` and excludes features unused in any split in `cmprsk.rfsrc`.
 
 # mlr3extralearners 1.8.0
 

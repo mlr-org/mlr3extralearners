@@ -96,23 +96,29 @@ LearnerCompRisksCoxboost = R6Class(
     #'  Which boosting step to get the coefficients for. If no step is given
     #'  (default), the final boosting step is used.
     #' @param cause (`integer(1)`)\cr
-    #'  Integer value indicating the event of interest.
+    #'  Integer code for a cause observed during training.
     #'
     #' @return (`character()`) vector of feature names.
     selected_features = function(at_step = NULL, cause = 1) {
-      if (is.null(self$model)) {
+      assert_int(at_step, lower = 0L, null.ok = TRUE)
+      assert_int(cause)
+      model = self$model
+      if (is.null(model)) {
         stopf("No model stored")
       }
 
-      causes = as.numeric(self$model$causes)
-      # check if cause is valid
+      causes = as.character(model$causes)
+      cause = as.character(cause)
       if (cause %nin% causes) {
         stopf("Invalid cause. Use one of: %s", paste(causes, collapse = ", "))
       }
 
-      coefs = coef_list = invoke(stats::coef, self$model, at.step = at_step)[[cause]]
-      coefs = coefs[coefs != 0]
-      names(coefs)
+      coefs = stats::coef(model, at.step = at_step)
+      # CoxBoost returns a named vector when only one cause was observed
+      if (is.list(coefs)) {
+        coefs = coefs[[cause]]
+      }
+      names(coefs)[coefs != 0]
     }
   ),
 

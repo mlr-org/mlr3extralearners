@@ -191,7 +191,7 @@ Calls the internal \code{coef.CoxBoost()} function.
 Which boosting step to get the coefficients for. If no step is given
 (default), the final boosting step is used.}
       \item{\code{cause}}{(\code{integer(1)})\cr
-Integer value indicating the event of interest.}
+Integer code for a cause observed during training.}
     }
     \if{html}{\out{</div>}}
   }
