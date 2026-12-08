@@ -192,8 +192,8 @@ bblodfon
 \if{html}{\out{<a id="method-LearnerCompRisksRandomForestSRC-importance"></a>}}
 \if{latex}{\out{\hypertarget{method-LearnerCompRisksRandomForestSRC-importance}{}}}
 \subsection{\code{LearnerCompRisksRandomForestSRC$importance()}}{
-  The importance scores are extracted from the model slot \code{importance} and
-are cause-specific.
+  Extracts cause-specific importance scores from the model's \code{importance} slot.
+If only one cause was observed, returns the importance scores from the fitted survival forest.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{LearnerCompRisksRandomForestSRC$importance(cause = 1)}
@@ -202,7 +202,7 @@ are cause-specific.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{cause}}{Integer value indicating the event of interest}
+      \item{\code{cause}}{Integer value indicating an observed event type.}
     }
     \if{html}{\out{</div>}}
   }
@@ -234,12 +234,12 @@ for feature selection purposes and not when prediction is required.
 \if{html}{\out{<a id="method-LearnerCompRisksRandomForestSRC-oob_error"></a>}}
 \if{latex}{\out{\hypertarget{method-LearnerCompRisksRandomForestSRC-oob_error}{}}}
 \subsection{\code{LearnerCompRisksRandomForestSRC$oob_error()}}{
-  Extracts the out-of-bag (OOB) cumulative incidence function (CIF) error
-from the model's \code{err.rate} slot.
+  Extracts the out-of-bag (OOB) error from the model's \code{err.rate} slot.
 
 If \code{cause = "mean"} (default), the function returns a weighted average
 of the cause-specific OOB errors, where the weights correspond to the
 observed proportion of events for each cause in the training data.
+If only one cause was observed, the function returns the fitted survival forest's OOB error.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{LearnerCompRisksRandomForestSRC$oob_error(cause = "mean")}
@@ -248,7 +248,7 @@ observed proportion of events for each cause in the training data.
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{cause}}{Integer (event type) or \code{"mean"} (default). Use a specific
+      \item{\code{cause}}{Integer (observed event type) or \code{"mean"} (default). Use a specific
 event type to retrieve its OOB error, or \code{"mean"} to compute the weighted
 average across causes.}
     }

@@ -36,6 +36,39 @@ test_that("importance/selected/oob_error", {
   expect_error(learner$oob_error(cause = 3), "Invalid cause")
 })
 
+test_that("cmprsk.rfsrc retrieves importance and OOB errors for observed causes", {
+  withr::local_seed(42L)
+  event = rep(c(0L, 1L, 2L, 2L, 3L), 16L) # 1, 2 and 3 cause codes included
+  task = mlr3cmprsk::as_task_cmprsk(data.frame(
+    time = seq_along(event),
+    event = event,
+    x = rnorm(length(event)),
+    z = rnorm(length(event))
+  ))
+  learner = lrn("cmprsk.rfsrc", ntree = 30L, importance = "random")
+
+  # no cause 1 in the training data
+  learner$train(task, row_ids = task$row_ids[event != 1L])
+  model = learner$model
+  oob_errors = model$err.rate[model$ntree, ]
+  expect_identical(learner$importance(2L), sort(model$importance[, 1L], decreasing = TRUE))
+  expect_identical(learner$importance(3L), sort(model$importance[, 2L], decreasing = TRUE))
+  expect_identical(learner$oob_error(2L), oob_errors[1L])
+  expect_identical(learner$oob_error(3L), oob_errors[2L])
+  expect_equal(learner$oob_error(), sum(c(2 / 3, 1 / 3) * oob_errors))
+  expect_error(learner$importance(1L), "Invalid cause")
+  expect_error(learner$oob_error(1L), "Invalid cause")
+
+  # only cause 2 in the training data, single forest is fitted
+  learner$train(task, row_ids = task$row_ids[event %in% c(0L, 2L)])
+  model = learner$model
+  expect_identical(learner$importance(2L), sort(model$importance, decreasing = TRUE))
+  expect_identical(learner$oob_error(2L), model$err.rate[model$ntree])
+  expect_identical(learner$oob_error(), learner$oob_error(2L))
+  expect_error(learner$importance(), "Invalid cause")
+  expect_error(learner$oob_error(1L), "Invalid cause")
+})
+
 test_that("cmprsk.rfsrc stores CIFs at cause-specific event times on the full grid", {
   withr::local_seed(42L)
   task = tsk("pbc")

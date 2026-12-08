@@ -108,21 +108,32 @@ LearnerCompRisksRandomForestSRC = R6Class(
     },
 
     #' @description
-    #' The importance scores are extracted from the model slot `importance` and
-    #' are cause-specific.
-    #' @param cause Integer value indicating the event of interest
+    #' Extracts cause-specific importance scores from the model's `importance` slot.
+    #' If only one cause was observed, returns the importance scores from the fitted survival forest.
+    #' @param cause Integer value indicating an observed event type.
     #' @return Named `numeric()`.
     importance = function(cause = 1) {
-      if (is.null(self$model$importance) && !is.null(self$model)) {
+      assert_int(cause)
+      model = self$model
+      if (is.null(model)) {
+        stopf("No model stored")
+      }
+
+      scores = model$importance
+      if (is.null(scores)) {
         stopf("Set 'importance' to one of: {'TRUE', 'permute', 'random', 'anti'}.")
       }
 
-      causes = sort(self$model$event.info$event.type)
-      if (cause %nin% causes) {
+      causes = sort(model$event.info$event.type)
+      cause_index = match(cause, causes)
+      if (is.na(cause_index)) {
         stopf("Invalid cause. Use one of: %s", paste(causes, collapse = ", "))
       }
 
-      sort(self$model$importance[, cause], decreasing = TRUE)
+      if (is.matrix(scores)) {
+        scores = scores[, cause_index]
+      }
+      sort(scores, decreasing = TRUE)
     },
 
     #' @description
@@ -145,32 +156,41 @@ LearnerCompRisksRandomForestSRC = R6Class(
     },
 
     #' @description
-    #' Extracts the out-of-bag (OOB) cumulative incidence function (CIF) error
-    #' from the model's `err.rate` slot.
+    #' Extracts the out-of-bag (OOB) error from the model's `err.rate` slot.
     #'
     #' If `cause = "mean"` (default), the function returns a weighted average
     #' of the cause-specific OOB errors, where the weights correspond to the
     #' observed proportion of events for each cause in the training data.
+    #' If only one cause was observed, the function returns the fitted survival forest's OOB error.
     #'
-    #' @param cause Integer (event type) or `"mean"` (default). Use a specific
+    #' @param cause Integer (observed event type) or `"mean"` (default). Use a specific
     #' event type to retrieve its OOB error, or `"mean"` to compute the weighted
     #' average across causes.
     #' @return `numeric()`.
     oob_error = function(cause = "mean") {
-      causes = sort(self$model$event.info$event.type)
+      assert(check_int(cause), check_choice(cause, "mean"), .var.name = "cause")
+      model = self$model
+      if (is.null(model)) {
+        stopf("No model stored")
+      }
 
-      if ((cause != "mean") && (cause %nin% causes)) {
+      causes = sort(model$event.info$event.type)
+      cause_index = match(cause, causes)
+      if (cause != "mean" && is.na(cause_index)) {
         stopf("Invalid cause. Use one of: %s, or 'mean'", paste(causes, collapse = ", "))
       }
 
-      oob_errors = self$model$err.rate[self$model$ntree, ]
+      if (length(causes) == 1L) {
+        return(model$err.rate[model$ntree])
+      }
 
+      oob_errors = model$err.rate[model$ntree, ]
       if (cause == "mean") {
-        event = self$model$event.info$event # only event > 0 are included here
-        w = prop.table(table(event)) # observed proportions per cause
+        event = model$event.info$event # only event > 0 are included here
+        w = prop.table(table(event))
         sum(w * oob_errors)
       } else {
-        oob_errors[cause]
+        oob_errors[cause_index]
       }
     }
   ),
