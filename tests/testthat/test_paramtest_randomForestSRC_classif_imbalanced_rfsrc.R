@@ -12,6 +12,7 @@ test_that("paramtest classif.imbalanced_rfsrc train", {
     "mtry.ratio", # alternative to mtry
     "sampsize.ratio", # alternative to sampsize
     "cores", # is set as option(rf.cores)
+    "ntime", # for survival forests only
     "cause", # for competing risk forests only
     "use.uno" # for survival and competing risk learners
   )
@@ -29,6 +30,8 @@ test_that("paramtest classif.imbalanced_rfsrc predict", {
     "m.target", # all classes returned
     "cores", # is set as option(rf.cores)
     "perf.type", # scoring is done with measures
+    "importance", # prediction supplies no test outcomes
+    "block.size", # controls error and importance calculations
     "var.used", # split counts are recorded during training
     "split.depth" # unavailable when predicting on new data
   )

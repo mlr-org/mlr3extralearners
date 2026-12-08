@@ -41,36 +41,36 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \tabular{lllll}{
    Id \tab Type \tab Default \tab Levels \tab Range \cr
    ntree \tab integer \tab 500 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   mtry \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   mtry \tab integer \tab NULL \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    mtry.ratio \tab numeric \tab - \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
    nodesize \tab integer \tab 15 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   nodedepth \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   nodedepth \tab integer \tab NULL \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    splitrule \tab character \tab logrank \tab logrank, bs.gradient, logrankscore, random \tab - \cr
-   nsplit \tab integer \tab - \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
+   nsplit \tab integer \tab NULL \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
    importance \tab character \tab FALSE \tab FALSE, TRUE, none, anti, permute, random \tab - \cr
    block.size \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    bootstrap \tab character \tab by.root \tab by.root, by.user, none \tab - \cr
    samptype \tab character \tab swor \tab swor, swr \tab - \cr
-   samp \tab untyped \tab - \tab  \tab - \cr
+   samp \tab untyped \tab NULL \tab  \tab - \cr
    membership \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
    sampsize \tab untyped \tab - \tab  \tab - \cr
    sampsize.ratio \tab numeric \tab - \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
    na.action \tab character \tab na.omit \tab na.omit, na.impute \tab - \cr
    nimpute \tab integer \tab 1 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    ntime \tab integer \tab 150 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
-   proximity \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
-   distance \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
+   proximity \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all, hybrid \tab - \cr
+   distance \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all, hybrid \tab - \cr
    forest.wt \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
-   xvar.wt \tab untyped \tab - \tab  \tab - \cr
-   split.wt \tab untyped \tab - \tab  \tab - \cr
+   xvar.wt \tab untyped \tab NULL \tab  \tab - \cr
+   split.wt \tab untyped \tab NULL \tab  \tab - \cr
    forest \tab logical \tab TRUE \tab TRUE, FALSE \tab - \cr
    var.used \tab character \tab FALSE \tab FALSE, all.trees \tab - \cr
    split.depth \tab character \tab FALSE \tab FALSE, all.trees, by.tree \tab - \cr
-   seed \tab integer \tab - \tab  \tab \eqn{(-\infty, -1]}{(-Inf, -1]} \cr
+   seed \tab integer \tab NULL \tab  \tab \eqn{(-\infty, -1]}{(-Inf, -1]} \cr
    do.trace \tab numeric \tab FALSE \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
-   get.tree \tab untyped \tab - \tab  \tab - \cr
-   outcome \tab character \tab train \tab train, test \tab - \cr
-   ptn.count \tab integer \tab 0 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
+   get.tree \tab untyped \tab NULL \tab  \tab - \cr
+   outcome \tab character \tab train \tab train \tab - \cr
+   ptn.count \tab integer \tab 0 \tab  \tab \eqn{[0, 0]}{[0, 0]} \cr
    estimator \tab character \tab nelson \tab nelson, kaplan \tab - \cr
    cores \tab integer \tab 1 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    use.uno \tab logical \tab TRUE \tab TRUE, FALSE \tab - \cr
@@ -85,10 +85,10 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 
 \itemize{
 \item \code{estimator}: Hidden parameter that controls the type of estimator used to
-derive the survival function during prediction. The \strong{default} value is \code{"chf"} which
+derive the survival function during prediction. The default value is \code{"nelson"} which
 uses a bootstrapped Nelson-Aalen estimator for the cumulative hazard function
 \eqn{H(t)}, (Ishwaran, 2008) from which we calculate \eqn{S(t) = \exp(-H(t))},
-whereas \code{"surv"} uses a bootstrapped Kaplan-Meier estimator to directly estimate
+whereas \code{"kaplan"} uses a bootstrapped Kaplan-Meier estimator to directly estimate
 \eqn{S(t)}.
 }
 
@@ -102,8 +102,17 @@ hyperparameter \code{sampsize.ratio} as \code{sampsize = max(ceiling(sampsize.ra
 Note that \code{sampsize} and \code{sampsize.ratio} are mutually exclusive.
 \code{sampsize} and \code{samptype} control root sampling with \code{bootstrap = "by.root"}.
 Use \code{samp} to supply in-bag counts with \code{bootstrap = "by.user"}.
-\item \code{block.size}: When unset, \code{rfsrc()} and \code{predict.rfsrc()} use \code{NULL} without importance and \code{10} with importance.
-\item \code{nsplit}: When unset, upstream uses \code{10} for the standard splitting rules and \code{1} for \code{splitrule = "random"}.
+\item \code{block.size}: When unset, \code{rfsrc()} uses \code{NULL} without variable importance and \code{10} with it.
+\item \code{mtry}: When unset, upstream rounds up the square root of the number of features, or one third for regression.
+Random splitting uses one candidate feature per split.
+\item \code{nsplit}: When unset, \code{rfsrc()} uses \code{10} for standard splitting rules and \code{1} for \code{splitrule = "random"}.
+\item \code{na.action}: Use \code{"na.impute"} for missing predictors at prediction time.
+Upstream 3.10.0 can crash with \code{"na.random"} when the prediction data have missing values.
+\item \code{proximity} and \code{distance}: \code{"hybrid"} applies only at prediction time.
+For both parameters and \code{forest.wt}, the \code{"inbag"} and \code{"oob"} options apply only during training.
+\item \code{importance} and \code{block.size} apply during training because prediction supplies no test outcomes.
+\item \code{outcome} and \code{ptn.count} retain their defaults of \code{"train"} and \code{0} for prediction.
+Upstream requires test outcomes for \code{outcome = "test"}, and pruning with \code{ptn.count} can suppress predictions.
 \item \code{cores}: This value is set as the option \code{rf.cores} during training and is
 set to 1 by default.
 }
