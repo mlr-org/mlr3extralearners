@@ -59,9 +59,9 @@ LearnerRegrRlm = R6Class("LearnerRegrRlm",
     initialize = function() {
       ps = ps(
         method = p_fct(levels = c("M", "MM"), default = "M", tags = "train"),
-        k = p_dbl(lower = 0, default = 1.345, tags = "train"),
+        k = p_dbl(lower = 1e-10, default = 1.345, tags = "train"),
         scale.est = p_fct(levels = c("MAD", "Huber", "proposal 2"), default = "MAD", tags = "train"),
-        k2 = p_dbl(lower = 0, default = 1.345, tags = "train"),
+        k2 = p_dbl(lower = 1e-10, default = 1.345, tags = "train"),
         wt.method = p_fct(levels = c("inv.var", "case"), default = "inv.var", tags = "train"),
         maxit = p_int(lower = 1L, default = 20L, tags = "train"),
         acc = p_dbl(lower = 0, default = 1e-4, tags = "train"),

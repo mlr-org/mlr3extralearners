@@ -52,9 +52,9 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \tabular{lllll}{
    Id \tab Type \tab Default \tab Levels \tab Range \cr
    method \tab character \tab M \tab M, MM \tab - \cr
-   k \tab numeric \tab 1.345 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
+   k \tab numeric \tab 1.345 \tab  \tab \eqn{[1e-10, \infty)}{[1e-10, Inf)} \cr
    scale.est \tab character \tab MAD \tab MAD, Huber, proposal 2 \tab - \cr
-   k2 \tab numeric \tab 1.345 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
+   k2 \tab numeric \tab 1.345 \tab  \tab \eqn{[1e-10, \infty)}{[1e-10, Inf)} \cr
    wt.method \tab character \tab inv.var \tab inv.var, case \tab - \cr
    maxit \tab integer \tab 20 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    acc \tab numeric \tab 1e-04 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
