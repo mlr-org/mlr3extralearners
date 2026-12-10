@@ -16,7 +16,8 @@
 #' BRF supplies its own case weights, sample size, and sampling with replacement.
 #' Use unweighted training data and leave `sampsize`, `sampsize.ratio`, and `samptype` unset for BRF.
 #' For RFQ and standard classification, setting `ratio` supplies a custom sample and replaces `bootstrap` and `samp`.
-#' With `perf.type = NULL`, RFQ and BRF use normalized Brier error, and standard classification uses misclassification error.
+#' With `perf.type = NULL`, RFQ and BRF use normalized Brier error,
+#' and standard classification uses misclassification error.
 #' The upstream training default for `block.size` is `NULL`, including when importance is enabled.
 #' With `fast = TRUE`, RFQ and standard classification use the defaults of `rfsrc.fast()` for sampling,
 #' the number of candidate split points, and forest storage.
@@ -52,27 +53,27 @@ LearnerClassifImbalancedRandomForestSRC = R6Class("LearnerClassifImbalancedRando
         nodesize = p_int(default = 1L, lower = 1L, tags = "train"),
         nodedepth = p_int(lower = 1L, default = NULL, special_vals = list(NULL), tags = "train"),
         splitrule = p_fct(
-            levels = c("gini", "auc", "entropy", "random", "gini.unwt", "gini.hvwt"),
-            default = "auc", tags = "train"),
+          levels = c("gini", "auc", "entropy", "random", "gini.unwt", "gini.hvwt"),
+          default = "auc", tags = "train"),
         nsplit = p_int(lower = 0L, default = NULL, special_vals = list(NULL), tags = "train"),
         importance = p_fct(
-            default = "FALSE",
-            levels = c("FALSE", "TRUE", "none", "permute", "random", "anti"),
-            special_vals = list(FALSE, TRUE),
-            tags = "train"),
+          default = "FALSE",
+          levels = c("FALSE", "TRUE", "none", "permute", "random", "anti"),
+          special_vals = list(FALSE, TRUE),
+          tags = "train"),
         bootstrap = p_fct(
-            default = "by.root",
-            levels = c("by.root", "by.user", "none"), tags = "train"),
+          default = "by.root",
+          levels = c("by.root", "by.user", "none"), tags = "train"),
         samptype = p_fct(
-            levels = c("swor", "swr"),
-            tags = "train"),
+          levels = c("swor", "swr"),
+          tags = "train"),
         samp = p_uty(default = NULL, tags = "train"),
         membership = p_lgl(default = FALSE, tags = c("train", "predict")),
         sampsize = p_uty(tags = "train"),
         sampsize.ratio = p_dbl(0, 1, tags = "train"),
         na.action = p_fct(
-            default = "na.omit", levels = c("na.omit", "na.impute"),
-            tags = c("train", "predict")),
+          default = "na.omit", levels = c("na.omit", "na.impute"),
+          tags = c("train", "predict")),
         nimpute = p_int(default = 1L, lower = 1L, tags = "train"),
         proximity = p_fct(
           default = "FALSE",
@@ -182,9 +183,13 @@ LearnerClassifImbalancedRandomForestSRC = R6Class("LearnerClassifImbalancedRando
         }
       }
 
-      invoke(randomForestSRC::imbalanced.rfsrc,
-             formula = task$formula(), data = task$data(),
-             .args = pv, .opts = list(rf.cores = cores))
+      invoke(
+        randomForestSRC::imbalanced.rfsrc,
+        formula = task$formula(),
+        data = task$data(),
+        .args = pv,
+        .opts = list(rf.cores = cores)
+      )
     },
 
     .predict = function(task) {
@@ -194,11 +199,13 @@ LearnerClassifImbalancedRandomForestSRC = R6Class("LearnerClassifImbalancedRando
       cores = pv$cores %??% 1L
       pv$cores = NULL
 
-      pred = invoke(predict,
-                    object = self$model,
-                    newdata = newdata,
-                    .args = pv,
-                    .opts = list(rf.cores = cores))
+      pred = invoke(
+        predict,
+        object = self$model,
+        newdata = newdata,
+        .args = pv,
+        .opts = list(rf.cores = cores)
+      )
 
       if (self$predict_type == "response") {
         list(response = pred$class)

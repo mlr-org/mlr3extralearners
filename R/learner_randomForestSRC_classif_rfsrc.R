@@ -127,8 +127,9 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
         feature_types = c("logical", "integer", "numeric", "factor"),
         predict_types = c("response", "prob"),
         param_set = ps,
-        properties = c("weights", "missings", "importance", "oob_error", "selected_features",
-                       "twoclass", "multiclass"),
+        properties = c(
+          "weights", "missings", "importance", "oob_error", "selected_features", "twoclass", "multiclass"
+        ),
         man = "mlr3extralearners::mlr_learners_classif.rfsrc",
         label = "Random Forest"
       )

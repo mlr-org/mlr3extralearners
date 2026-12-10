@@ -64,9 +64,9 @@ LearnerSurvRandomForestSRC = R6Class(
           levels = c("FALSE", "TRUE", "none", "anti", "permute", "random"),
           special_vals = list(FALSE, TRUE),
           tags = "train"
-        ), #nolint
+        ),
         block.size = p_int(lower = 1L, special_vals = list(NULL, FALSE, TRUE), tags = "train"),
-        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.user", "none"), tags = "train"), #nolint
+        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.user", "none"), tags = "train"),
         samptype = p_fct(default = "swor", levels = c("swor", "swr"), tags = "train"),
         samp = p_uty(default = NULL, tags = "train"),
         membership = p_lgl(default = FALSE, tags = c("train", "predict")),
@@ -80,24 +80,34 @@ LearnerSurvRandomForestSRC = R6Class(
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
           tags = "train"
-        ), #nolint
+        ),
         distance = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
           tags = "train"
-        ), #nolint
+        ),
         forest.wt = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
           tags = "train"
-        ), #nolint
+        ),
         xvar.wt = p_uty(default = NULL, tags = "train"),
         split.wt = p_uty(default = NULL, tags = "train"),
         forest = p_lgl(default = TRUE, tags = "train"),
-        var.used = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), special_vals = list(FALSE), tags = "train"),
-        split.depth = p_fct(default = "FALSE", levels = c("FALSE", "all.trees", "by.tree"), special_vals = list(FALSE), tags = "train"),
+        var.used = p_fct(
+          default = "FALSE",
+          levels = c("FALSE", "all.trees"),
+          special_vals = list(FALSE),
+          tags = "train"
+        ),
+        split.depth = p_fct(
+          default = "FALSE",
+          levels = c("FALSE", "all.trees", "by.tree"),
+          special_vals = list(FALSE),
+          tags = "train"
+        ),
         seed = p_int(upper = -1L, default = NULL, special_vals = list(NULL), tags = c("train", "predict")),
         do.trace = p_dbl(
           lower = 0,

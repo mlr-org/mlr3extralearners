@@ -55,7 +55,6 @@ convert_ratio = function(pv, target, ratio, n) {
 
     # !mtry && mtry.ratio
     {
-      # nolint
       pv[[target]] = max(ceiling(pv[[ratio]] * n), 1)
       remove_named(pv, ratio)
     },

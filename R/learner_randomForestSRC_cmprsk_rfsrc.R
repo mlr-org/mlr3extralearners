@@ -49,7 +49,7 @@ LearnerCompRisksRandomForestSRC = R6Class(
           tags = "train"
         ),
         block.size = p_int(lower = 1L, special_vals = list(NULL, FALSE, TRUE), tags = "train"),
-        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.user", "none"), tags = "train"), #nolint
+        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.user", "none"), tags = "train"),
         samptype = p_fct(default = "swor", levels = c("swor", "swr"), tags = "train"),
         samp = p_uty(default = NULL, tags = "train"),
         membership = p_lgl(default = FALSE, tags = c("train", "predict")),
@@ -80,7 +80,12 @@ LearnerCompRisksRandomForestSRC = R6Class(
         xvar.wt = p_uty(default = NULL, tags = "train"),
         split.wt = p_uty(default = NULL, tags = "train"),
         forest = p_lgl(default = TRUE, tags = "train"),
-        var.used = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), special_vals = list(FALSE), tags = "train"),
+        var.used = p_fct(
+          default = "FALSE",
+          levels = c("FALSE", "all.trees"),
+          special_vals = list(FALSE),
+          tags = "train"
+        ),
         split.depth = p_fct(
           default = "FALSE",
           levels = c("FALSE", "all.trees", "by.tree"),

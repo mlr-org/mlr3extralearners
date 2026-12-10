@@ -17,7 +17,8 @@ The balanced random forest (BRF, \code{method = "brf"}) changes how each tree is
 BRF supplies its own case weights, sample size, and sampling with replacement.
 Use unweighted training data and leave \code{sampsize}, \code{sampsize.ratio}, and \code{samptype} unset for BRF.
 For RFQ and standard classification, setting \code{ratio} supplies a custom sample and replaces \code{bootstrap} and \code{samp}.
-With \code{perf.type = NULL}, RFQ and BRF use normalized Brier error, and standard classification uses misclassification error.
+With \code{perf.type = NULL}, RFQ and BRF use normalized Brier error,
+and standard classification uses misclassification error.
 The upstream training default for \code{block.size} is \code{NULL}, including when importance is enabled.
 With \code{fast = TRUE}, RFQ and standard classification use the defaults of \code{rfsrc.fast()} for sampling,
 the number of candidate split points, and forest storage.
