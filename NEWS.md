@@ -1,5 +1,7 @@
 # mlr3extralearners (development version)
 
+* New learner `regr.rlm` fitting robust linear regression with `MASS::rlm()`.
+
 # mlr3extralearners 1.8.0
 
 * All learners now list `mlr3extralearners` in their `$packages`, so that the package is loaded in the worker process when a learner is encapsulated or runs in parallel. This was missing for 65 learners, e.g. the `RWeka` learners (#478).
@@ -24,7 +26,7 @@
 * Use `mlr3cmprsk` version `0.0.6`.
 * `cmprsk.coxboost` and `cmprsk.rfsrc` now return the time points of the predicted cumulative incidence functions per cause, as required by `mlr3cmprsk` (>= 0.0.9). `cmprsk.coxboost` stores each cause's CIF at that cause's unique training event times unless the `times` parameter is set.
 * `surv.nelson`: fixed training failing with `mlr3misc` (>= 0.24.0), whose `formulate()` no longer accepts a numeric right-hand side.
-* New learner `regr.rlm` fitting robust linear regression with `MASS::rlm()`.
+
 
 # mlr3extralearners 1.7.0
 

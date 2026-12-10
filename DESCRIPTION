@@ -111,6 +111,7 @@ Suggests:
     mgcv (>= 1.9-4),
     mirai,
     mlr3cluster,
+    mlr3filters,
     mlr3learners (>= 0.12.0),
     mlr3pipelines,
     mlr3resampling (>= 2026.9.24),

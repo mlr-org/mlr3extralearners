@@ -6,17 +6,16 @@
 #' Robust linear regression.
 #' Calls [MASS::rlm()] from \CRANpkg{MASS}.
 #'
-#' @section Regularization:
+#' @section Tuning:
 #' The parameter `k` is the tuning constant of the Huber psi function [MASS::psi.huber()],
 #' which is used with `method = "M"` (the default).
-#' It controls the trade-off between fitting the training data and robustness to outliers,
-#' and plays a role similar to regularization:
+#' It controls the trade-off between fitting the training data and robustness to outliers:
 #' * Large values of `k` give a quadratic loss for most residuals,
 #'   so the model gets closer to ordinary least squares, which minimizes the training error,
 #'   but can be influenced by outliers.
 #' * Small values of `k` give a linear loss for most residuals,
 #'   so the model gets closer to least absolute deviation (median) regression,
-#'   which is more robust, but can underfit because it gives small weights to many observations.
+#'   which is more robust.
 #'
 #' The default is `k = 1.345`, which gives 95% efficiency for normally distributed errors.
 #' Typical values are between 0.5 and 3, and extreme values are around 0.01 and 100.
@@ -49,6 +48,22 @@
 #' bmr = benchmark(design)
 #' bmr$aggregate(msr("regr.mse"))
 
+#' @examplesIf learner_is_runnable("regr.rlm") && all(sapply(c("mlr3tuning", "mlr3pipelines", "mlr3filters"), requireNamespace, quietly = TRUE))
+#' # Select the number of features with a correlation filter and an auto tuner
+#' task = as_task_regr(MASS::Boston, target = "medv", id = "boston")
+#' graph_learner = as_learner(mlr3pipelines::concat_graphs(
+#'   mlr3pipelines::po("filter", filter = mlr3filters::flt("correlation"),
+#'     filter.nfeat = paradox::to_tune(1, 13)),
+#'   lrn("regr.rlm")
+#' ))
+#' learner_nfeat = mlr3tuning::auto_tuner(
+#'   learner = graph_learner,
+#'   tuner = mlr3tuning::tnr("grid_search", resolution = 13),
+#'   resampling = rsmp("cv", folds = 3),
+#'   measure = msr("regr.mse")
+#' )
+#' learner_nfeat$train(task)
+#' learner_nfeat$tuning_result
 
 LearnerRegrRlm = R6Class("LearnerRegrRlm",
   inherit = LearnerRegr,
@@ -59,9 +74,9 @@ LearnerRegrRlm = R6Class("LearnerRegrRlm",
     initialize = function() {
       ps = ps(
         method = p_fct(levels = c("M", "MM"), default = "M", tags = "train"),
-        k = p_dbl(lower = 1e-10, default = 1.345, tags = "train"),
+        k = p_dbl(lower = .Machine$double.eps, default = 1.345, tags = "train"),
         scale.est = p_fct(levels = c("MAD", "Huber", "proposal 2"), default = "MAD", tags = "train"),
-        k2 = p_dbl(lower = 1e-10, default = 1.345, tags = "train"),
+        k2 = p_dbl(lower = .Machine$double.eps, default = 1.345, tags = "train"),
         wt.method = p_fct(levels = c("inv.var", "case"), default = "inv.var", tags = "train"),
         maxit = p_int(lower = 1L, default = 20L, tags = "train"),
         acc = p_dbl(lower = 0, default = 1e-4, tags = "train"),

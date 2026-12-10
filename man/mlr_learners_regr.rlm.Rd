@@ -8,19 +8,18 @@
 Robust linear regression.
 Calls \code{\link[MASS:rlm]{MASS::rlm()}} from \CRANpkg{MASS}.
 }
-\section{Regularization}{
+\section{Tuning}{
 
 The parameter \code{k} is the tuning constant of the Huber psi function \code{\link[MASS:psi.huber]{MASS::psi.huber()}},
 which is used with \code{method = "M"} (the default).
-It controls the trade-off between fitting the training data and robustness to outliers,
-and plays a role similar to regularization:
+It controls the trade-off between fitting the training data and robustness to outliers:
 \itemize{
 \item Large values of \code{k} give a quadratic loss for most residuals,
 so the model gets closer to ordinary least squares, which minimizes the training error,
 but can be influenced by outliers.
 \item Small values of \code{k} give a linear loss for most residuals,
 so the model gets closer to least absolute deviation (median) regression,
-which is more robust, but can underfit because it gives small weights to many observations.
+which is more robust.
 }
 
 The default is \code{k = 1.345}, which gives 95\% efficiency for normally distributed errors.
@@ -52,9 +51,9 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \tabular{lllll}{
    Id \tab Type \tab Default \tab Levels \tab Range \cr
    method \tab character \tab M \tab M, MM \tab - \cr
-   k \tab numeric \tab 1.345 \tab  \tab \eqn{[1e-10, \infty)}{[1e-10, Inf)} \cr
+   k \tab numeric \tab 1.345 \tab  \tab \eqn{[2.22044604925031e-16, \infty)}{[2.22044604925031e-16, Inf)} \cr
    scale.est \tab character \tab MAD \tab MAD, Huber, proposal 2 \tab - \cr
-   k2 \tab numeric \tab 1.345 \tab  \tab \eqn{[1e-10, \infty)}{[1e-10, Inf)} \cr
+   k2 \tab numeric \tab 1.345 \tab  \tab \eqn{[2.22044604925031e-16, \infty)}{[2.22044604925031e-16, Inf)} \cr
    wt.method \tab character \tab inv.var \tab inv.var, case \tab - \cr
    maxit \tab integer \tab 20 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    acc \tab numeric \tab 1e-04 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
@@ -100,6 +99,23 @@ learner_tuned$id = "regr.rlm.tuned"
 design = benchmark_grid(task, list(lrn("regr.rlm"), learner_tuned), rsmp("cv", folds = 3))
 bmr = benchmark(design)
 bmr$aggregate(msr("regr.mse"))
+\dontshow{\}) # examplesIf}
+\dontshow{if (learner_is_runnable("regr.rlm") && all(sapply(c("mlr3tuning", "mlr3pipelines", "mlr3filters"), requireNamespace, quietly = TRUE))) withAutoprint(\{ # examplesIf}
+# Select the number of features with a correlation filter and an auto tuner
+task = as_task_regr(MASS::Boston, target = "medv", id = "boston")
+graph_learner = as_learner(mlr3pipelines::concat_graphs(
+  mlr3pipelines::po("filter", filter = mlr3filters::flt("correlation"),
+    filter.nfeat = paradox::to_tune(1, 13)),
+  lrn("regr.rlm")
+))
+learner_nfeat = mlr3tuning::auto_tuner(
+  learner = graph_learner,
+  tuner = mlr3tuning::tnr("grid_search", resolution = 13),
+  resampling = rsmp("cv", folds = 3),
+  measure = msr("regr.mse")
+)
+learner_nfeat$train(task)
+learner_nfeat$tuning_result
 \dontshow{\}) # examplesIf}
 }
 \references{
