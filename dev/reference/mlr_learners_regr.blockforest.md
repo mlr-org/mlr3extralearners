@@ -196,10 +196,10 @@ learner$train(task, row_ids = ids$train)
 
 # feature importance
 learner$importance()
-#>        cyl       drat       carb         wt         hp         am         vs 
-#> 10.0774656  4.2024402  3.8357432  3.1589158  2.6669837  2.0578355  0.9914000 
-#>       disp       qsec       gear 
-#>  0.5205493  0.4059671  0.2978333 
+#>         cyl          hp        disp        drat        carb          wt 
+#> 9.964417865 8.041434298 6.249231690 4.681827154 4.112015749 3.536927701 
+#>          am          vs        gear        qsec 
+#> 2.551240792 2.503168954 1.064002536 0.002574771 
 
 # Make predictions for the test observations
 pred = learner$predict(task, row_ids = ids$test)
@@ -207,16 +207,16 @@ pred
 #> 
 #> ── <PredictionRegr> for 11 observations: ───────────────────────────────────────
 #>  row_ids truth response
-#>        2  21.0 19.84160
-#>        8  24.4 22.98394
-#>       11  17.8 18.51905
+#>        1  21.0 20.76828
+#>        3  22.8 26.14607
+#>        5  18.7 17.61894
 #>      ---   ---      ---
-#>       28  30.4 24.20320
-#>       29  15.8 18.76103
-#>       32  21.4 24.90646
+#>       26  27.3 30.77193
+#>       27  26.0 24.94843
+#>       29  15.8 18.52862
 
 # Score the predictions
 pred$score()
 #> regr.mse 
-#> 11.29779 
+#> 4.382181 
 ```

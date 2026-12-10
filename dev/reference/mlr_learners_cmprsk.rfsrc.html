@@ -79,15 +79,19 @@ Calls <code><a href="https://www.randomforestsrc.org//reference/rfsrc.html" clas
     <div class="section level2">
     <h2 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a></h2>
 
-<table class="table table"><tr><td>Id</td><td>Type</td><td>Default</td><td>Levels</td><td>Range</td></tr><tr><td>ntree</td><td>integer</td><td>500</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>mtry</td><td>integer</td><td>-</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>mtry.ratio</td><td>numeric</td><td>-</td><td></td><td>\([0, 1]\)</td></tr><tr><td>nodesize</td><td>integer</td><td>15</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>nodedepth</td><td>integer</td><td>-</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>splitrule</td><td>character</td><td>logrankCR</td><td>logrankCR, logrank</td><td>-</td></tr><tr><td>nsplit</td><td>integer</td><td>10</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>importance</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, none, anti, permute, random</td><td>-</td></tr><tr><td>block.size</td><td>integer</td><td>10</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>bootstrap</td><td>character</td><td>by.root</td><td>by.root, by.node, none, by.user</td><td>-</td></tr><tr><td>samptype</td><td>character</td><td>swor</td><td>swor, swr</td><td>-</td></tr><tr><td>samp</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>membership</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>sampsize</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>sampsize.ratio</td><td>numeric</td><td>-</td><td></td><td>\([0, 1]\)</td></tr><tr><td>na.action</td><td>character</td><td>na.omit</td><td>na.omit, na.impute</td><td>-</td></tr><tr><td>nimpute</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>ntime</td><td>integer</td><td>150</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>cause</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>proximity</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>distance</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>forest.wt</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>xvar.wt</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>split.wt</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>forest</td><td>logical</td><td>TRUE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>var.used</td><td>character</td><td>FALSE</td><td>FALSE, all.trees</td><td>-</td></tr><tr><td>split.depth</td><td>character</td><td>FALSE</td><td>FALSE, all.trees, by.tree</td><td>-</td></tr><tr><td>seed</td><td>integer</td><td>-</td><td></td><td>\((-\infty, -1]\)</td></tr><tr><td>do.trace</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>get.tree</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>outcome</td><td>character</td><td>train</td><td>train, test</td><td>-</td></tr><tr><td>ptn.count</td><td>integer</td><td>0</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>cores</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>save.memory</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>use.uno</td><td>logical</td><td>TRUE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>perf.type</td><td>character</td><td>-</td><td>none</td><td>-</td></tr><tr><td>case.depth</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>marginal.xvar</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr></table></div>
+<table class="table table"><tr><td>Id</td><td>Type</td><td>Default</td><td>Levels</td><td>Range</td></tr><tr><td>ntree</td><td>integer</td><td>500</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>mtry</td><td>integer</td><td>NULL</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>mtry.ratio</td><td>numeric</td><td>-</td><td></td><td>\([0, 1]\)</td></tr><tr><td>nodesize</td><td>integer</td><td>15</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>nodedepth</td><td>integer</td><td>NULL</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>splitrule</td><td>character</td><td>logrankCR</td><td>logrankCR, logrank, random</td><td>-</td></tr><tr><td>nsplit</td><td>integer</td><td>NULL</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>importance</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, none, anti, permute, random</td><td>-</td></tr><tr><td>block.size</td><td>integer</td><td>-</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>bootstrap</td><td>character</td><td>by.root</td><td>by.root, by.user, none</td><td>-</td></tr><tr><td>samptype</td><td>character</td><td>swor</td><td>swor, swr</td><td>-</td></tr><tr><td>samp</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr><tr><td>membership</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>sampsize</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>sampsize.ratio</td><td>numeric</td><td>-</td><td></td><td>\([0, 1]\)</td></tr><tr><td>na.action</td><td>character</td><td>na.omit</td><td>na.omit, na.impute</td><td>-</td></tr><tr><td>nimpute</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>ntime</td><td>integer</td><td>150</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>cause</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>proximity</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>distance</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>forest.wt</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>xvar.wt</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr><tr><td>split.wt</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr><tr><td>forest</td><td>logical</td><td>TRUE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>var.used</td><td>character</td><td>FALSE</td><td>FALSE, all.trees</td><td>-</td></tr><tr><td>split.depth</td><td>character</td><td>FALSE</td><td>FALSE, all.trees, by.tree</td><td>-</td></tr><tr><td>seed</td><td>integer</td><td>NULL</td><td></td><td>\((-\infty, -1]\)</td></tr><tr><td>do.trace</td><td>numeric</td><td>FALSE</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>get.tree</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr><tr><td>outcome</td><td>character</td><td>train</td><td>train</td><td>-</td></tr><tr><td>ptn.count</td><td>integer</td><td>0</td><td></td><td>\([0, 0]\)</td></tr><tr><td>cores</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>save.memory</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>use.uno</td><td>logical</td><td>TRUE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>perf.type</td><td>character</td><td>NULL</td><td>none, default, standard</td><td>-</td></tr><tr><td>case.depth</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>marginal.xvar</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr></table></div>
     <div class="section level2">
     <h2 id="initial-parameter-values">Initial parameter values<a class="anchor" aria-label="anchor" href="#initial-parameter-values"></a></h2>
 
 
-<ul><li><p><code>ntime</code>: Number of time points to coerce the observed event times for use
-in the estimated cumulative incidence functions during prediction.
-We changed the default value of <code>150</code> to <code>0</code>, meaning we now use all the
-<strong>unique event times from the train set</strong> across all competing causes.</p></li>
+<ul><li><p><code>ntime</code>: Initialized to <code>0</code> (<code>randomForestSRC</code> defaults to <code>150</code>).
+The forest predicts on the full grid of unique training event times pooled across causes
+when <code>ntime</code> is <code>0</code>, <code>NULL</code>, or at least the number of points in that grid.
+In these cases, the learner stores each observed cause's cumulative incidence function (CIF)
+at that <strong>cause's unique training event times</strong>.
+A positive <code>ntime</code> below that count gives all observed causes the same reduced grid
+selected by <code>randomForestSRC</code>.
+Causes absent from training always have a zero CIF stored only at time 0.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="custom-mlr-parameters">Custom mlr3 parameters<a class="anchor" aria-label="anchor" href="#custom-mlr-parameters"></a></h2>
@@ -98,7 +102,20 @@ hyperparameter <code>mtry.ratio</code> as <code>mtry = max(ceiling(mtry.ratio * 
 Note that <code>mtry</code> and <code>mtry.ratio</code> are mutually exclusive.</p></li>
 <li><p><code>sampsize</code>: This hyperparameter can alternatively be set via the added
 hyperparameter <code>sampsize.ratio</code> as <code>sampsize = max(ceiling(sampsize.ratio * n_obs), 1)</code>.
-Note that <code>sampsize</code> and <code>sampsize.ratio</code> are mutually exclusive.</p></li>
+Note that <code>sampsize</code> and <code>sampsize.ratio</code> are mutually exclusive.
+<code>sampsize</code> and <code>samptype</code> control root sampling with <code>bootstrap = "by.root"</code>.
+Use <code>samp</code> to supply in-bag counts with <code>bootstrap = "by.user"</code>.</p></li>
+<li><p><code>block.size</code>: When unset, <code>rfsrc()</code> uses <code>NULL</code> without variable importance and <code>10</code> with it.</p></li>
+<li><p><code>mtry</code>: When unset, upstream rounds up the square root of the number of features, or one third for regression.
+Random splitting uses one candidate feature per split.</p></li>
+<li><p><code>nsplit</code>: When unset, <code>rfsrc()</code> uses <code>10</code> for standard splitting rules and <code>1</code> for <code>splitrule = "random"</code>.</p></li>
+<li><p><code>na.action</code>: Use <code>"na.impute"</code> for missing predictors at prediction time.
+Upstream 3.10.0 can crash with <code>"na.random"</code> when the prediction data have missing values.</p></li>
+<li><p><code>importance</code> and <code>block.size</code> apply during training because prediction supplies no test outcomes.</p></li>
+<li><p><code>proximity</code>, <code>distance</code>, and <code>forest.wt</code> apply during training and are stored in the model.
+The matrices computed at prediction time are not returned.</p></li>
+<li><p><code>outcome</code> and <code>ptn.count</code> retain their defaults of <code>"train"</code> and <code>0</code> for prediction.
+Upstream requires test outcomes for <code>outcome = "test"</code>, and pruning with <code>ptn.count</code> can suppress predictions.</p></li>
 <li><p><code>cores</code>: This value is set as the option <code>rf.cores</code> during training and is
 set to 1 by default.</p></li>
 </ul></div>
@@ -162,14 +179,14 @@ set to 1 by default.</p></li>
 
 <p></p><hr><a id="method-LearnerCompRisksRandomForestSRC-importance"></a><div class="section">
 <h3 id="learnercomprisksrandomforestsrc-importance-"><code>LearnerCompRisksRandomForestSRC$importance()</code><a class="anchor" aria-label="anchor" href="#learnercomprisksrandomforestsrc-importance-"></a></h3>
-<p>The importance scores are extracted from the model slot <code>importance</code> and
-are cause-specific.</p><div class="section">
+<p>Extracts cause-specific importance scores from the model's <code>importance</code> slot.
+If only one cause was observed, returns the importance scores from the fitted survival forest.</p><div class="section">
 <h4 id="usage-1">Usage<a class="anchor" aria-label="anchor" href="#usage-1"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LearnerCompRisksRandomForestSRC</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span>cause <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
 <h4 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>cause</code></dt>
-<dd><p>Integer value indicating the event of interest</p></dd>
+<dd><p>Integer value indicating an observed event type.</p></dd>
 
 
 </dl><p></p></div>
@@ -182,10 +199,8 @@ are cause-specific.</p><div class="section">
 
 <p></p><hr><a id="method-LearnerCompRisksRandomForestSRC-selected_features"></a><div class="section">
 <h3 id="learnercomprisksrandomforestsrc-selected-features-"><code>LearnerCompRisksRandomForestSRC$selected_features()</code><a class="anchor" aria-label="anchor" href="#learnercomprisksrandomforestsrc-selected-features-"></a></h3>
-<p>Selected features are extracted from the model slot <code>var.used</code>.</p>
-<p><strong>Note</strong>: Due to a known issue in <code>randomForestSRC</code>, enabling <code>var.used = "all.trees"</code>
-causes prediction to fail. Therefore, this setting should be used exclusively
-for feature selection purposes and not when prediction is required.</p><div class="section">
+<p>Returns the features used in at least one split, based on the model's <code>var.used</code> counts.
+Set <code>var.used = "all.trees"</code> before training to record these counts.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LearnerCompRisksRandomForestSRC</span><span class="op">$</span><span class="fu">selected_features</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
@@ -197,17 +212,17 @@ for feature selection purposes and not when prediction is required.</p><div clas
 
 <p></p><hr><a id="method-LearnerCompRisksRandomForestSRC-oob_error"></a><div class="section">
 <h3 id="learnercomprisksrandomforestsrc-oob-error-"><code>LearnerCompRisksRandomForestSRC$oob_error()</code><a class="anchor" aria-label="anchor" href="#learnercomprisksrandomforestsrc-oob-error-"></a></h3>
-<p>Extracts the out-of-bag (OOB) cumulative incidence function (CIF) error
-from the model's <code>err.rate</code> slot.</p>
+<p>Extracts the out-of-bag (OOB) error from the model's <code>err.rate</code> slot.</p>
 <p>If <code>cause = "mean"</code> (default), the function returns a weighted average
 of the cause-specific OOB errors, where the weights correspond to the
-observed proportion of events for each cause in the training data.</p><div class="section">
+observed proportion of events for each cause in the training data.
+If only one cause was observed, the function returns the fitted survival forest's OOB error.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LearnerCompRisksRandomForestSRC</span><span class="op">$</span><span class="fu">oob_error</span><span class="op">(</span>cause <span class="op">=</span> <span class="st">"mean"</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
 <h4 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h4>
 <p></p><div class="arguments"><dl><dt><code>cause</code></dt>
-<dd><p>Integer (event type) or <code>"mean"</code> (default). Use a specific
+<dd><p>Integer (observed event type) or <code>"mean"</code> (default). Use a specific
 event type to retrieve its OOB error, or <code>"mean"</code> to compute the weighted
 average across causes.</p></dd>
 
@@ -215,7 +230,7 @@ average across causes.</p></dd>
 </dl><p></p></div>
 </div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
-<p><code><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric()</a></code>.</p>
+<p><code>numeric(1)</code>, or <code>NA_real_</code> when OOB error is unavailable.</p>
 </div>
 
 </div>
@@ -247,7 +262,7 @@ average across causes.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="color: #0000BB; font-weight: bold;">&lt;LearnerCompRisksRandomForestSRC&gt;</span><span style="font-weight: bold;"> (cmprsk.rfsrc): Competing Risk Survival For</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> • Model: -</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> • Parameters: importance=TRUE, ntime=0, cores=1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> • Parameters: importance=TRUE, ntime=0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> • Packages: <span style="color: #0000BB;">mlr3</span>, <span style="color: #0000BB;">mlr3cmprsk</span>, <span style="color: #0000BB;">mlr3extralearners</span>, and <span style="color: #0000BB;">randomForestSRC</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> • Predict Types: [cif]</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> • Feature Types: logical, integer, numeric, and factor</span>
@@ -272,7 +287,7 @@ average across causes.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                     Number of events: 1=12, 2=74</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                      Number of trees: 500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Forest terminal node size: 15</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        Average no. of terminal nodes: 8.606</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        Average no. of terminal nodes: 8.928</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> No. of variables tried at each split: 5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               Total no. of variables: 17</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        Resampling used to grow trees: swor</span>
@@ -281,26 +296,26 @@ average across causes.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               Family: surv-CR</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                       Splitting rule: logrankCR *random*</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        Number of random split points: 10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    (OOB) Requested performance error: 0.35755985, 0.29624598</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    (OOB) Requested performance error: 0.40924233, 0.25483751</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span>cause <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="co"># VIMP for cause = 1</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         bili          age      ascites        edema      protime        stage </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.173796373  0.069543734  0.055085769  0.026759003  0.024347130  0.010787140 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          ast     platelet      spiders         chol         trig       hepato </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.004948698  0.004848923  0.003264017  0.001482711  0.001120158 -0.001009355 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          trt          sex       copper      albumin     alk.phos </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.002414336 -0.004210462 -0.005019995 -0.005925711 -0.008792313 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          age         bili      ascites      protime        stage        edema </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.100334145  0.060298088  0.039903876  0.022376293  0.021386489  0.018330317 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         chol     alk.phos       hepato     platelet         trig      albumin </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.012757936  0.009610515  0.007629939  0.006552551  0.001291638  0.001057784 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          sex          ast          trt      spiders       copper </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.000066617 -0.001166237 -0.001953423 -0.009364495 -0.024456060 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span>cause <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="co"># VIMP for cause = 2</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          bili       ascites        copper       albumin         edema </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.246404e-01  1.012050e-01  4.948715e-02  3.960945e-02  2.960657e-02 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          chol         stage           age      alk.phos           ast </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.144603e-02  2.075387e-02  1.416136e-02  1.246505e-02  8.188056e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      platelet       protime       spiders          trig           trt </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.811781e-03  4.645866e-03  3.859903e-03  3.700560e-03  5.919652e-05 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           sex        hepato </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -5.406080e-04 -2.004656e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          bili       ascites         edema       albumin           age </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1807798779  0.1234351562  0.0641170653  0.0493411785  0.0415073272 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        copper          chol       protime      platelet       spiders </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0334836105  0.0274979430  0.0247726408  0.0119661749  0.0101191934 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      alk.phos           ast          trig         stage           sex </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0092034190  0.0050372470  0.0037339558  0.0027494460  0.0018662248 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        hepato           trt </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0014033401 -0.0002683949 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">oob_error</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="co"># weighted-mean across causes</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.3048014</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2763824</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -308,7 +323,7 @@ average across causes.</p></dd>
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> cmprsk.ibs </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1164812 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1184251 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

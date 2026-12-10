@@ -2,8 +2,25 @@
 
 Imbalanced Random forest for classification between two classes. Calls
 [`randomForestSRC::imbalanced.rfsrc()`](https://www.randomforestsrc.org//reference/imbalanced.rfsrc.html)
-from from
+from
 [randomForestSRC](https://CRAN.R-project.org/package=randomForestSRC).
+
+## Sampling and performance
+
+The random forest quantile classifier (RFQ, `method = "rfq"`) uses the
+training prevalence of the minority class as its probability threshold
+for class assignment. The balanced random forest (BRF, `method = "brf"`)
+changes how each tree is sampled to address class imbalance. BRF
+supplies its own case weights, sample size, and sampling with
+replacement. Use unweighted training data and leave `sampsize`,
+`sampsize.ratio`, and `samptype` unset for BRF. For RFQ and standard
+classification, setting `ratio` supplies a custom sample and replaces
+`bootstrap` and `samp`. With `perf.type = NULL`, RFQ and BRF use
+normalized Brier error, and standard classification uses
+misclassification error. The upstream training default for `block.size`
+is `NULL`, including when importance is enabled. With `fast = TRUE`, RFQ
+and standard classification use the defaults of `rfsrc.fast()` for
+sampling, the number of candidate split points, and forest storage.
 
 ## Dictionary
 
@@ -30,43 +47,42 @@ instantiated via
 |  |  |  |  |  |
 |----|----|----|----|----|
 | Id | Type | Default | Levels | Range |
-| ntree | integer | 500 |  | \\\[1, \infty)\\ |
+| ntree | integer | 3000 |  | \\\[1, \infty)\\ |
 | method | character | rfq | rfq, brf, standard | \- |
-| block.size | integer | 10 |  | \\\[1, \infty)\\ |
+| block.size | integer | NULL |  | \\\[1, \infty)\\ |
 | fast | logical | FALSE | TRUE, FALSE | \- |
-| ratio | numeric | \- |  | \\\[0, 1\]\\ |
-| mtry | integer | \- |  | \\\[1, \infty)\\ |
+| ratio | numeric | NULL |  | \\\[0, 1\]\\ |
+| mtry | integer | NULL |  | \\\[1, \infty)\\ |
 | mtry.ratio | numeric | \- |  | \\\[0, 1\]\\ |
-| nodesize | integer | 15 |  | \\\[1, \infty)\\ |
-| nodedepth | integer | \- |  | \\\[1, \infty)\\ |
-| splitrule | character | gini | gini, auc, entropy | \- |
-| nsplit | integer | 10 |  | \\\[0, \infty)\\ |
+| nodesize | integer | 1 |  | \\\[1, \infty)\\ |
+| nodedepth | integer | NULL |  | \\\[1, \infty)\\ |
+| splitrule | character | auc | gini, auc, entropy, random, gini.unwt, gini.hvwt | \- |
+| nsplit | integer | NULL |  | \\\[0, \infty)\\ |
 | importance | character | FALSE | FALSE, TRUE, none, permute, random, anti | \- |
-| bootstrap | character | by.root | by.root, by.node, none, by.user | \- |
-| samptype | character | swor | swor, swr | \- |
-| samp | untyped | \- |  | \- |
+| bootstrap | character | by.root | by.root, by.user, none | \- |
+| samptype | character | \- | swor, swr | \- |
+| samp | untyped | NULL |  | \- |
 | membership | logical | FALSE | TRUE, FALSE | \- |
 | sampsize | untyped | \- |  | \- |
 | sampsize.ratio | numeric | \- |  | \\\[0, 1\]\\ |
 | na.action | character | na.omit | na.omit, na.impute | \- |
 | nimpute | integer | 1 |  | \\\[1, \infty)\\ |
-| ntime | integer | \- |  | \\\[1, \infty)\\ |
 | proximity | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
 | distance | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
 | forest.wt | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
-| xvar.wt | untyped | \- |  | \- |
-| split.wt | untyped | \- |  | \- |
-| forest | logical | TRUE | TRUE, FALSE | \- |
+| xvar.wt | untyped | NULL |  | \- |
+| split.wt | untyped | NULL |  | \- |
+| forest | logical | \- | TRUE, FALSE | \- |
 | var.used | character | FALSE | FALSE, all.trees | \- |
-| split.depth | character | FALSE | FALSE, all.trees | \- |
-| seed | integer | \- |  | \\(-\infty, -1\]\\ |
-| do.trace | logical | FALSE | TRUE, FALSE | \- |
-| get.tree | untyped | \- |  | \- |
-| outcome | character | train | train, test | \- |
-| ptn.count | integer | 0 |  | \\\[0, \infty)\\ |
+| split.depth | character | FALSE | FALSE, all.trees, by.tree | \- |
+| seed | integer | NULL |  | \\(-\infty, -1\]\\ |
+| do.trace | numeric | FALSE |  | \\\[0, \infty)\\ |
+| get.tree | untyped | NULL |  | \- |
+| outcome | character | train | train | \- |
+| ptn.count | integer | 0 |  | \\\[0, 0\]\\ |
 | cores | integer | 1 |  | \\\[1, \infty)\\ |
-| save.memory | logical | FALSE | TRUE, FALSE | \- |
-| perf.type | character | \- | gmean, misclass, brier, none | \- |
+| save.memory | logical | \- | TRUE, FALSE | \- |
+| perf.type | character | NULL | none, default, standard, misclass, brier, gmean, g.mean | \- |
 | case.depth | logical | FALSE | TRUE, FALSE | \- |
 | marginal.xvar | untyped | NULL |  | \- |
 
@@ -80,7 +96,35 @@ instantiated via
 - `sampsize`: This hyperparameter can alternatively be set via the added
   hyperparameter `sampsize.ratio` as
   `sampsize = max(ceiling(sampsize.ratio * n_obs), 1)`. Note that
-  `sampsize` and `sampsize.ratio` are mutually exclusive.
+  `sampsize` and `sampsize.ratio` are mutually exclusive. `sampsize` and
+  `samptype` control root sampling with `bootstrap = "by.root"`. Use
+  `samp` to supply in-bag counts with `bootstrap = "by.user"`.
+
+- `block.size`: When unset, `rfsrc()` uses `NULL` without variable
+  importance and `10` with it.
+
+- `mtry`: When unset, upstream rounds up the square root of the number
+  of features, or one third for regression. Random splitting uses one
+  candidate feature per split.
+
+- `nsplit`: When unset, `rfsrc()` uses `10` for standard splitting rules
+  and `1` for `splitrule = "random"`.
+
+- `na.action`: Use `"na.impute"` for missing predictors at prediction
+  time. Upstream 3.10.0 can crash with `"na.random"` when the prediction
+  data have missing values.
+
+- `importance` and `block.size` apply during training because prediction
+  supplies no test outcomes.
+
+- `proximity`, `distance`, and `forest.wt` apply during training and are
+  stored in the model. The matrices computed at prediction time are not
+  returned.
+
+- `outcome` and `ptn.count` retain their defaults of `"train"` and `0`
+  for prediction. Upstream requires test outcomes for
+  `outcome = "test"`, and pruning with `ptn.count` can suppress
+  predictions.
 
 - `cores`: This value is set as the option `rf.cores` during training
   and is set to 1 by default.
@@ -125,6 +169,8 @@ Chao C, Leo B (2004). “Using Random Forest to Learn Imbalanced Data.”
 ## Author
 
 HarutyunyanLiana
+
+bblodfon
 
 ## Super classes
 
@@ -189,12 +235,9 @@ Named [`numeric()`](https://rdrr.io/r/base/numeric.html).
 
 ### `LearnerClassifImbalancedRandomForestSRC$selected_features()`
 
-Selected features are extracted from the model slot `var.used`.
-
-**Note**: Due to a known issue in `randomForestSRC`, enabling
-`var.used = "all.trees"` causes prediction to fail. Therefore, this
-setting should be used exclusively for feature selection purposes and
-not when prediction is required.
+Returns the features used in at least one split, based on the model's
+`var.used` counts. Set `var.used = "all.trees"` before training to
+record split counts.
 
 #### Usage
 
@@ -208,7 +251,7 @@ not when prediction is required.
 
 ### `LearnerClassifImbalancedRandomForestSRC$oob_error()`
 
-OOB error extracted from the model slot `err.rate`.
+Returns the final overall out-of-bag (OOB) error.
 
 #### Usage
 
@@ -216,7 +259,7 @@ OOB error extracted from the model slot `err.rate`.
 
 #### Returns
 
-[`numeric()`](https://rdrr.io/r/base/numeric.html).
+`numeric(1)`, or `NA_real_` when OOB error is unavailable.
 
 ------------------------------------------------------------------------
 
@@ -262,10 +305,10 @@ learner$train(task, row_ids = ids$train)
 
 print(learner$model)
 #>                          Sample size: 139
-#>            Frequency of class labels: M=76, R=63
+#>            Frequency of class labels: M=69, R=70
 #>                      Number of trees: 3000
 #>            Forest terminal node size: 1
-#>        Average no. of terminal nodes: 16.829
+#>        Average no. of terminal nodes: 17.2593
 #> No. of variables tried at each split: 8
 #>               Total no. of variables: 60
 #>        Resampling used to grow trees: swor
@@ -274,51 +317,51 @@ print(learner$model)
 #>                               Family: class
 #>                       Splitting rule: auc *random*
 #>        Number of random split points: 10
-#>                     Imbalanced ratio: 1.2063
-#>                    (OOB) Brier score: 0.13559639
-#>         (OOB) Normalized Brier score: 0.54238558
-#>                            (OOB) AUC: 0.91081871
-#>                       (OOB) Log-loss: 0.43367105
-#>                         (OOB) PR-AUC: 0.90536932
-#>                         (OOB) G-mean: 0.84032158
-#>    (OOB) Requested performance error: 0.54238558, 0.27119279, 0.27119279
+#>                     Imbalanced ratio: 1.0145
+#>                    (OOB) Brier score: 0.14496647
+#>         (OOB) Normalized Brier score: 0.57986589
+#>                            (OOB) AUC: 0.9
+#>                       (OOB) Log-loss: 0.4521504
+#>                         (OOB) PR-AUC: 0.90407085
+#>                         (OOB) G-mean: 0.79308607
+#>    (OOB) Requested performance error: 0.57986589, 0.28993294, 0.28993294
 #> 
 #> Confusion matrix:
 #> 
 #>           predicted
 #>   observed  M  R class.error class.freq
-#>          M 69  7      0.0921         76
-#>          R 14 49      0.2222         63
+#>          M 62  7      0.1014         69
+#>          R 21 49      0.3000         70
 #> 
-#>       (OOB) Misclassification rate: 0.1510791
+#>       (OOB) Misclassification rate: 0.2014388
 #> 
 #> Random-classifier baselines (uniform):
-#>    Brier: 0.25   Normalized Brier: 1   Log-loss: 0.69314718   PR-AUC: 0.45323741
+#>    Brier: 0.25   Normalized Brier: 1   Log-loss: 0.69314718   PR-AUC: 0.49640288
 print(learner$importance())
-#>           V11           V10           V12            V9           V31 
-#>  0.0862588561  0.0694929873  0.0650114961  0.0631582917  0.0591699926 
-#>           V51           V21            V4           V52           V48 
-#>  0.0332392989  0.0332284190  0.0325513068  0.0294604368  0.0290561005 
-#>           V49           V45           V27           V47           V13 
-#>  0.0284759366  0.0276777885  0.0230105143  0.0213871381  0.0206109689 
-#>           V28           V23           V16           V44           V46 
-#>  0.0197201724  0.0183053026  0.0165178596  0.0158459719  0.0154018837 
-#>           V36           V32           V54           V22           V50 
-#>  0.0140508931  0.0135221493  0.0134822820  0.0120070060  0.0118440087 
-#>           V37           V20           V58           V14           V55 
-#>  0.0107731994  0.0104698929  0.0101720744  0.0097481575  0.0096918100 
-#>           V17           V15           V18           V19           V33 
-#>  0.0095384219  0.0094004539  0.0093667425  0.0087036384  0.0085895433 
-#>           V38           V42            V1            V6            V2 
-#>  0.0077897975  0.0070863547  0.0068165502  0.0058516221  0.0057940266 
-#>           V43           V30           V59           V35           V39 
-#>  0.0056882563  0.0053879540  0.0053250566  0.0045865425  0.0041993087 
-#>           V40           V26           V53            V7           V60 
-#>  0.0040219175  0.0038049589  0.0037101178  0.0036491376  0.0035485798 
-#>           V24           V41           V29            V8           V57 
-#>  0.0033304230  0.0031030646  0.0030343076  0.0028773939  0.0024902384 
-#>           V56           V34            V5           V25            V3 
-#>  0.0017596526  0.0015095205  0.0013296752 -0.0003021189 -0.0008952914 
+#>           V11           V12           V21            V9           V27 
+#>  0.1023575332  0.1021141309  0.0370159545  0.0333423212  0.0316762919 
+#>           V20           V10           V36           V52           V49 
+#>  0.0313951357  0.0291229523  0.0279568038  0.0268464648  0.0265694545 
+#>           V45           V28           V47           V48           V31 
+#>  0.0258509218  0.0217264529  0.0209056246  0.0204424774  0.0182940867 
+#>           V35           V22           V51           V46           V44 
+#>  0.0181677010  0.0179069473  0.0178091536  0.0165944329  0.0157577130 
+#>           V37           V33            V1           V17           V58 
+#>  0.0148700889  0.0145031868  0.0134558880  0.0131918156  0.0114173154 
+#>           V26            V4           V16           V23           V32 
+#>  0.0102465492  0.0097221531  0.0094617489  0.0089929141  0.0085559585 
+#>            V5           V54           V42           V15           V50 
+#>  0.0078886962  0.0078312231  0.0077394122  0.0076817769  0.0076353398 
+#>           V18           V43           V59           V55           V13 
+#>  0.0072152427  0.0070589958  0.0067655264  0.0056767386  0.0056465054 
+#>           V19           V57           V39           V29           V41 
+#>  0.0055654063  0.0049675165  0.0047427318  0.0041727385  0.0039569076 
+#>           V34            V2            V6           V24            V8 
+#>  0.0035131141  0.0033433977  0.0028527426  0.0026216199  0.0023276878 
+#>           V38           V60           V53           V25           V14 
+#>  0.0021318292  0.0021163320  0.0018455070  0.0015628034  0.0012921735 
+#>           V40           V30            V7           V56            V3 
+#>  0.0012354177  0.0010771859  0.0009309626 -0.0001982221 -0.0006414284 
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
@@ -326,5 +369,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.1884058 
+#>  0.1014493 
 ```

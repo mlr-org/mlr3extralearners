@@ -173,12 +173,12 @@ print(learner$model)
 #>  parameter : epsilon = 0.1  cost C = 1 
 #> 
 #> Gaussian Radial Basis kernel function. 
-#>  Hyperparameter : sigma =  0.0616875852786324 
+#>  Hyperparameter : sigma =  0.0671254503480092 
 #> 
-#> Number of Support Vectors : 16 
+#> Number of Support Vectors : 17 
 #> 
-#> Objective Function Value : -4.8877 
-#> Training error : 0.087621 
+#> Objective Function Value : -5.5289 
+#> Training error : 0.099478 
 
 
 # Make predictions for the test rows
@@ -187,5 +187,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 12.97767 
+#> 8.623354 
 ```

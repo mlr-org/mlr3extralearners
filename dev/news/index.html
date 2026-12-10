@@ -53,7 +53,18 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="mlr3extralearners-development-version">mlr3extralearners (development version)<a class="anchor" aria-label="anchor" href="#mlr3extralearners-development-version"></a></h2>
-</div>
+<ul><li>Update CoxBoost version to <code>1.5.3</code>.</li>
+<li>Raise the minimum <code>flexsurv</code> version to 2.4.0.</li>
+<li>Raise the minimum versions to <code>mlr3misc</code> 0.24.0 and <code>mlr3proba</code> 0.9.0 (fixes Kaplan-Meier formula issue when using it as a fallback learner in tests).</li>
+<li>
+<code>cmprsk.coxboost</code> and <code>cmprsk.rfsrc</code> learners now return CIFs with cause-specific training event time grids by default, as enabled by <code>mlr3cmprsk@v0.0.9</code>. This significantly reduces the CIF predictions size, without losing any resolution due to the CIF constant interpolation convention in <code>mlr3cmprsk</code>. Both learners store a single zero at time 0 for each cause absent from training, regardless of the requested time grid.</li>
+<li>
+<code>cmprsk.rfsrc</code> now returns the correct importance scores and out-of-bag errors for observed causes when some causes are absent from training.</li>
+<li>
+<code>selected_features()</code> now uses the correct cause-specific coefficients in <code>cmprsk.coxboost</code>.</li>
+<li>The <code>randomForestSRC</code> learners record split counts during training with <code>var.used = "all.trees"</code> and can predict with the same fitted forest. Their <code>selected_features()</code> methods return only features used in at least one split.</li>
+<li>Updated parameter defaults, accepted values, and training and prediction options across all <code>randomForestSRC</code> learners for compatibility with CRAN version 3.10.0. The learners now return <code>NA</code> when out-of-bag error is unavailable. The parameters <code>importance</code>, <code>block.size</code>, <code>var.used</code>, <code>split.depth</code>, <code>proximity</code>, <code>distance</code>, and <code>forest.wt</code> now apply only during training.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.8.0" id="mlr3extralearners-180">mlr3extralearners 1.8.0<a class="anchor" aria-label="anchor" href="#mlr3extralearners-180"></a></h2>
 <ul><li>All learners now list <code>mlr3extralearners</code> in their <code>$packages</code>, so that the package is loaded in the worker process when a learner is encapsulated or runs in parallel. This was missing for 65 learners, e.g. the <code>RWeka</code> learners (<a href="https://github.com/mlr-org/mlr3extralearners/issues/478" class="external-link">#478</a>).</li>
@@ -82,9 +93,7 @@
 <li>New learner <code>regr.gpboost</code> combining tree-boosting with Gaussian process and grouped random effects models with <code><a href="https://rdrr.io/pkg/gpboost/man/gpb.train.html" class="external-link">gpboost::gpb.train()</a></code> (<a href="https://github.com/mlr-org/mlr3extralearners/issues/357" class="external-link">#357</a>, <a href="https://github.com/mlr-org/mlr3extralearners/issues/585" class="external-link">#585</a>).</li>
 <li>New learner <code>regr.xbart</code> fitting accelerated Bayesian additive regression trees with <code><a href="https://rdrr.io/pkg/XBART/man/XBART.html" class="external-link">XBART::XBART()</a></code> from the GitHub package ‘XBART’ (<a href="https://github.com/mlr-org/mlr3extralearners/issues/587" class="external-link">#587</a>).</li>
 <li>Update <code>CoxBoost</code> version to 1.5.2 which fixes a prediction CIF bug and enabling prediction with one observation or time point from the upstream package (and so no need to handle this on the <code>mlr3</code> side).</li>
-<li>Use <code>mlr3cmprsk</code> version <code>0.0.6</code>.</li>
-<li>
-<code>cmprsk.coxboost</code> and <code>cmprsk.rfsrc</code> now return the time points of the predicted cumulative incidence functions per cause, as required by <code>mlr3cmprsk</code> (&gt;= 0.0.9). <code>cmprsk.coxboost</code> stores each cause’s CIF at that cause’s unique training event times unless the <code>times</code> parameter is set.</li>
+<li>Use <code>mlr3cmprsk</code> version <code>0.0.6</code>: competing risk learners now return the CIF time grid separately, avoiding the loss of numerical precision.</li>
 <li>
 <code>surv.nelson</code>: fixed training failing with <code>mlr3misc</code> (&gt;= 0.24.0), whose <code><a href="https://mlr3misc.mlr-org.com/reference/formulate.html" class="external-link">formulate()</a></code> no longer accepts a numeric right-hand side.</li>
 </ul></div>

@@ -181,11 +181,11 @@ print(learner$model)
 #> Correlation: Exponential (power = 1.95)
 #> Correlation Parameters: 
 #>     beta_hat.1 beta_hat.2 beta_hat.3 beta_hat.4 beta_hat.5 beta_hat.6
-#> [1]   0.731712  -1.299469  -2.293511   1.231726  0.3345842   1.585487
+#> [1] -0.1125053  -1.862354  -1.112095   1.209327  -0.934828    1.60121
 #>     beta_hat.7 beta_hat.8 beta_hat.9 beta_hat.10
-#> [1]  -2.748693   1.109149  -2.917692   -2.966927
+#> [1]  -2.769131    1.01134  -1.863616   -2.189838
 #> 
-#> sigma^2_hat: [1] 33.89984
+#> sigma^2_hat: [1] 34.48374
 #> 
 #> delta_lb(beta_hat): [1] 0
 #> 
@@ -201,11 +201,11 @@ print(learner$model)
 #> 
 #> $mlist$high
 #>      am    carb     cyl    disp    drat    gear      hp    qsec      vs      wt 
-#>   1.000   8.000   8.000 472.000   4.930   5.000 335.000  20.010   1.000   5.424 
+#>   1.000   8.000   8.000 460.000   4.430   5.000 335.000  20.220   1.000   5.424 
 #> 
 #> $mlist$low
 #>     am   carb    cyl   disp   drat   gear     hp   qsec     vs     wt 
-#>  0.000  1.000  4.000 71.100  2.760  3.000 52.000 14.500  0.000  1.513 
+#>  0.000  1.000  4.000 78.700  2.760  3.000 66.000 14.600  0.000  1.513 
 #> 
 #> 
 
@@ -215,5 +215,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 7.732733 
+#> 8.347678 
 ```

@@ -242,77 +242,77 @@ learner$train(task, row_ids = ids$train)
 print(learner$model)
 #> Linear Node 0
 #>     Inputs    Weights
-#>     Threshold    1.2294625518284807
-#>     Node 1    -0.950057118078265
-#>     Node 2    -1.558268392673304
-#>     Node 3    1.1452187042420512
-#>     Node 4    -0.676693164740509
-#>     Node 5    -0.7899062249490018
+#>     Threshold    1.1415321542530938
+#>     Node 1    -2.1679293296380613
+#>     Node 2    -1.531479990914248
+#>     Node 3    -0.030677992497275312
+#>     Node 4    0.5891230730734727
+#>     Node 5    -0.228958861599516
 #> Sigmoid Node 1
 #>     Inputs    Weights
-#>     Threshold    -0.827595539637318
-#>     Attrib am    -0.5784501748853172
-#>     Attrib carb    1.0975340003043517
-#>     Attrib cyl    -0.5271250534899791
-#>     Attrib disp    0.6732828058137473
-#>     Attrib drat    -0.06762239303969275
-#>     Attrib gear    -0.025070397470636697
-#>     Attrib hp    0.6993012551602832
-#>     Attrib qsec    0.2764519515200147
-#>     Attrib vs    0.20505492871494949
-#>     Attrib wt    -0.7033284430598548
+#>     Threshold    -1.3174490894739805
+#>     Attrib am    3.0297811087233066
+#>     Attrib carb    -0.6444037283702826
+#>     Attrib cyl    -1.0534245348415348
+#>     Attrib disp    1.3983815904536872
+#>     Attrib drat    -2.355452253306782
+#>     Attrib gear    -0.07126494893811222
+#>     Attrib hp    0.4594587628795922
+#>     Attrib qsec    -1.1714113743117014
+#>     Attrib vs    0.4788766137758772
+#>     Attrib wt    2.3631935213425175
 #> Sigmoid Node 2
 #>     Inputs    Weights
-#>     Threshold    3.261221770693596
-#>     Attrib am    -0.41353533918113766
-#>     Attrib carb    0.41411534252794713
-#>     Attrib cyl    -0.8781833667165015
-#>     Attrib disp    0.8560443249018336
-#>     Attrib drat    0.6766215250209239
-#>     Attrib gear    -0.634395777491275
-#>     Attrib hp    2.4789757242700596
-#>     Attrib qsec    -1.0521931861759315
-#>     Attrib vs    -0.4496863267588022
-#>     Attrib wt    1.9116208826479373
+#>     Threshold    1.7234614952078238
+#>     Attrib am    -0.5257086727075992
+#>     Attrib carb    0.5037970420796968
+#>     Attrib cyl    0.48245101500069065
+#>     Attrib disp    -1.0454561988756192
+#>     Attrib drat    0.755934376988858
+#>     Attrib gear    -1.1233176962402374
+#>     Attrib hp    0.8111184836719806
+#>     Attrib qsec    -1.6955826545498573
+#>     Attrib vs    0.3119122395798886
+#>     Attrib wt    2.3984339285201326
 #> Sigmoid Node 3
 #>     Inputs    Weights
-#>     Threshold    -1.8319241052607442
-#>     Attrib am    0.7271838132660893
-#>     Attrib carb    1.1916178295677398
-#>     Attrib cyl    0.47270188799511903
-#>     Attrib disp    -0.7837129800014688
-#>     Attrib drat    -0.5871366506828124
-#>     Attrib gear    1.0115765542413555
-#>     Attrib hp    0.3430305822988043
-#>     Attrib qsec    0.7850138966566652
-#>     Attrib vs    0.25452561859770334
-#>     Attrib wt    0.04679372292212391
+#>     Threshold    -1.3526253660994991
+#>     Attrib am    0.5706184823610613
+#>     Attrib carb    -0.02577302502993335
+#>     Attrib cyl    -0.31338089313133044
+#>     Attrib disp    0.21289288562210212
+#>     Attrib drat    -0.38572678400146576
+#>     Attrib gear    0.32736617324853245
+#>     Attrib hp    0.2410095264939727
+#>     Attrib qsec    -0.4178945289024795
+#>     Attrib vs    0.22956506744184052
+#>     Attrib wt    0.6411745039759
 #> Sigmoid Node 4
 #>     Inputs    Weights
-#>     Threshold    -1.045278984177363
-#>     Attrib am    -0.160429648962536
-#>     Attrib carb    0.7467118357452555
-#>     Attrib cyl    -0.42845711111011
-#>     Attrib disp    0.6053881287989
-#>     Attrib drat    -0.18711305572396986
-#>     Attrib gear    -0.026057238678837823
-#>     Attrib hp    0.5055175594319966
-#>     Attrib qsec    0.22543936812432727
-#>     Attrib vs    0.3540208748788917
-#>     Attrib wt    -0.3316022055811984
+#>     Threshold    -1.2973911639002695
+#>     Attrib am    0.5561037759830019
+#>     Attrib carb    0.6706987342184326
+#>     Attrib cyl    -0.31771211737719024
+#>     Attrib disp    0.049178579020464776
+#>     Attrib drat    0.6771130345697313
+#>     Attrib gear    1.4023735001902162
+#>     Attrib hp    0.1762143075034263
+#>     Attrib qsec    -0.44666629717391904
+#>     Attrib vs    -0.1447525078884601
+#>     Attrib wt    0.19446103483445426
 #> Sigmoid Node 5
 #>     Inputs    Weights
-#>     Threshold    -0.6347914476631086
-#>     Attrib am    -0.032144377428270574
-#>     Attrib carb    0.9063728027646086
-#>     Attrib cyl    -0.1842120094518369
-#>     Attrib disp    0.5182919071356351
-#>     Attrib drat    0.21946341651151013
-#>     Attrib gear    0.3738995482243098
-#>     Attrib hp    0.7002662763584139
-#>     Attrib qsec    -0.22369831176268962
-#>     Attrib vs    0.04549290140961255
-#>     Attrib wt    -0.513768673124524
+#>     Threshold    -1.366689527749139
+#>     Attrib am    0.8592740470148622
+#>     Attrib carb    0.06922113498101665
+#>     Attrib cyl    -0.2288540104678261
+#>     Attrib disp    0.3383879659731722
+#>     Attrib drat    -0.6400293286914841
+#>     Attrib gear    0.3935356049361944
+#>     Attrib hp    0.18222672456907674
+#>     Attrib qsec    -0.39958147915886527
+#>     Attrib vs    0.20807661268470942
+#>     Attrib wt    0.942303368725259
 #> Class 
 #>     Input
 #>     Node 0
@@ -325,5 +325,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 10.64955 
+#> 26.67422 
 ```

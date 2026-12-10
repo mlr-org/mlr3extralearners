@@ -174,7 +174,7 @@ print(learner$model)
 #> classes = M, R 
 #> 
 #> Top 5 predictors (out of 60):
-#>  V5, V43, V38, V33, V16
+#>  V8, V7, V43, V32, V46
 
 
 # Make predictions for the test rows

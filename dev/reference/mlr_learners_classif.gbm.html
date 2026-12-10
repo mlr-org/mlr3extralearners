@@ -204,25 +204,25 @@ the model.</p><div class="section">
 <span class="r-out co"><span class="r-pr">#&gt;</span> gbm::gbm(formula = f, data = data, keep.data = FALSE, n.cores = 1L)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A gradient boosted model with bernoulli loss function.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 100 iterations were performed.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> There were 60 predictors of which 30 had non-zero influence.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> There were 60 predictors of which 32 had non-zero influence.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V9        V46        V36        V45        V21        V16        V13 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16.4757326 10.8080484 10.7947921 10.6625111 10.3672656 10.0601977  9.8624908 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V12        V11        V51        V10        V24        V31        V47 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7.0302358  6.2894007  5.2645160  3.7344191  3.2522958  3.1935145  2.6096683 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V1        V27        V37        V26        V54        V28        V55 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.0814628  1.9789203  1.8894676  1.7465583  1.5585924  1.3777138  1.3263848 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V8        V20        V48        V25         V4        V38        V43 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.2193054  1.1993304  0.9378832  0.8753828  0.8579874  0.7426901  0.7186502 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V44        V52        V14        V15        V17        V18        V19 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.7069496  0.5034066  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V2        V22        V23        V29         V3        V30        V32 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V11        V12        V51        V45        V48         V4        V16 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14.6362469 14.4510674  9.8844276  7.8017054  7.5757267  7.3526155  5.9830665 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V36        V10        V52        V21        V49         V5        V28 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5.8266787  5.8110964  5.0482114  4.8823146  4.7964948  4.3415582  4.2163710 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V13        V31        V59        V54        V27         V6        V44 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.1969633  2.8188618  2.7581159  2.2859241  1.6351807  1.5539184  1.4307285 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V47        V43        V46        V17        V37        V39        V55 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.4182342  1.3490765  1.0355301  0.9192479  0.8484829  0.8463610  0.8413256 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V15        V38        V29        V19         V1        V14        V18 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.8165315  0.6659218  0.6541424  0.5077946  0.0000000  0.0000000  0.0000000 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V2        V20        V22        V23        V24        V25        V26 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V33        V34        V35        V39        V40        V41        V42 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V3        V30        V32        V33        V34        V35        V40 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V49         V5        V50        V53        V56        V57        V58 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V41        V42        V50        V53        V56        V57        V58 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        V59         V6        V60         V7 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V60         V7         V8         V9 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  0.0000000  0.0000000  0.0000000  0.0000000 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
@@ -231,7 +231,7 @@ the model.</p><div class="section">
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2463768 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2173913 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

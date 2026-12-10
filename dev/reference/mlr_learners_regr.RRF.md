@@ -218,13 +218,13 @@ print(learner$model)
 #>                      Number of trees: 500
 #> No. of variables tried at each split: 3
 #> 
-#>           Mean of squared residuals: 7.253235
-#>                     % Var explained: 70.24
+#>           Mean of squared residuals: 5.639452
+#>                     % Var explained: 75.14
 print(learner$importance())
-#>       disp         hp         wt        cyl         vs       drat       qsec 
-#> 114.325350  89.259349  79.334981  67.894529  34.483452  29.217959  22.229134 
-#>       carb       gear         am 
-#>  12.795249   8.361536   1.477228 
+#>        wt      disp        hp       cyl      drat      carb      gear        am 
+#> 105.14838 102.77462  73.41924  66.55255  22.36429  21.49281  14.54914  14.14024 
+#>      qsec        vs 
+#>  11.18976  10.75281 
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
@@ -232,5 +232,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 12.60922 
+#> 13.44721 
 ```

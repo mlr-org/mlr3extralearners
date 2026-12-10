@@ -32,17 +32,17 @@ instantiated via
 |----|----|----|----|----|
 | Id | Type | Default | Levels | Range |
 | ntree | integer | 500 |  | \\\[1, \infty)\\ |
-| mtry | integer | \- |  | \\\[1, \infty)\\ |
+| mtry | integer | NULL |  | \\\[1, \infty)\\ |
 | mtry.ratio | numeric | \- |  | \\\[0, 1\]\\ |
 | nodesize | integer | 15 |  | \\\[1, \infty)\\ |
-| nodedepth | integer | \- |  | \\\[1, \infty)\\ |
-| splitrule | character | logrankCR | logrankCR, logrank | \- |
-| nsplit | integer | 10 |  | \\\[0, \infty)\\ |
+| nodedepth | integer | NULL |  | \\\[1, \infty)\\ |
+| splitrule | character | logrankCR | logrankCR, logrank, random | \- |
+| nsplit | integer | NULL |  | \\\[0, \infty)\\ |
 | importance | character | FALSE | FALSE, TRUE, none, anti, permute, random | \- |
-| block.size | integer | 10 |  | \\\[1, \infty)\\ |
-| bootstrap | character | by.root | by.root, by.node, none, by.user | \- |
+| block.size | integer | \- |  | \\\[1, \infty)\\ |
+| bootstrap | character | by.root | by.root, by.user, none | \- |
 | samptype | character | swor | swor, swr | \- |
-| samp | untyped | \- |  | \- |
+| samp | untyped | NULL |  | \- |
 | membership | logical | FALSE | TRUE, FALSE | \- |
 | sampsize | untyped | \- |  | \- |
 | sampsize.ratio | numeric | \- |  | \\\[0, 1\]\\ |
@@ -53,30 +53,34 @@ instantiated via
 | proximity | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
 | distance | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
 | forest.wt | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
-| xvar.wt | untyped | \- |  | \- |
-| split.wt | untyped | \- |  | \- |
+| xvar.wt | untyped | NULL |  | \- |
+| split.wt | untyped | NULL |  | \- |
 | forest | logical | TRUE | TRUE, FALSE | \- |
 | var.used | character | FALSE | FALSE, all.trees | \- |
 | split.depth | character | FALSE | FALSE, all.trees, by.tree | \- |
-| seed | integer | \- |  | \\(-\infty, -1\]\\ |
-| do.trace | logical | FALSE | TRUE, FALSE | \- |
-| get.tree | untyped | \- |  | \- |
-| outcome | character | train | train, test | \- |
-| ptn.count | integer | 0 |  | \\\[0, \infty)\\ |
+| seed | integer | NULL |  | \\(-\infty, -1\]\\ |
+| do.trace | numeric | FALSE |  | \\\[0, \infty)\\ |
+| get.tree | untyped | NULL |  | \- |
+| outcome | character | train | train | \- |
+| ptn.count | integer | 0 |  | \\\[0, 0\]\\ |
 | cores | integer | 1 |  | \\\[1, \infty)\\ |
 | save.memory | logical | FALSE | TRUE, FALSE | \- |
 | use.uno | logical | TRUE | TRUE, FALSE | \- |
-| perf.type | character | \- | none | \- |
+| perf.type | character | NULL | none, default, standard | \- |
 | case.depth | logical | FALSE | TRUE, FALSE | \- |
 | marginal.xvar | untyped | NULL |  | \- |
 
 ## Initial parameter values
 
-- `ntime`: Number of time points to coerce the observed event times for
-  use in the estimated cumulative incidence functions during prediction.
-  We changed the default value of `150` to `0`, meaning we now use all
-  the **unique event times from the train set** across all competing
-  causes.
+- `ntime`: Initialized to `0` (`randomForestSRC` defaults to `150`). The
+  forest predicts on the full grid of unique training event times pooled
+  across causes when `ntime` is `0`, `NULL`, or at least the number of
+  points in that grid. In these cases, the learner stores each observed
+  cause's cumulative incidence function (CIF) at that **cause's unique
+  training event times**. A positive `ntime` below that count gives all
+  observed causes the same reduced grid selected by `randomForestSRC`.
+  Causes absent from training always have a zero CIF stored only at time
+  0.
 
 ## Custom mlr3 parameters
 
@@ -88,7 +92,35 @@ instantiated via
 - `sampsize`: This hyperparameter can alternatively be set via the added
   hyperparameter `sampsize.ratio` as
   `sampsize = max(ceiling(sampsize.ratio * n_obs), 1)`. Note that
-  `sampsize` and `sampsize.ratio` are mutually exclusive.
+  `sampsize` and `sampsize.ratio` are mutually exclusive. `sampsize` and
+  `samptype` control root sampling with `bootstrap = "by.root"`. Use
+  `samp` to supply in-bag counts with `bootstrap = "by.user"`.
+
+- `block.size`: When unset, `rfsrc()` uses `NULL` without variable
+  importance and `10` with it.
+
+- `mtry`: When unset, upstream rounds up the square root of the number
+  of features, or one third for regression. Random splitting uses one
+  candidate feature per split.
+
+- `nsplit`: When unset, `rfsrc()` uses `10` for standard splitting rules
+  and `1` for `splitrule = "random"`.
+
+- `na.action`: Use `"na.impute"` for missing predictors at prediction
+  time. Upstream 3.10.0 can crash with `"na.random"` when the prediction
+  data have missing values.
+
+- `importance` and `block.size` apply during training because prediction
+  supplies no test outcomes.
+
+- `proximity`, `distance`, and `forest.wt` apply during training and are
+  stored in the model. The matrices computed at prediction time are not
+  returned.
+
+- `outcome` and `ptn.count` retain their defaults of `"train"` and `0`
+  for prediction. Upstream requires test outcomes for
+  `outcome = "test"`, and pruning with `ptn.count` can suppress
+  predictions.
 
 - `cores`: This value is set as the option `rf.cores` during training
   and is set to 1 by default.
@@ -180,8 +212,9 @@ Creates a new instance of this
 
 ### `LearnerCompRisksRandomForestSRC$importance()`
 
-The importance scores are extracted from the model slot `importance` and
-are cause-specific.
+Extracts cause-specific importance scores from the model's `importance`
+slot. If only one cause was observed, returns the importance scores from
+the fitted survival forest.
 
 #### Usage
 
@@ -191,7 +224,7 @@ are cause-specific.
 
 - `cause`:
 
-  Integer value indicating the event of interest
+  Integer value indicating an observed event type.
 
 #### Returns
 
@@ -201,12 +234,9 @@ Named [`numeric()`](https://rdrr.io/r/base/numeric.html).
 
 ### `LearnerCompRisksRandomForestSRC$selected_features()`
 
-Selected features are extracted from the model slot `var.used`.
-
-**Note**: Due to a known issue in `randomForestSRC`, enabling
-`var.used = "all.trees"` causes prediction to fail. Therefore, this
-setting should be used exclusively for feature selection purposes and
-not when prediction is required.
+Returns the features used in at least one split, based on the model's
+`var.used` counts. Set `var.used = "all.trees"` before training to
+record these counts.
 
 #### Usage
 
@@ -220,12 +250,13 @@ not when prediction is required.
 
 ### `LearnerCompRisksRandomForestSRC$oob_error()`
 
-Extracts the out-of-bag (OOB) cumulative incidence function (CIF) error
-from the model's `err.rate` slot.
+Extracts the out-of-bag (OOB) error from the model's `err.rate` slot.
 
 If `cause = "mean"` (default), the function returns a weighted average
 of the cause-specific OOB errors, where the weights correspond to the
-observed proportion of events for each cause in the training data.
+observed proportion of events for each cause in the training data. If
+only one cause was observed, the function returns the fitted survival
+forest's OOB error.
 
 #### Usage
 
@@ -235,13 +266,13 @@ observed proportion of events for each cause in the training data.
 
 - `cause`:
 
-  Integer (event type) or `"mean"` (default). Use a specific event type
-  to retrieve its OOB error, or `"mean"` to compute the weighted average
-  across causes.
+  Integer (observed event type) or `"mean"` (default). Use a specific
+  event type to retrieve its OOB error, or `"mean"` to compute the
+  weighted average across causes.
 
 #### Returns
 
-[`numeric()`](https://rdrr.io/r/base/numeric.html).
+`numeric(1)`, or `NA_real_` when OOB error is unavailable.
 
 ------------------------------------------------------------------------
 
@@ -268,7 +299,7 @@ print(learner)
 #> 
 #> ── <LearnerCompRisksRandomForestSRC> (cmprsk.rfsrc): Competing Risk Survival For
 #> • Model: -
-#> • Parameters: importance=TRUE, ntime=0, cores=1
+#> • Parameters: importance=TRUE, ntime=0
 #> • Packages: mlr3, mlr3cmprsk, mlr3extralearners, and randomForestSRC
 #> • Predict Types: [cif]
 #> • Feature Types: logical, integer, numeric, and factor
@@ -293,7 +324,7 @@ print(learner$model)
 #>                     Number of events: 1=12, 2=74
 #>                      Number of trees: 500
 #>            Forest terminal node size: 15
-#>        Average no. of terminal nodes: 8.606
+#>        Average no. of terminal nodes: 8.928
 #> No. of variables tried at each split: 5
 #>               Total no. of variables: 17
 #>        Resampling used to grow trees: swor
@@ -302,26 +333,26 @@ print(learner$model)
 #>                               Family: surv-CR
 #>                       Splitting rule: logrankCR *random*
 #>        Number of random split points: 10
-#>    (OOB) Requested performance error: 0.35755985, 0.29624598
+#>    (OOB) Requested performance error: 0.40924233, 0.25483751
 #> 
 print(learner$importance(cause = 1)) # VIMP for cause = 1
-#>         bili          age      ascites        edema      protime        stage 
-#>  0.173796373  0.069543734  0.055085769  0.026759003  0.024347130  0.010787140 
-#>          ast     platelet      spiders         chol         trig       hepato 
-#>  0.004948698  0.004848923  0.003264017  0.001482711  0.001120158 -0.001009355 
-#>          trt          sex       copper      albumin     alk.phos 
-#> -0.002414336 -0.004210462 -0.005019995 -0.005925711 -0.008792313 
+#>          age         bili      ascites      protime        stage        edema 
+#>  0.100334145  0.060298088  0.039903876  0.022376293  0.021386489  0.018330317 
+#>         chol     alk.phos       hepato     platelet         trig      albumin 
+#>  0.012757936  0.009610515  0.007629939  0.006552551  0.001291638  0.001057784 
+#>          sex          ast          trt      spiders       copper 
+#>  0.000066617 -0.001166237 -0.001953423 -0.009364495 -0.024456060 
 print(learner$importance(cause = 2)) # VIMP for cause = 2
-#>          bili       ascites        copper       albumin         edema 
-#>  1.246404e-01  1.012050e-01  4.948715e-02  3.960945e-02  2.960657e-02 
-#>          chol         stage           age      alk.phos           ast 
-#>  2.144603e-02  2.075387e-02  1.416136e-02  1.246505e-02  8.188056e-03 
-#>      platelet       protime       spiders          trig           trt 
-#>  4.811781e-03  4.645866e-03  3.859903e-03  3.700560e-03  5.919652e-05 
-#>           sex        hepato 
-#> -5.406080e-04 -2.004656e-03 
+#>          bili       ascites         edema       albumin           age 
+#>  0.1807798779  0.1234351562  0.0641170653  0.0493411785  0.0415073272 
+#>        copper          chol       protime      platelet       spiders 
+#>  0.0334836105  0.0274979430  0.0247726408  0.0119661749  0.0101191934 
+#>      alk.phos           ast          trig         stage           sex 
+#>  0.0092034190  0.0050372470  0.0037339558  0.0027494460  0.0018662248 
+#>        hepato           trt 
+#>  0.0014033401 -0.0002683949 
 print(learner$oob_error()) # weighted-mean across causes
-#> [1] 0.3048014
+#> [1] 0.2763824
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
@@ -329,5 +360,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> cmprsk.ibs 
-#>  0.1164812 
+#>  0.1184251 
 ```

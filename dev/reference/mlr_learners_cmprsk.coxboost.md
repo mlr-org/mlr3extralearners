@@ -8,7 +8,9 @@ from package [CoxBoost](https://CRAN.R-project.org/package=CoxBoost).
 Predicts one cumulative incidence function (CIF) matrix per cause, with
 observations in rows and time points in columns. By default, each CIF is
 stored at that **cause's unique training event times**. Set the
-prediction parameter `times` to use the same grid for all causes.
+prediction parameter `times` to use the same grid for all observed
+causes. Causes absent from training always have a zero CIF stored only
+at time 0.
 
 ## Dictionary
 
@@ -184,7 +186,7 @@ coefficients. Calls the internal `coef.CoxBoost()` function.
 - `cause`:
 
   (`integer(1)`)  
-  Integer value indicating the event of interest.
+  Integer code for a cause observed during training.
 
 #### Returns
 
@@ -240,14 +242,14 @@ learner$train(task, row_ids = ids$train)
 
 print(learner$model)
 #> cause '1':
-#> 10 boosting steps resulting in 2 non-zero coefficients  
-#> partial log-likelihood: -53.01911 
+#> 10 boosting steps resulting in 3 non-zero coefficients  
+#> partial log-likelihood: -50.23325 
 #> 
 #> cause '2':
 #> 10 boosting steps resulting in 6 non-zero coefficients  
-#> partial log-likelihood: -280.6573 
+#> partial log-likelihood: -282.5441 
 print(learner$selected_features(cause = 1)) # for cause = 1
-#> [1] "age"  "chol"
+#> [1] "age"    "chol"   "copper"
 print(learner$selected_features(cause = 2)) # for cause = 2
 #> [1] "age"     "copper"  "albumin" "ast"     "bili"    "protime"
 
@@ -257,5 +259,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> cmprsk.ibs 
-#>  0.1154815 
+#>  0.1144197 
 ```

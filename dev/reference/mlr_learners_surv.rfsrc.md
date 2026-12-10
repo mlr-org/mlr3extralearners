@@ -45,17 +45,17 @@ instantiated via
 |----|----|----|----|----|
 | Id | Type | Default | Levels | Range |
 | ntree | integer | 500 |  | \\\[1, \infty)\\ |
-| mtry | integer | \- |  | \\\[1, \infty)\\ |
+| mtry | integer | NULL |  | \\\[1, \infty)\\ |
 | mtry.ratio | numeric | \- |  | \\\[0, 1\]\\ |
 | nodesize | integer | 15 |  | \\\[1, \infty)\\ |
-| nodedepth | integer | \- |  | \\\[1, \infty)\\ |
-| splitrule | character | logrank | logrank, bs.gradient | \- |
-| nsplit | integer | 10 |  | \\\[0, \infty)\\ |
+| nodedepth | integer | NULL |  | \\\[1, \infty)\\ |
+| splitrule | character | logrank | logrank, bs.gradient, logrankscore, random | \- |
+| nsplit | integer | NULL |  | \\\[0, \infty)\\ |
 | importance | character | FALSE | FALSE, TRUE, none, anti, permute, random | \- |
-| block.size | integer | 10 |  | \\\[1, \infty)\\ |
-| bootstrap | character | by.root | by.root, by.node, none, by.user | \- |
+| block.size | integer | \- |  | \\\[1, \infty)\\ |
+| bootstrap | character | by.root | by.root, by.user, none | \- |
 | samptype | character | swor | swor, swr | \- |
-| samp | untyped | \- |  | \- |
+| samp | untyped | NULL |  | \- |
 | membership | logical | FALSE | TRUE, FALSE | \- |
 | sampsize | untyped | \- |  | \- |
 | sampsize.ratio | numeric | \- |  | \\\[0, 1\]\\ |
@@ -65,31 +65,31 @@ instantiated via
 | proximity | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
 | distance | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
 | forest.wt | character | FALSE | FALSE, TRUE, inbag, oob, all | \- |
-| xvar.wt | untyped | \- |  | \- |
-| split.wt | untyped | \- |  | \- |
+| xvar.wt | untyped | NULL |  | \- |
+| split.wt | untyped | NULL |  | \- |
 | forest | logical | TRUE | TRUE, FALSE | \- |
 | var.used | character | FALSE | FALSE, all.trees | \- |
 | split.depth | character | FALSE | FALSE, all.trees, by.tree | \- |
-| seed | integer | \- |  | \\(-\infty, -1\]\\ |
-| do.trace | logical | FALSE | TRUE, FALSE | \- |
-| get.tree | untyped | \- |  | \- |
-| outcome | character | train | train, test | \- |
-| ptn.count | integer | 0 |  | \\\[0, \infty)\\ |
+| seed | integer | NULL |  | \\(-\infty, -1\]\\ |
+| do.trace | numeric | FALSE |  | \\\[0, \infty)\\ |
+| get.tree | untyped | NULL |  | \- |
+| outcome | character | train | train | \- |
+| ptn.count | integer | 0 |  | \\\[0, 0\]\\ |
 | estimator | character | nelson | nelson, kaplan | \- |
 | cores | integer | 1 |  | \\\[1, \infty)\\ |
 | use.uno | logical | TRUE | TRUE, FALSE | \- |
 | save.memory | logical | FALSE | TRUE, FALSE | \- |
-| perf.type | character | \- | none | \- |
+| perf.type | character | NULL | none, default, standard | \- |
 | case.depth | logical | FALSE | TRUE, FALSE | \- |
 | marginal.xvar | untyped | NULL |  | \- |
 
 ## Custom mlr3 parameters
 
 - `estimator`: Hidden parameter that controls the type of estimator used
-  to derive the survival function during prediction. The **default**
-  value is `"chf"` which uses a bootstrapped Nelson-Aalen estimator for
-  the cumulative hazard function \\H(t)\\, (Ishwaran, 2008) from which
-  we calculate \\S(t) = \exp(-H(t))\\, whereas `"surv"` uses a
+  to derive the survival function during prediction. The default value
+  is `"nelson"` which uses a bootstrapped Nelson-Aalen estimator for the
+  cumulative hazard function \\H(t)\\, (Ishwaran, 2008) from which we
+  calculate \\S(t) = \exp(-H(t))\\, whereas `"kaplan"` uses a
   bootstrapped Kaplan-Meier estimator to directly estimate \\S(t)\\.
 
 &nbsp;
@@ -102,7 +102,35 @@ instantiated via
 - `sampsize`: This hyperparameter can alternatively be set via the added
   hyperparameter `sampsize.ratio` as
   `sampsize = max(ceiling(sampsize.ratio * n_obs), 1)`. Note that
-  `sampsize` and `sampsize.ratio` are mutually exclusive.
+  `sampsize` and `sampsize.ratio` are mutually exclusive. `sampsize` and
+  `samptype` control root sampling with `bootstrap = "by.root"`. Use
+  `samp` to supply in-bag counts with `bootstrap = "by.user"`.
+
+- `block.size`: When unset, `rfsrc()` uses `NULL` without variable
+  importance and `10` with it.
+
+- `mtry`: When unset, upstream rounds up the square root of the number
+  of features, or one third for regression. Random splitting uses one
+  candidate feature per split.
+
+- `nsplit`: When unset, `rfsrc()` uses `10` for standard splitting rules
+  and `1` for `splitrule = "random"`.
+
+- `na.action`: Use `"na.impute"` for missing predictors at prediction
+  time. Upstream 3.10.0 can crash with `"na.random"` when the prediction
+  data have missing values.
+
+- `importance` and `block.size` apply during training because prediction
+  supplies no test outcomes.
+
+- `proximity`, `distance`, and `forest.wt` apply during training and are
+  stored in the model. The matrices computed at prediction time are not
+  returned.
+
+- `outcome` and `ptn.count` retain their defaults of `"train"` and `0`
+  for prediction. Upstream requires test outcomes for
+  `outcome = "test"`, and pruning with `ptn.count` can suppress
+  predictions.
 
 - `cores`: This value is set as the option `rf.cores` during training
   and is set to 1 by default.
@@ -157,6 +185,8 @@ Breiman, Leo (2001). “Random Forests.” *Machine Learning*, **45**(1),
 ## Author
 
 RaphaelS1
+
+bblodfon
 
 ## Super classes
 
@@ -220,12 +250,9 @@ Named [`numeric()`](https://rdrr.io/r/base/numeric.html).
 
 ### `LearnerSurvRandomForestSRC$selected_features()`
 
-Selected features are extracted from the model slot `var.used`.
-
-**Note**: Due to a known issue in `randomForestSRC`, enabling
-`var.used = "all.trees"` causes prediction to fail. Therefore, this
-setting should be used exclusively for feature selection purposes and
-not when prediction is required.
+Returns the features used in at least one split, based on the model's
+`var.used` counts. Set `var.used = "all.trees"` before training to
+record split counts.
 
 #### Usage
 
@@ -239,7 +266,7 @@ not when prediction is required.
 
 ### `LearnerSurvRandomForestSRC$oob_error()`
 
-OOB error extracted from the model slot `err.rate`.
+Returns the final overall out-of-bag (OOB) error.
 
 #### Usage
 
@@ -247,7 +274,7 @@ OOB error extracted from the model slot `err.rate`.
 
 #### Returns
 
-[`numeric()`](https://rdrr.io/r/base/numeric.html).
+`numeric(1)`, or `NA_real_` when OOB error is unavailable.
 
 ------------------------------------------------------------------------
 

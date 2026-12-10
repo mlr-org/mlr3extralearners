@@ -79,7 +79,7 @@ Calls <code><a href="https://www.randomforestsrc.org//reference/rfsrc.html" clas
     <div class="section level2">
     <h2 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a></h2>
 
-<table class="table table"><tr><td>Id</td><td>Type</td><td>Default</td><td>Levels</td><td>Range</td></tr><tr><td>ntree</td><td>integer</td><td>500</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>mtry</td><td>integer</td><td>-</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>mtry.ratio</td><td>numeric</td><td>-</td><td></td><td>\([0, 1]\)</td></tr><tr><td>nodesize</td><td>integer</td><td>15</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>nodedepth</td><td>integer</td><td>-</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>splitrule</td><td>character</td><td>gini</td><td>gini, auc, entropy</td><td>-</td></tr><tr><td>nsplit</td><td>integer</td><td>10</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>importance</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, none, permute, random, anti</td><td>-</td></tr><tr><td>block.size</td><td>integer</td><td>10</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>bootstrap</td><td>character</td><td>by.root</td><td>by.root, by.node, none, by.user</td><td>-</td></tr><tr><td>samptype</td><td>character</td><td>swor</td><td>swor, swr</td><td>-</td></tr><tr><td>samp</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>membership</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>sampsize</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>sampsize.ratio</td><td>numeric</td><td>-</td><td></td><td>\([0, 1]\)</td></tr><tr><td>na.action</td><td>character</td><td>na.omit</td><td>na.omit, na.impute</td><td>-</td></tr><tr><td>nimpute</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>proximity</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>distance</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>forest.wt</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>xvar.wt</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>split.wt</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>forest</td><td>logical</td><td>TRUE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>var.used</td><td>character</td><td>FALSE</td><td>FALSE, all.trees</td><td>-</td></tr><tr><td>split.depth</td><td>character</td><td>FALSE</td><td>FALSE, all.trees, by.tree</td><td>-</td></tr><tr><td>seed</td><td>integer</td><td>-</td><td></td><td>\((-\infty, -1]\)</td></tr><tr><td>do.trace</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>get.tree</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>outcome</td><td>character</td><td>train</td><td>train, test</td><td>-</td></tr><tr><td>ptn.count</td><td>integer</td><td>0</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>cores</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>save.memory</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>perf.type</td><td>character</td><td>-</td><td>gmean, misclass, brier, none</td><td>-</td></tr><tr><td>case.depth</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>marginal.xvar</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr></table></div>
+<table class="table table"><tr><td>Id</td><td>Type</td><td>Default</td><td>Levels</td><td>Range</td></tr><tr><td>ntree</td><td>integer</td><td>500</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>mtry</td><td>integer</td><td>NULL</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>mtry.ratio</td><td>numeric</td><td>-</td><td></td><td>\([0, 1]\)</td></tr><tr><td>nodesize</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>nodedepth</td><td>integer</td><td>NULL</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>splitrule</td><td>character</td><td>gini</td><td>gini, auc, entropy, random, gini.unwt, gini.hvwt</td><td>-</td></tr><tr><td>nsplit</td><td>integer</td><td>NULL</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>importance</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, none, permute, random, anti</td><td>-</td></tr><tr><td>block.size</td><td>integer</td><td>-</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>bootstrap</td><td>character</td><td>by.root</td><td>by.root, by.user, none</td><td>-</td></tr><tr><td>samptype</td><td>character</td><td>swor</td><td>swor, swr</td><td>-</td></tr><tr><td>samp</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr><tr><td>membership</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>sampsize</td><td>untyped</td><td>-</td><td></td><td>-</td></tr><tr><td>sampsize.ratio</td><td>numeric</td><td>-</td><td></td><td>\([0, 1]\)</td></tr><tr><td>na.action</td><td>character</td><td>na.omit</td><td>na.omit, na.impute</td><td>-</td></tr><tr><td>nimpute</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>proximity</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>distance</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>forest.wt</td><td>character</td><td>FALSE</td><td>FALSE, TRUE, inbag, oob, all</td><td>-</td></tr><tr><td>xvar.wt</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr><tr><td>split.wt</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr><tr><td>forest</td><td>logical</td><td>TRUE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>var.used</td><td>character</td><td>FALSE</td><td>FALSE, all.trees</td><td>-</td></tr><tr><td>split.depth</td><td>character</td><td>FALSE</td><td>FALSE, all.trees, by.tree</td><td>-</td></tr><tr><td>seed</td><td>integer</td><td>NULL</td><td></td><td>\((-\infty, -1]\)</td></tr><tr><td>do.trace</td><td>numeric</td><td>FALSE</td><td></td><td>\([0, \infty)\)</td></tr><tr><td>get.tree</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr><tr><td>outcome</td><td>character</td><td>train</td><td>train</td><td>-</td></tr><tr><td>ptn.count</td><td>integer</td><td>0</td><td></td><td>\([0, 0]\)</td></tr><tr><td>cores</td><td>integer</td><td>1</td><td></td><td>\([1, \infty)\)</td></tr><tr><td>save.memory</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>perf.type</td><td>character</td><td>NULL</td><td>none, default, standard, misclass, brier, gmean, g.mean</td><td>-</td></tr><tr><td>case.depth</td><td>logical</td><td>FALSE</td><td>TRUE, FALSE</td><td>-</td></tr><tr><td>marginal.xvar</td><td>untyped</td><td>NULL</td><td></td><td>-</td></tr></table></div>
     <div class="section level2">
     <h2 id="custom-mlr-parameters">Custom mlr3 parameters<a class="anchor" aria-label="anchor" href="#custom-mlr-parameters"></a></h2>
 
@@ -89,7 +89,20 @@ hyperparameter <code>mtry.ratio</code> as <code>mtry = max(ceiling(mtry.ratio * 
 Note that <code>mtry</code> and <code>mtry.ratio</code> are mutually exclusive.</p></li>
 <li><p><code>sampsize</code>: This hyperparameter can alternatively be set via the added
 hyperparameter <code>sampsize.ratio</code> as <code>sampsize = max(ceiling(sampsize.ratio * n_obs), 1)</code>.
-Note that <code>sampsize</code> and <code>sampsize.ratio</code> are mutually exclusive.</p></li>
+Note that <code>sampsize</code> and <code>sampsize.ratio</code> are mutually exclusive.
+<code>sampsize</code> and <code>samptype</code> control root sampling with <code>bootstrap = "by.root"</code>.
+Use <code>samp</code> to supply in-bag counts with <code>bootstrap = "by.user"</code>.</p></li>
+<li><p><code>block.size</code>: When unset, <code>rfsrc()</code> uses <code>NULL</code> without variable importance and <code>10</code> with it.</p></li>
+<li><p><code>mtry</code>: When unset, upstream rounds up the square root of the number of features, or one third for regression.
+Random splitting uses one candidate feature per split.</p></li>
+<li><p><code>nsplit</code>: When unset, <code>rfsrc()</code> uses <code>10</code> for standard splitting rules and <code>1</code> for <code>splitrule = "random"</code>.</p></li>
+<li><p><code>na.action</code>: Use <code>"na.impute"</code> for missing predictors at prediction time.
+Upstream 3.10.0 can crash with <code>"na.random"</code> when the prediction data have missing values.</p></li>
+<li><p><code>importance</code> and <code>block.size</code> apply during training because prediction supplies no test outcomes.</p></li>
+<li><p><code>proximity</code>, <code>distance</code>, and <code>forest.wt</code> apply during training and are stored in the model.
+The matrices computed at prediction time are not returned.</p></li>
+<li><p><code>outcome</code> and <code>ptn.count</code> retain their defaults of <code>"train"</code> and <code>0</code> for prediction.
+Upstream requires test outcomes for <code>outcome = "test"</code>, and pruning with <code>ptn.count</code> can suppress predictions.</p></li>
 <li><p><code>cores</code>: This value is set as the option <code>rf.cores</code> during training and is
 set to 1 by default.</p></li>
 </ul></div>
@@ -117,6 +130,7 @@ ISSN 1573-0565.
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
     <p>RaphaelS1</p>
+<p>bblodfon</p>
     </div>
     <div class="section level2">
     <h2 id="super-classes">Super classes<a class="anchor" aria-label="anchor" href="#super-classes"></a></h2>
@@ -167,10 +181,8 @@ ISSN 1573-0565.
 
 <p></p><hr><a id="method-LearnerClassifRandomForestSRC-selected_features"></a><div class="section">
 <h3 id="learnerclassifrandomforestsrc-selected-features-"><code>LearnerClassifRandomForestSRC$selected_features()</code><a class="anchor" aria-label="anchor" href="#learnerclassifrandomforestsrc-selected-features-"></a></h3>
-<p>Selected features are extracted from the model slot <code>var.used</code>.</p>
-<p><strong>Note</strong>: Due to a known issue in <code>randomForestSRC</code>, enabling <code>var.used = "all.trees"</code>
-causes prediction to fail. Therefore, this setting should be used exclusively
-for feature selection purposes and not when prediction is required.</p><div class="section">
+<p>Returns the features used in at least one split, based on the model's <code>var.used</code> counts.
+Set <code>var.used = "all.trees"</code> before training to record split counts.</p><div class="section">
 <h4 id="usage-2">Usage<a class="anchor" aria-label="anchor" href="#usage-2"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LearnerClassifRandomForestSRC</span><span class="op">$</span><span class="fu">selected_features</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
@@ -182,12 +194,12 @@ for feature selection purposes and not when prediction is required.</p><div clas
 
 <p></p><hr><a id="method-LearnerClassifRandomForestSRC-oob_error"></a><div class="section">
 <h3 id="learnerclassifrandomforestsrc-oob-error-"><code>LearnerClassifRandomForestSRC$oob_error()</code><a class="anchor" aria-label="anchor" href="#learnerclassifrandomforestsrc-oob-error-"></a></h3>
-<p>OOB error extracted from the model slot <code>err.rate</code>.</p><div class="section">
+<p>Returns the final overall out-of-bag (OOB) error.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">LearnerClassifRandomForestSRC</span><span class="op">$</span><span class="fu">oob_error</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>
 </div><p></p><div class="section">
 <h4 id="returns-2">Returns<a class="anchor" aria-label="anchor" href="#returns-2"></a></h4>
-<p><code><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric()</a></code>.</p>
+<p><code>numeric(1)</code>, or <code>NA_real_</code> when OOB error is unavailable.</p>
 </div>
 
 </div>
@@ -238,10 +250,10 @@ for feature selection purposes and not when prediction is required.</p><div clas
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                          Sample size: 139</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            Frequency of class labels: M=79, R=60</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            Frequency of class labels: M=75, R=64</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                      Number of trees: 500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Forest terminal node size: 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        Average no. of terminal nodes: 16.866</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        Average no. of terminal nodes: 17.358</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> No. of variables tried at each split: 8</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               Total no. of variables: 60</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        Resampling used to grow trees: swor</span>
@@ -250,51 +262,47 @@ for feature selection purposes and not when prediction is required.</p><div clas
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               Family: class</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                       Splitting rule: gini *random*</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        Number of random split points: 10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                     Imbalanced ratio: 1.3167</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                    (OOB) Brier score: 0.13315722</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         (OOB) Normalized Brier score: 0.5326289</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                            (OOB) AUC: 0.92088608</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                       (OOB) Log-loss: 0.4232187</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                         (OOB) PR-AUC: 0.90819771</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                         (OOB) G-mean: 0.79555728</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    (OOB) Requested performance error: 0.17266187, 0.05063291, 0.33333333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                     Imbalanced ratio: 1.1719</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                    (OOB) Brier score: 0.14520247</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         (OOB) Normalized Brier score: 0.58080989</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                            (OOB) AUC: 0.90270833</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                       (OOB) Log-loss: 0.45510087</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                         (OOB) PR-AUC: 0.88783103</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                         (OOB) G-mean: 0.79843597</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    (OOB) Requested performance error: 0.18705036, 0.09333333, 0.296875</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Confusion matrix:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           predicted</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   observed  M  R class.error class.freq</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          M 75  4      0.0506         79</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          R 20 40      0.3333         60</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          M 68  7      0.0933         75</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          R 19 45      0.2969         64</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       (OOB) Misclassification rate: 0.1726619</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       (OOB) Misclassification rate: 0.1870504</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Random-classifier baselines (uniform):</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    Brier: 0.25   Normalized Brier: 1   Log-loss: 0.69314718   PR-AUC: 0.43165468</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Brier: 0.25   Normalized Brier: 1   Log-loss: 0.69314718   PR-AUC: 0.46043165</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V11           V12           V49           V36           V52 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0647801049  0.0510150720  0.0389924705  0.0307274334  0.0303243431 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V10           V48           V37           V21           V45 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0295170617  0.0286160530  0.0266726139  0.0244567075  0.0179113202 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V17            V5           V34           V28           V13 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0168471041  0.0161412462  0.0159976397  0.0159976258  0.0156559259 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V51           V15           V18           V22           V39 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0148509009  0.0145046800  0.0140919081  0.0139907039  0.0136787081 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            V9            V3           V31            V4           V23 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0135180689  0.0132129802  0.0129268278  0.0123576980  0.0122536899 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V16           V47           V20           V40           V42 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0122194919  0.0120976373  0.0107791946  0.0090475318  0.0090262341 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V32           V44           V35           V30           V43 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0090251144  0.0089921751  0.0087066161  0.0081363831  0.0081342186 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V27           V24           V26           V46           V19 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0080030917  0.0079987960  0.0076898212  0.0072665855  0.0068521195 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V38           V33            V1            V8           V29 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0068226511  0.0066997091  0.0061273877  0.0056543945  0.0055424695 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V54           V50           V58           V25           V55 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0049456593  0.0049392624  0.0046699617  0.0046389217  0.0043650922 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V41           V59           V14            V6            V2 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0037853364  0.0037746952  0.0034933182  0.0034856653  0.0033132917 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V60            V7           V53           V56           V57 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0027716397  0.0016078483  0.0010335509  0.0004357326 -0.0002919705 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V11          V9         V10         V12         V48         V47 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.070692536 0.053180722 0.033698395 0.031939878 0.031706754 0.023687243 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V45         V17         V49          V5          V6         V54 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.022199868 0.020503775 0.019191011 0.016552784 0.015686397 0.015370852 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V52          V4         V36         V26         V20         V18 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.014838050 0.014786410 0.014510080 0.014080523 0.012214419 0.012013606 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V51         V50         V39         V13         V16         V15 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.011633574 0.011081310 0.010907040 0.010905998 0.010769100 0.009731579 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V34         V53          V1         V27         V46         V25 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.009705097 0.009415244 0.009333091 0.009014159 0.008860954 0.008720091 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V55         V40         V14         V28          V7         V21 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.008415348 0.007543741 0.007151341 0.006971485 0.006702851 0.006551561 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V8         V44         V35         V23         V19         V32 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.005799339 0.005670081 0.005519114 0.005234425 0.005223955 0.004950139 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V30         V37         V31         V57         V33          V2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.004937225 0.004687760 0.004355415 0.004226374 0.004216666 0.004195523 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V42         V24         V29         V59         V60         V22 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.004065467 0.003492137 0.003052938 0.002907214 0.002771716 0.002761306 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V43         V41         V56         V58          V3         V38 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.002479635 0.002325266 0.002211018 0.002053425 0.001733963 0.001031390 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -302,7 +310,7 @@ for feature selection purposes and not when prediction is required.</p><div clas
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2028986 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1304348 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
