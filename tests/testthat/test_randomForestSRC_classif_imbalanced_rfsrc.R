@@ -30,6 +30,20 @@ test_that("importance/selected", {
   expect_identical(learner$predict(task, row_ids = test_rows)$row_ids, test_rows)
 })
 
+test_that("brf rejects custom sampling and weights", {
+  task = tsk("breast_cancer")
+  learner = lrn("classif.imbalanced_rfsrc", ntree = 5L, method = "brf", sampsize.ratio = 0.5, samptype = "swr")
+  expect_error(learner$train(task), "Unset 'sampsize.ratio', 'samptype'")
+
+  learner$param_set$set_values(sampsize.ratio = NULL, samptype = NULL)
+  task$cbind(data.table(w = runif(task$nrow)))
+  task$set_col_roles("w", roles = "weights_learner")
+  expect_error(learner$train(task), "use_weights = 'ignore'")
+
+  learner$use_weights = "ignore"
+  expect_class(learner$train(task)$model, "rfsrc")
+})
+
 test_that("convert_ratio", {
   task = tsk("sonar")
   learner = lrn("classif.imbalanced_rfsrc", ntree = 5, mtry.ratio = .5)

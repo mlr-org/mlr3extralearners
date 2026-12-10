@@ -167,8 +167,19 @@ LearnerClassifImbalancedRandomForestSRC = R6Class("LearnerClassifImbalancedRando
       pv$cores = NULL
       pv$case.wt = private$.get_weights(task) # nolint
 
-      if (identical(pv$method, "brf") && any(c("sampsize", "samptype", "case.wt") %in% names(pv))) {
-        stopf("BRF supplies its own case weights, sample size, and sampling type.")
+      if (identical(pv$method, "brf")) {
+        conflicts = intersect(c("sampsize", "sampsize.ratio", "samptype"), names(self$param_set$values))
+        if (length(conflicts)) {
+          error_config(
+            "Unset %s: method = 'brf' sets its own sample size and sampling type.",
+            str_collapse(conflicts, quote = "'")
+          )
+        }
+        if (!is.null(pv$case.wt)) {
+          error_config(
+            "Weights cannot be used with method = 'brf', which sets its own case weights. Set use_weights = 'ignore'."
+          )
+        }
       }
 
       invoke(randomForestSRC::imbalanced.rfsrc,
