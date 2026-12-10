@@ -11,7 +11,8 @@ Calls \code{CoxBoost::CoxBoost()} or \code{CoxBoost::cv.CoxBoost()} from package
 Predicts one cumulative incidence function (CIF) matrix per cause, with
 observations in rows and time points in columns.
 By default, each CIF is stored at that \strong{cause's unique training event times}.
-Set the prediction parameter \code{times} to use the same grid for all causes.
+Set the prediction parameter \code{times} to use the same grid for all observed causes.
+Causes absent from training always have a zero CIF stored only at time 0.
 }
 \section{Dictionary}{
 
@@ -190,7 +191,7 @@ Calls the internal \code{coef.CoxBoost()} function.
 Which boosting step to get the coefficients for. If no step is given
 (default), the final boosting step is used.}
       \item{\code{cause}}{(\code{integer(1)})\cr
-Integer value indicating the event of interest.}
+Integer code for a cause observed during training.}
     }
     \if{html}{\out{</div>}}
   }
