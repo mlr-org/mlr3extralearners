@@ -1,5 +1,6 @@
 # mlr3extralearners (development version)
 
+* New learner `regr.rlm` fitting robust linear regression with `MASS::rlm()`.
 * Update CoxBoost version to `1.5.3`.
 * Raise the minimum `flexsurv` version to 2.4.0.
 * Raise the minimum versions to `mlr3misc` 0.24.0 and `mlr3proba` 0.9.0 (fixes Kaplan-Meier formula issue when using it as a fallback learner in tests).
@@ -32,6 +33,7 @@
 * Update `CoxBoost` version to 1.5.2 which fixes a prediction CIF bug and enabling prediction with one observation or time point from the upstream package (and so no need to handle this on the `mlr3` side).
 * Use `mlr3cmprsk` version `0.0.6`: competing risk learners now return the CIF time grid separately, avoiding the loss of numerical precision.
 * `surv.nelson`: fixed training failing with `mlr3misc` (>= 0.24.0), whose `formulate()` no longer accepts a numeric right-hand side.
+
 
 # mlr3extralearners 1.7.0
 
