@@ -1,5 +1,6 @@
 # mlr3extralearners (development version)
 
+* New learner `regr.l0learn` fitting sparse linear regression with L0, L0L1, or L0L2 penalties with `L0Learn::L0Learn.cvfit()`, which chooses the penalty parameters by internal cross-validation (#642).
 * Update CoxBoost version to `1.5.3`.
 * Raise the minimum `flexsurv` version to 2.4.0.
 * Raise the minimum versions to `mlr3misc` 0.24.0 and `mlr3proba` 0.9.0 (fixes Kaplan-Meier formula issue when using it as a fallback learner in tests).

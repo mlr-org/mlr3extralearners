@@ -23,6 +23,7 @@ autocast
 Autoencoder
 autotest
 awinterstetter
+Aymane
 backpropagation
 Badisy
 Baisu
@@ -91,6 +92,7 @@ crossvalidation
 ctree
 ctype
 CUDA
+cvfit
 cvoffset
 Damir
 damirpolat
@@ -155,6 +157,7 @@ grrf
 gwrf
 Harutyunyan
 hastie
+hazimeh
 Hefei
 henrifnk
 Herrmann
@@ -186,6 +189,7 @@ itrace
 jaxlib
 jemus
 Jingyu
+Joestar
 jolliffe
 jsonlite
 Kalbfleisch
@@ -234,6 +238,7 @@ lockfiles
 logicals
 logit
 logplik
+logscale
 Lona
 lrns
 LSSVM
@@ -463,6 +468,7 @@ tsks
 tuningspaces
 tweedie
 twoclass
+underfitting
 univar
 Universität
 unmarshal
