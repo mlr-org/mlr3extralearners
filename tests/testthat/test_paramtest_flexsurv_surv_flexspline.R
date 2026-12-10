@@ -36,6 +36,7 @@ test_that("paramtest surv.flexspline predict", {
     "conf.int", # not needed
     "conf.level", # not needed
     "se.fit", # not needed
+    "B", # controls simulations for confidence intervals and standard errors
     "p" # not supported
   )
 
