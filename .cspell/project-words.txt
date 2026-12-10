@@ -177,6 +177,7 @@ ielbadisy
 Imad
 imbrf
 imbrfsrc
+inbag
 inplace
 integ
 integerish
@@ -322,6 +323,7 @@ nolint
 nperm
 nrounds
 nsets
+nsplit
 nthread
 nthreads
 ntime
@@ -410,7 +412,9 @@ rtdl
 rvest
 safetensors
 salauer
+samp
 sampsize
+samptype
 Schapire
 Schratz
 scikit
