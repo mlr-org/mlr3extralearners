@@ -9,7 +9,8 @@
 #' Predicts one cumulative incidence function (CIF) matrix per cause, with
 #' observations in rows and time points in columns.
 #' By default, each CIF is stored at that **cause's unique training event times**.
-#' Set the prediction parameter `times` to use the same grid for all causes.
+#' Set the prediction parameter `times` to use the same grid for all observed causes.
+#' Causes absent from training always have a zero CIF stored only at time 0.
 #'
 #' @template learner
 #' @templateVar id cmprsk.coxboost
@@ -95,23 +96,29 @@ LearnerCompRisksCoxboost = R6Class(
     #'  Which boosting step to get the coefficients for. If no step is given
     #'  (default), the final boosting step is used.
     #' @param cause (`integer(1)`)\cr
-    #'  Integer value indicating the event of interest.
+    #'  Integer code for a cause observed during training.
     #'
     #' @return (`character()`) vector of feature names.
     selected_features = function(at_step = NULL, cause = 1) {
-      if (is.null(self$model)) {
+      assert_int(at_step, lower = 0L, null.ok = TRUE)
+      assert_int(cause)
+      model = self$model
+      if (is.null(model)) {
         stopf("No model stored")
       }
 
-      causes = as.numeric(self$model$causes)
-      # check if cause is valid
+      causes = as.character(model$causes)
+      cause = as.character(cause)
       if (cause %nin% causes) {
         stopf("Invalid cause. Use one of: %s", paste(causes, collapse = ", "))
       }
 
-      coefs = coef_list = invoke(stats::coef, self$model, at.step = at_step)[[cause]]
-      coefs = coefs[coefs != 0]
-      names(coefs)
+      coefs = stats::coef(model, at.step = at_step)
+      # CoxBoost returns a named vector when only one cause was observed
+      if (is.list(coefs)) {
+        coefs = coefs[[cause]]
+      }
+      names(coefs)[coefs != 0]
     }
   ),
 
@@ -206,6 +213,7 @@ LearnerCompRisksCoxboost = R6Class(
     .predict = function(task) {
       pv = self$param_set$get_values(tags = "predict")
       use_event_times = is.null(pv$times)
+      # Predict on the requested grid or the pooled training event times
       pv$times = pv$times %||% self$model$event.times
       newdata = as.matrix(ordered_features(task, self))
 
@@ -214,23 +222,41 @@ LearnerCompRisksCoxboost = R6Class(
         self$model,
         newdata = newdata,
         type = "CIF",
-        .args = pv # here the `times` is passed on
+        .args = pv # here `times` is passed on
       )
 
-      causes = names(cif_list)
-      if (use_event_times) {
-        # cause-specific event times from train set
-        times = map(self$model$model[causes], function(model) as.numeric(model$event.times))
-        for (cause in causes) {
+      observed_causes = self$model$causes
+      # Edge case: one observed cause => CoxBoost returns a single matrix
+      # We name it with the original event code and wrap it in a list
+      if (is.matrix(cif_list)) {
+        cif_list = set_names(list(cif_list), observed_causes)
+      }
+
+      # By default, subset each CIF to its cause's training event times
+      if (use_event_times && length(observed_causes) > 1L) {
+        times = map(self$model$model[observed_causes], function(model) as.numeric(model$event.times))
+        for (cause in observed_causes) {
           columns = match(times[[cause]], pv$times)
           cif_list[[cause]] = cif_list[[cause]][, columns, drop = FALSE]
         }
       } else {
-        # user-specific times
-        times = set_names(rep(list(as.numeric(pv$times)), length(causes)), causes)
+        # Use the requested grid of times otherwise
+        times = set_names(
+          rep(list(as.numeric(pv$times)), length(observed_causes)),
+          observed_causes
+        )
       }
 
-      structure(list(cif = cif_list), times = times)
+      # Add absent causes with CIF(t=0) = 0
+      causes = as.character(task$causes)
+      absent_causes = setdiff(causes, observed_causes)
+      if (length(absent_causes)) {
+        times[absent_causes] = list(0)
+        cif_list[absent_causes] = list(matrix(0, nrow = task$nrow, ncol = 1L))
+      }
+
+      # Return the CIFs in task cause order
+      structure(list(cif = cif_list[causes]), times = times[causes])
     }
   )
 )
