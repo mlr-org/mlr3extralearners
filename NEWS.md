@@ -1,6 +1,14 @@
 # mlr3extralearners (development version)
 
 * New learner `classif.cba` fitting classification based on association rules (CBA) with `arulesCBA::CBA()`.
+* Update CoxBoost version to `1.5.3`.
+* Raise the minimum `flexsurv` version to 2.4.0.
+* Raise the minimum versions to `mlr3misc` 0.24.0 and `mlr3proba` 0.9.0 (fixes Kaplan-Meier formula issue when using it as a fallback learner in tests).
+* `cmprsk.coxboost` and `cmprsk.rfsrc` learners now return CIFs with cause-specific training event time grids by default, as enabled by `mlr3cmprsk@v0.0.9`. This significantly reduces the CIF predictions size, without losing any resolution due to the CIF constant interpolation convention in `mlr3cmprsk`. Both learners store a single zero at time 0 for each cause absent from training, regardless of the requested time grid.
+* `cmprsk.rfsrc` now returns the correct importance scores and out-of-bag errors for observed causes when some causes are absent from training.
+* `selected_features()` now uses the correct cause-specific coefficients in `cmprsk.coxboost`.
+* The `randomForestSRC` learners record split counts during training with `var.used = "all.trees"` and can predict with the same fitted forest. Their `selected_features()` methods return only features used in at least one split.
+* Updated parameter defaults, accepted values, and training and prediction options across all `randomForestSRC` learners for compatibility with CRAN version 3.10.0. The learners now return `NA` when out-of-bag error is unavailable. The parameters `importance`, `block.size`, `var.used`, `split.depth`, `proximity`, `distance`, and `forest.wt` now apply only during training.
 
 # mlr3extralearners 1.8.0
 
@@ -23,8 +31,7 @@
 * New learner `regr.gpboost` combining tree-boosting with Gaussian process and grouped random effects models with `gpboost::gpb.train()` (#357, #585).
 * New learner `regr.xbart` fitting accelerated Bayesian additive regression trees with `XBART::XBART()` from the GitHub package 'XBART' (#587).
 * Update `CoxBoost` version to 1.5.2 which fixes a prediction CIF bug and enabling prediction with one observation or time point from the upstream package (and so no need to handle this on the `mlr3` side).
-* Use `mlr3cmprsk` version `0.0.6`.
-* `cmprsk.coxboost` and `cmprsk.rfsrc` now return the time points of the predicted cumulative incidence functions per cause, as required by `mlr3cmprsk` (>= 0.0.9). `cmprsk.coxboost` stores each cause's CIF at that cause's unique training event times unless the `times` parameter is set.
+* Use `mlr3cmprsk` version `0.0.6`: competing risk learners now return the CIF time grid separately, avoiding the loss of numerical precision.
 * `surv.nelson`: fixed training failing with `mlr3misc` (>= 0.24.0), whose `formulate()` no longer accepts a numeric right-hand side.
 
 # mlr3extralearners 1.7.0
