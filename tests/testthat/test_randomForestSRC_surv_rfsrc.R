@@ -2,10 +2,8 @@ skip_if_not_installed("randomForestSRC")
 
 test_that("autotest", {
   withr::local_seed(1)
-  learner = lrn("surv.rfsrc", ntree = 20, importance = "random", na.action = "na.impute")
+  learner = lrn("surv.rfsrc", ntree = 20, importance = "random", na.action = "na.impute", var.used = "all.trees")
   expect_learner(learner)
-  # remove property as prediction doesn't work due to rsfrc bug
-  learner$properties = setdiff(learner$properties, "selected_features")
 
   result = run_autotest(learner, check_replicable = FALSE, N = 100)
   expect_true(result, info = result$error)
@@ -20,10 +18,14 @@ test_that("importance/selected", {
   expect_error(learner$selected_features(), "Set parameter 'var.used'")
 
   learner$param_set$values = list(
-    var.used = "all.trees", importance = "random"
+    var.used = "all.trees", importance = "random", ntree = 1L, nodedepth = 1L
   )
-  learner$train(task)
-  expect_character(learner$selected_features())
+  test_rows = head(task$row_ids, 5L)
+  learner$train(task, row_ids = setdiff(task$row_ids, test_rows))
+  split_counts = learner$model$var.used
+  expect_true(any(split_counts == 0L))
+  expect_equal(sum(split_counts > 0L), 1L)
+  expect_identical(learner$selected_features(), names(split_counts)[split_counts > 0L])
   expect_numeric(learner$importance(), names = "named")
-  expect_error(learner$predict(task), "Prediction is not supported")
+  expect_identical(learner$predict(task, row_ids = test_rows)$row_ids, test_rows)
 })
