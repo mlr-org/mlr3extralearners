@@ -70,28 +70,6 @@ convert_ratio = function(pv, target, ratio, n) {
 
 # Shared helpers for randomForestSRC learners
 
-# Remove hybrid proximity and distance settings from the training arguments.
-# Hybrid matrices compare prediction rows with training rows.
-rfsrc_train_args = function(pv) {
-  for (id in c("proximity", "distance")) {
-    if (identical(pv[[id]], "hybrid")) {
-      pv[[id]] = NULL
-    }
-  }
-  pv
-}
-
-# Remove in-bag and out-of-bag matrix settings from the arguments for new-data prediction.
-# The wrappers always supply new data to predict(), which does not accept these modes.
-rfsrc_predict_args = function(pv) {
-  for (id in c("proximity", "distance", "forest.wt")) {
-    if (isTRUE(pv[[id]] %in% c("inbag", "oob"))) {
-      pv[[id]] = NULL
-    }
-  }
-  pv
-}
-
 # Return the names of features used in at least one split, based on the fitted forest's
 # split counts recorded by var.used = "all.trees".
 rfsrc_selected_features = function(model) {

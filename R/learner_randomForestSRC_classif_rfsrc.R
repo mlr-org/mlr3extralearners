@@ -25,9 +25,9 @@
 #' - `nsplit`: When unset, `rfsrc()` uses `10` for standard splitting rules and `1` for `splitrule = "random"`.
 #' - `na.action`: Use `"na.impute"` for missing predictors at prediction time.
 #'  Upstream 3.10.0 can crash with `"na.random"` when the prediction data have missing values.
-#' - `proximity` and `distance`: `"hybrid"` applies only at prediction time.
-#'  For both parameters and `forest.wt`, the `"inbag"` and `"oob"` options apply only during training.
 #' - `importance` and `block.size` apply during training because prediction supplies no test outcomes.
+#' - `proximity`, `distance`, and `forest.wt` apply during training and are stored in the model.
+#'  The matrices computed at prediction time are not returned.
 #' - `outcome` and `ptn.count` retain their defaults of `"train"` and `0` for prediction.
 #'  Upstream requires test outcomes for `outcome = "test"`, and pruning with `ptn.count` can suppress predictions.
 #' - `cores`: This value is set as the option `rf.cores` during training and is
@@ -78,19 +78,19 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
         nimpute = p_int(default = 1L, lower = 1L, tags = "train"),
         proximity = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "TRUE", "inbag", "oob", "all", "hybrid"),
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")),
+          tags = "train"),
         distance = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "TRUE", "inbag", "oob", "all", "hybrid"),
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")),
+          tags = "train"),
         forest.wt = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")),
+          tags = "train"),
         xvar.wt = p_uty(default = NULL, tags = "train"),
         split.wt = p_uty(default = NULL, tags = "train"),
         forest = p_lgl(default = TRUE, tags = "train"),
@@ -165,7 +165,7 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
 
   private = list(
     .train = function(task) {
-      pv = rfsrc_train_args(self$param_set$get_values(tags = "train"))
+      pv = self$param_set$get_values(tags = "train")
       pv = convert_ratio(pv, "mtry", "mtry.ratio", length(task$feature_names))
       pv = convert_ratio(pv, "sampsize", "sampsize.ratio", task$nrow)
       cores = pv$cores %??% 1L
@@ -179,7 +179,7 @@ LearnerClassifRandomForestSRC = R6Class("LearnerClassifRandomForestSRC",
 
     .predict = function(task) {
       newdata = data.table::setDF(ordered_features(task, self))
-      pv = rfsrc_predict_args(self$param_set$get_values(tags = "predict"))
+      pv = self$param_set$get_values(tags = "predict")
 
       cores = pv$cores %??% 1L
       pv$cores = NULL

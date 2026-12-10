@@ -48,8 +48,8 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
    nimpute \tab integer \tab 1 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    ntime \tab integer \tab 150 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
    cause \tab untyped \tab - \tab  \tab - \cr
-   proximity \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all, hybrid \tab - \cr
-   distance \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all, hybrid \tab - \cr
+   proximity \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
+   distance \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
    forest.wt \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
    xvar.wt \tab untyped \tab NULL \tab  \tab - \cr
    split.wt \tab untyped \tab NULL \tab  \tab - \cr
@@ -101,9 +101,9 @@ Random splitting uses one candidate feature per split.
 \item \code{nsplit}: When unset, \code{rfsrc()} uses \code{10} for standard splitting rules and \code{1} for \code{splitrule = "random"}.
 \item \code{na.action}: Use \code{"na.impute"} for missing predictors at prediction time.
 Upstream 3.10.0 can crash with \code{"na.random"} when the prediction data have missing values.
-\item \code{proximity} and \code{distance}: \code{"hybrid"} applies only at prediction time.
-For both parameters and \code{forest.wt}, the \code{"inbag"} and \code{"oob"} options apply only during training.
 \item \code{importance} and \code{block.size} apply during training because prediction supplies no test outcomes.
+\item \code{proximity}, \code{distance}, and \code{forest.wt} apply during training and are stored in the model.
+The matrices computed at prediction time are not returned.
 \item \code{outcome} and \code{ptn.count} retain their defaults of \code{"train"} and \code{0} for prediction.
 Upstream requires test outcomes for \code{outcome = "test"}, and pruning with \code{ptn.count} can suppress predictions.
 \item \code{cores}: This value is set as the option \code{rf.cores} during training and is

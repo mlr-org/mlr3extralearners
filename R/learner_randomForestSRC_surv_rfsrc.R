@@ -77,21 +77,21 @@ LearnerSurvRandomForestSRC = R6Class(
         ntime = p_int(lower = 0L, default = 150L, init = 0L, special_vals = list(NULL), tags = "train"),
         proximity = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "TRUE", "inbag", "oob", "all", "hybrid"),
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")
+          tags = "train"
         ), #nolint
         distance = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "TRUE", "inbag", "oob", "all", "hybrid"),
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")
+          tags = "train"
         ), #nolint
         forest.wt = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")
+          tags = "train"
         ), #nolint
         xvar.wt = p_uty(default = NULL, tags = "train"),
         split.wt = p_uty(default = NULL, tags = "train"),
@@ -163,7 +163,7 @@ LearnerSurvRandomForestSRC = R6Class(
 
   private = list(
     .train = function(task) {
-      pv = rfsrc_train_args(self$param_set$get_values(tags = "train"))
+      pv = self$param_set$get_values(tags = "train")
       pv = convert_ratio(pv, "mtry", "mtry.ratio", length(task$feature_names))
       pv = convert_ratio(pv, "sampsize", "sampsize.ratio", task$nrow)
       cores = pv$cores %??% 1L
@@ -181,7 +181,7 @@ LearnerSurvRandomForestSRC = R6Class(
 
     .predict = function(task) {
       newdata = ordered_features(task, self)
-      pv = rfsrc_predict_args(self$param_set$get_values(tags = "predict"))
+      pv = self$param_set$get_values(tags = "predict")
 
       # default estimator is nelson, hence nelson selected if NULL
       estimator = pv$estimator %??% "nelson"

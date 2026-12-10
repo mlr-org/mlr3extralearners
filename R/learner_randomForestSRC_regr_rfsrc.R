@@ -57,19 +57,19 @@ LearnerRegrRandomForestSRC = R6Class("LearnerRegrRandomForestSRC",
         nimpute = p_int(default = 1L, lower = 1L, tags = "train"),
         proximity = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "TRUE", "inbag", "oob", "all", "hybrid"),
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")),
+          tags = "train"),
         distance = p_fct(
           default = "FALSE",
-          levels = c("FALSE", "TRUE", "inbag", "oob", "all", "hybrid"),
+          levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")),
+          tags = "train"),
         forest.wt = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
           special_vals = list(FALSE, TRUE),
-          tags = c("train", "predict")),
+          tags = "train"),
         xvar.wt = p_uty(default = NULL, tags = "train"),
         split.wt = p_uty(default = NULL, tags = "train"),
         forest = p_lgl(default = TRUE, tags = "train"),
@@ -139,7 +139,7 @@ LearnerRegrRandomForestSRC = R6Class("LearnerRegrRandomForestSRC",
 
   private = list(
     .train = function(task) {
-      pv = rfsrc_train_args(self$param_set$get_values(tags = "train"))
+      pv = self$param_set$get_values(tags = "train")
       pv = convert_ratio(pv, "mtry", "mtry.ratio", length(task$feature_names))
       pv = convert_ratio(pv, "sampsize", "sampsize.ratio", task$nrow)
       cores = pv$cores %??% 1L
@@ -153,7 +153,7 @@ LearnerRegrRandomForestSRC = R6Class("LearnerRegrRandomForestSRC",
 
     .predict = function(task) {
       newdata = ordered_features(task, self)
-      pv = rfsrc_predict_args(self$param_set$get_values(tags = "predict"))
+      pv = self$param_set$get_values(tags = "predict")
 
       cores = pv$cores %??% 1L
       pv$cores = NULL

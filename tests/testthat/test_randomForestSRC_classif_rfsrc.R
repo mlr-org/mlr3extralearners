@@ -27,19 +27,19 @@ test_that("importance/selected", {
   expect_identical(learner$predict(task, row_ids = test_rows)$row_ids, test_rows)
 })
 
-test_that("randomForestSRC passes phase-specific options only where supported", {
+test_that("proximity and distance matrices are computed during training only", {
   withr::local_seed(42L)
   data = iris
   data[1L, 1L] = NA_real_
   task = as_task_classif(data, target = "Species")
   test_rows = task$row_ids[1:5]
   learner = lrn(
-    "classif.rfsrc", ntree = 8L, na.action = "na.impute", proximity = "inbag", distance = "hybrid"
+    "classif.rfsrc", ntree = 8L, na.action = "na.impute", proximity = "inbag", distance = "all"
   )
   learner$train(task, row_ids = setdiff(task$row_ids, test_rows))
 
   expect_false(is.null(learner$model$proximity))
-  expect_null(learner$model$distance)
+  expect_false(is.null(learner$model$distance))
   prediction = learner$predict(task, row_ids = test_rows)
   expect_identical(prediction$row_ids, test_rows)
   expect_false(anyNA(prediction$response))
