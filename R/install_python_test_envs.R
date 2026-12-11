@@ -24,7 +24,9 @@ python_requirements = list(
     python = "3.12",
     packages = c(
       "torch==2.13.0",
-      "tabpfn==8.1.0"
+      "tabpfn==8.1.0",
+      # tabpfn imports sklearn.utils._dataframe.is_pandas_df, which was removed in scikit-learn 1.10.0
+      "scikit-learn==1.9.0"
     )
   ),
   tabfm = list(
