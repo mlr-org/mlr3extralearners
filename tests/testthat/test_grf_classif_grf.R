@@ -1,7 +1,7 @@
 skip_if_not_installed("grf")
 
 test_that("autotest", {
-  learner = lrn("classif.grf", num.trees = 50L)
+  learner = lrn("classif.grf", num.trees = 50L, seed = 42L)
   expect_learner(learner)
   result = run_autotest(learner)
   expect_true(result, info = result$error)
