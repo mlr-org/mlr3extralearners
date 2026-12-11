@@ -1,9 +1,6 @@
 # mlr3extralearners (development version)
 
-<<<<<<< HEAD
 * New learner `classif.grf` fitting generalized random forests for classification with `grf::probability_forest()`, complementing `regr.grf` (#635).
-=======
->>>>>>> 7bdf8afc6800125af814b8077da52349ca40684a
 * Update CoxBoost version to `1.5.3`.
 * Raise the minimum `flexsurv` version to 2.4.0.
 * Raise the minimum versions to `mlr3misc` 0.24.0 and `mlr3proba` 0.9.0 (fixes Kaplan-Meier formula issue when using it as a fallback learner in tests).
