@@ -12,13 +12,19 @@
 #' @section Regularization:
 #' The complexity of the rule list is controlled by the following hyperparameters:
 #' - `supp`: minimum support of a rule.
-#'   Larger values keep fewer, more general rules (simpler model).
+#'   Larger values keep fewer, more general rules, and tend to underfit.
+#'   Smaller values keep more specific rules, tend to overfit, and make training slower.
+#'   Values between 0.01 and 0.3 are worth exploring, on a log scale.
 #' - `conf`: minimum confidence of a rule.
-#'   Larger values keep fewer, more accurate rules,
-#'   but more observations fall back to the default class.
+#'   Larger values keep fewer rules, so more observations fall back to the default class, and tend to underfit.
+#'   Smaller values keep less reliable rules.
+#'   Values between 0.5 and 0.95 are worth exploring.
 #' - `maxlen`: maximum number of items in a rule (including the class).
-#'   Smaller values give shorter, more general rules.
+#'   Smaller values give shorter, more general rules, and tend to underfit.
+#'   Larger values give longer, more specific rules, and tend to overfit.
+#'   Values from 2 to 6 are a good search space.
 #' - `pruning`: pruning strategy (`"M1"` or `"M2"`) used to remove redundant rules from the rule list.
+#'   It is categorical, so it has no bounds.
 #'
 #' `supp` has the largest effect, because it limits which rules can be mined at all.
 #' It can be tuned, for example with [mlr3tuning::auto_tuner()], see the example below.
