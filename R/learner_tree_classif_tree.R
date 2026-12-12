@@ -9,7 +9,7 @@
 #' `mindev` is an argument of [tree::tree.control()] that controls when the tree
 #' stops splitting its nodes. When we increase its value, the tree becomes smaller
 #' and can become too simple. But when it is too low, the tree is too big, which
-#' results in overfitting. We choose the best value with an `auto_tuner`.
+#' results in overfitting. We recommend choosing the best value between LOWER and UPPER with an `auto_tuner`.
 #' @templateVar id classif.tree
 #' @template learner
 #'
