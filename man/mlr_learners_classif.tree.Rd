@@ -12,7 +12,7 @@ Classification tree. Calls \code{\link[tree:tree]{tree::tree()}} from \CRANpkg{t
 \code{mindev} is an argument of \code{\link[tree:tree.control]{tree::tree.control()}} that controls when the tree
 stops splitting its nodes. When we increase its value, the tree becomes smaller
 and can become too simple. But when it is too low, the tree is too big, which
-results in overfitting. We choose the best value with an \code{auto_tuner}.
+results in overfitting. We recommend choosing the best value between 1e-4 and 0.1 with an \code{auto_tuner}, on a log scale.
 }
 
 \section{Dictionary}{
