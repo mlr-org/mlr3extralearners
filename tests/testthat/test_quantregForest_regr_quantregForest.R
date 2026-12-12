@@ -1,5 +1,12 @@
 skip_if_not_installed("quantregForest")
 
+test_that("autotest", {
+  learner = lrn("regr.quantregForest")
+  expect_learner(learner)
+  result = run_autotest(learner)
+  expect_true(result, info = result$error)
+})
+
 testthat::test_that("the learner trains and returns the expected mean predictions", {
   # Arrange: use separate observations for training and prediction
   task <- mlr3::tsk("mtcars")

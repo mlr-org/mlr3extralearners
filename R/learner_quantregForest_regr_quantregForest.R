@@ -9,13 +9,18 @@
 #' @template learner
 #' @template seealso_learner
 #'
-#' @section Regularization:
-#' Larger \code{nodesize} values produce smaller trees and can cause underfitting.
-#' The default is 5.
-#' \code{mtry} controls the number of candidate features at each split.
-#' Its default is \code{max(floor(p / 3), 1)} for \code{p} features.
-#' \code{ntree} controls the number of trees (default: 500),
-#' mainly affecting prediction stability rather than individual tree complexity.
+#' @section Parameters:
+#' The learner exposes three hyperparameters that control regularization and prediction stability:
+#' \itemize{
+#'   \item \code{nodesize} (default: 5) controls the minimum size of terminal nodes.
+#'   Larger values produce smaller trees, increasing regularization and potentially causing underfitting.
+#'   \item \code{mtry} controls the number of candidate features at each split.
+#'   It affects tree strength and correlation between trees, providing another way to control regularization.
+#'   Its default is \code{max(floor(p / 3), 1)} for \code{p} features.
+#'   \item \code{ntree} (default: 500) controls the number of trees.
+#'   Increasing it mainly improves prediction stability at a higher computational cost;
+#'   it does not directly regularize individual tree complexity.
+#' }
 #'
 #' @examples
 #' \dontrun{
