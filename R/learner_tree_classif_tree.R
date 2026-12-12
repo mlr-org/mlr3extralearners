@@ -5,11 +5,11 @@
 #' @description
 #' Classification tree. Calls [tree::tree()] from \CRANpkg{tree}.
 #'
-#' @section Regularization:
+#' @section Initial parameter values:
 #' `mindev` is an argument of [tree::tree.control()] that controls when the tree
 #' stops splitting its nodes. When we increase its value, the tree becomes smaller
 #' and can become too simple. But when it is too low, the tree is too big, which
-#' results in overfitting. We recommend choosing the best value between 1e-4 and 0.1 with an `auto_tuner`, on a log scale.
+#' results in overfitting. We recommend choosing the best value between 1e-4 and 1 with an `auto_tuner`, on a log scale.
 #' @templateVar id classif.tree
 #' @template learner
 #'
