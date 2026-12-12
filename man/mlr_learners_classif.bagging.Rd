@@ -7,7 +7,11 @@
 \description{
 Bootstrap aggregating (bagging) of classification trees.
 Calls \code{ipred::bagging()} from \CRANpkg{ipred} using decision trees
-(\pkg{rpart}) as base learners.
+(\pkg{rpart}) as base learners
+Regularization is controlled via the rpart control parameters:
+\code{cp} (complexity parameter), \code{minsplit} (minimum observations to split),
+and \code{maxdepth} (maximum tree depth). Increasing \code{cp} or \code{minsplit},
+or decreasing \code{maxdepth}, produces simpler trees and stronger regularization.
 }
 \section{Dictionary}{
 
@@ -35,6 +39,26 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:mlr_sugar]{
    minsplit \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    cp \tab numeric \tab - \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
    maxdepth \tab integer \tab - \tab  \tab \eqn{[1, 30]}{[1, 30]} \cr
+}
+}
+
+\section{Regularization}{
+
+Regularization is controlled through the \pkg{rpart} tree control parameters
+passed to \code{\link[rpart:rpart.control]{rpart::rpart.control()}}:
+\describe{
+\item{maxdepth}{Maximum tree depth : Lower values produce simpler trees
+(stronger regularization). Must be between 1 and 30 (hard limit in
+\pkg{rpart} due to 32-bit node indexing). Typical search space: 1 to 30
+on a linear scale. Small values underfit, large values (default 30) let
+trees grow fully}
+\item{minsplit}{Minimum number of observations in a node to attempt a
+split. Higher values produce simpler trees. Typical search space: 1 to 40
+on a linear scale. Large values underfit}
+\item{cp}{Complexity parameter. A split is attempted only if it improves
+the overall fit by at least \code{cp}. Higher values produce simpler
+trees. Typical search space: 0.001 to 0.1 on a log scale. Large values
+underfit}
 }
 }
 
@@ -109,7 +133,7 @@ Ahmed Qais
 \if{html}{\out{<a id="method-LearnerClassifBagging-new"></a>}}
 \if{latex}{\out{\hypertarget{method-LearnerClassifBagging-new}{}}}
 \subsection{Method \code{new()}}{
-Creates a new instance of this \link[R6:R6Class]{R6} class.
+Creates a new instance of this \link[R6:R6Class]{R6} class
 \subsection{Usage}{
 \if{html}{\out{<div class="r">}}\preformatted{LearnerClassifBagging$new()}\if{html}{\out{</div>}}
 }
