@@ -12,10 +12,14 @@
 #' @inheritSection mlr_learners_classif.rfsrc Custom mlr3 parameters
 #'
 #' @section Initial parameter values:
-#' - `ntime`: Number of time points to coerce the observed event times for use
-#' in the estimated cumulative incidence functions during prediction.
-#' We changed the default value of `150` to `0`, meaning we now use all the
-#' **unique event times from the train set** across all competing causes.
+#' - `ntime`: Initialized to `0` (`randomForestSRC` defaults to `150`).
+#'   The forest predicts on the full grid of unique training event times pooled across causes
+#'   when `ntime` is `0`, `NULL`, or at least the number of points in that grid.
+#'   In these cases, the learner stores each observed cause's cumulative incidence function (CIF)
+#'   at that **cause's unique training event times**.
+#'   A positive `ntime` below that count gives all observed causes the same reduced grid
+#'   selected by `randomForestSRC`.
+#'   Causes absent from training always have a zero CIF stored only at time 0.
 #'
 #' @references
 #' `r format_bib("ishwaran2014rsf")`
@@ -32,61 +36,74 @@ LearnerCompRisksRandomForestSRC = R6Class(
     initialize = function() {
       param_set = ps(
         ntree = p_int(default = 500L, lower = 1L, tags = "train"),
-        mtry = p_int(lower = 1L, tags = "train"),
+        mtry = p_int(lower = 1L, default = NULL, special_vals = list(NULL), tags = "train"),
         mtry.ratio = p_dbl(lower = 0, upper = 1, tags = "train"),
         nodesize = p_int(default = 15L, lower = 1L, tags = "train"),
-        nodedepth = p_int(lower = 1L, tags = "train"),
-        splitrule = p_fct(levels = c("logrankCR", "logrank"), default = "logrankCR", tags = "train"),
-        nsplit = p_int(lower = 0, default = 10, tags = "train"),
+        nodedepth = p_int(lower = 1L, default = NULL, special_vals = list(NULL), tags = "train"),
+        splitrule = p_fct(levels = c("logrankCR", "logrank", "random"), default = "logrankCR", tags = "train"),
+        nsplit = p_int(lower = 0L, default = NULL, special_vals = list(NULL), tags = "train"),
         importance = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "none", "anti", "permute", "random"),
-          tags = c("train", "predict")
+          special_vals = list(FALSE, TRUE),
+          tags = "train"
         ),
-        block.size = p_int(default = 10L, lower = 1L, tags = c("train", "predict")),
-        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.node", "none", "by.user"), tags = "train"), #nolint
+        block.size = p_int(lower = 1L, special_vals = list(NULL, FALSE, TRUE), tags = "train"),
+        bootstrap = p_fct(default = "by.root", levels = c("by.root", "by.user", "none"), tags = "train"),
         samptype = p_fct(default = "swor", levels = c("swor", "swr"), tags = "train"),
-        samp = p_uty(tags = "train"),
+        samp = p_uty(default = NULL, tags = "train"),
         membership = p_lgl(default = FALSE, tags = c("train", "predict")),
         sampsize = p_uty(tags = "train"),
         sampsize.ratio = p_dbl(0, 1, tags = "train"),
         na.action = p_fct(default = "na.omit", levels = c("na.omit", "na.impute"), tags = c("train", "predict")),
-        nimpute = p_int(lower = 1L, default = 1L, special_vals = list(NULL), tags = "train"),
+        nimpute = p_int(lower = 1L, default = 1L, tags = "train"),
         ntime = p_int(lower = 0L, default = 150L, init = 0L, special_vals = list(NULL), tags = "train"),
         cause = p_uty(tags = "train"),
         proximity = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
-          tags = c("train", "predict")
+          special_vals = list(FALSE, TRUE),
+          tags = "train"
         ),
         distance = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
-          tags = c("train", "predict")
+          special_vals = list(FALSE, TRUE),
+          tags = "train"
         ),
         forest.wt = p_fct(
           default = "FALSE",
           levels = c("FALSE", "TRUE", "inbag", "oob", "all"),
-          tags = c("train", "predict")
+          special_vals = list(FALSE, TRUE),
+          tags = "train"
         ),
-        xvar.wt = p_uty(tags = "train"),
-        split.wt = p_uty(tags = "train"),
+        xvar.wt = p_uty(default = NULL, tags = "train"),
+        split.wt = p_uty(default = NULL, tags = "train"),
         forest = p_lgl(default = TRUE, tags = "train"),
-        var.used = p_fct(default = "FALSE", levels = c("FALSE", "all.trees"), tags = c("train", "predict")), #nolint
+        var.used = p_fct(
+          default = "FALSE",
+          levels = c("FALSE", "all.trees"),
+          special_vals = list(FALSE),
+          tags = "train"
+        ),
         split.depth = p_fct(
           default = "FALSE",
           levels = c("FALSE", "all.trees", "by.tree"),
-          tags = c("train", "predict")
+          special_vals = list(FALSE), tags = "train"
         ),
-        seed = p_int(upper = -1L, tags = c("train", "predict")),
-        do.trace = p_lgl(default = FALSE, tags = c("train", "predict")),
-        get.tree = p_uty(tags = "predict"),
-        outcome = p_fct(default = "train", levels = c("train", "test"), tags = "predict"),
-        ptn.count = p_int(default = 0L, lower = 0L, tags = "predict"),
-        cores = p_int(default = 1L, lower = 1L, init = 1, tags = c("train", "predict", "threads")),
+        seed = p_int(upper = -1L, default = NULL, special_vals = list(NULL), tags = c("train", "predict")),
+        do.trace = p_dbl(
+          lower = 0, default = FALSE, special_vals = list(FALSE, TRUE), tags = c("train", "predict")
+        ),
+        get.tree = p_uty(default = NULL, tags = "predict"),
+        outcome = p_fct(default = "train", levels = "train", tags = "predict"),
+        ptn.count = p_int(default = 0L, lower = 0L, upper = 0L, tags = "predict"),
+        cores = p_int(default = 1L, lower = 1L, tags = c("train", "predict", "threads")),
         save.memory = p_lgl(default = FALSE, tags = "train"),
         use.uno = p_lgl(default = TRUE, tags = "train"),
-        perf.type = p_fct(levels = "none", tags = "train"),
+        perf.type = p_fct(
+          default = NULL, levels = c("none", "default", "standard"), special_vals = list(NULL), tags = "train"
+        ),
         case.depth = p_lgl(default = FALSE, tags = c("train", "predict")),
         marginal.xvar = p_uty(default = NULL, tags = "predict")
       )
@@ -104,69 +121,78 @@ LearnerCompRisksRandomForestSRC = R6Class(
     },
 
     #' @description
-    #' The importance scores are extracted from the model slot `importance` and
-    #' are cause-specific.
-    #' @param cause Integer value indicating the event of interest
+    #' Extracts cause-specific importance scores from the model's `importance` slot.
+    #' If only one cause was observed, returns the importance scores from the fitted survival forest.
+    #' @param cause Integer value indicating an observed event type.
     #' @return Named `numeric()`.
     importance = function(cause = 1) {
-      if (is.null(self$model$importance) && !is.null(self$model)) {
-        stopf("Set 'importance' to one of: {'TRUE', 'permute', 'random', 'anti'}.")
-      }
-
-      causes = sort(self$model$event.info$event.type)
-      if (cause %nin% causes) {
-        stopf("Invalid cause. Use one of: %s", paste(causes, collapse = ", "))
-      }
-
-      sort(self$model$importance[, cause], decreasing = TRUE)
-    },
-
-    #' @description
-    #' Selected features are extracted from the model slot `var.used`.
-    #'
-    #' **Note**: Due to a known issue in `randomForestSRC`, enabling `var.used = "all.trees"`
-    #' causes prediction to fail. Therefore, this setting should be used exclusively
-    #' for feature selection purposes and not when prediction is required.
-    #' @return `character()`.
-    selected_features = function() {
-      if (is.null(self$model)) {
+      assert_int(cause)
+      model = self$model
+      if (is.null(model)) {
         stopf("No model stored")
       }
 
-      if (is.null(self$model$var.used)) {
-        stopf("Set parameter 'var.used' to 'all.trees'.")
+      scores = model$importance
+      if (is.null(scores)) {
+        stopf("Set 'importance' to one of: {'TRUE', 'permute', 'random', 'anti'}.")
       }
 
-      names(self$model$var.used)
+      causes = sort(model$event.info$event.type)
+      cause_index = match(cause, causes)
+      if (is.na(cause_index)) {
+        stopf("Invalid cause. Use one of: %s", paste(causes, collapse = ", "))
+      }
+
+      if (is.matrix(scores)) {
+        scores = scores[, cause_index]
+      }
+      sort(scores, decreasing = TRUE)
     },
 
     #' @description
-    #' Extracts the out-of-bag (OOB) cumulative incidence function (CIF) error
-    #' from the model's `err.rate` slot.
+    #' Returns the features used in at least one split, based on the model's `var.used` counts.
+    #' Set `var.used = "all.trees"` before training to record these counts.
+    #' @return `character()`.
+    selected_features = function() {
+      rfsrc_selected_features(self$model)
+    },
+
+    #' @description
+    #' Extracts the out-of-bag (OOB) error from the model's `err.rate` slot.
     #'
     #' If `cause = "mean"` (default), the function returns a weighted average
     #' of the cause-specific OOB errors, where the weights correspond to the
     #' observed proportion of events for each cause in the training data.
+    #' If only one cause was observed, the function returns the fitted survival forest's OOB error.
     #'
-    #' @param cause Integer (event type) or `"mean"` (default). Use a specific
+    #' @param cause Integer (observed event type) or `"mean"` (default). Use a specific
     #' event type to retrieve its OOB error, or `"mean"` to compute the weighted
     #' average across causes.
-    #' @return `numeric()`.
+    #' @return `numeric(1)`, or `NA_real_` when OOB error is unavailable.
     oob_error = function(cause = "mean") {
-      causes = sort(self$model$event.info$event.type)
+      assert(check_int(cause), check_choice(cause, "mean"), .var.name = "cause")
+      model = self$model
+      if (is.null(model)) {
+        stopf("No model stored")
+      }
 
-      if ((cause != "mean") && (cause %nin% causes)) {
+      causes = sort(model$event.info$event.type)
+      cause_index = match(cause, causes)
+      if (cause != "mean" && is.na(cause_index)) {
         stopf("Invalid cause. Use one of: %s, or 'mean'", paste(causes, collapse = ", "))
       }
 
-      oob_errors = self$model$err.rate[self$model$ntree, ]
+      oob_errors = rfsrc_final_oob_errors(model)
+      if (length(oob_errors) == 1L) {
+        return(oob_errors)
+      }
 
       if (cause == "mean") {
-        event = self$model$event.info$event # only event > 0 are included here
-        w = prop.table(table(event)) # observed proportions per cause
+        event = model$event.info$event # only event > 0 are included here
+        w = prop.table(table(event))
         sum(w * oob_errors)
       } else {
-        oob_errors[cause]
+        oob_errors[cause_index]
       }
     }
   ),
@@ -177,7 +203,7 @@ LearnerCompRisksRandomForestSRC = R6Class(
       pv = convert_ratio(pv, "mtry", "mtry.ratio", length(task$feature_names))
       pv = convert_ratio(pv, "sampsize", "sampsize.ratio", task$nrow)
 
-      cores = pv$cores # additionally implemented by author
+      cores = pv$cores %??% 1L
       pv$cores = NULL
       pv$case.wt = private$.get_weights(task)
 
@@ -194,13 +220,7 @@ LearnerCompRisksRandomForestSRC = R6Class(
       newdata = ordered_features(task, self)
       pv = self$param_set$get_values(tags = "predict")
 
-      if (!is.null(pv$var.used) && pv$var.used == "all.trees") {
-        mlr3misc::error_learner_predict(
-          "Prediction is not supported when var.used = 'all.trees'. Use this setting only when extracting selected features."
-        )
-      }
-
-      cores = pv$cores # additionally implemented by author
+      cores = pv$cores %??% 1L
       pv$cores = NULL
 
       prediction = invoke(
@@ -211,22 +231,53 @@ LearnerCompRisksRandomForestSRC = R6Class(
         .opts = list(rf.cores = cores)
       )
 
-      # Extract CIF array: [n_obs x times x causes]
-      cif_array = prediction$cif
-      n_causes = dim(cif_array)[3L]
-      causes = as.character(seq_len(n_causes))
+      event_info = self$model$event.info
+      # randomForestSRC orders CIF array slices by increasing event code
+      observed_causes = as.character(sort(event_info$event.type))
+      time_interest = as.numeric(prediction$time.interest)
 
-      # Split CIF array into list of matrices per cause
-      cif_list = set_names(map(seq_len(n_causes), function(cause) {
-        mat = cif_array[, , cause]
-        # Ensure that the matrix has the correct dimensions even if there's only one observation
-        if (is.null(dim(mat))) matrix(mat, nrow = nrow(newdata)) else mat
-      }), causes)
+      # Check if the grid is equal to all training event times (across causes)
+      all_event_times = event_info$time[event_info$cens > 0L]
+      use_event_times = setequal(time_interest, all_event_times)
 
-      # all causes share the same time points
-      times = set_names(rep(list(as.numeric(prediction$time.interest)), n_causes), causes)
+      cif_list = list()
+      times = list()
+      for (i in seq_along(observed_causes)) {
+        cause = observed_causes[i]
 
-      structure(list(cif = cif_list), times = times)
+        columns = if (use_event_times) {
+          # Get the cause-specific event times
+          event_times = sort(unique(event_info$time[event_info$cens == cause]))
+          match(event_times, time_interest)
+        } else {
+          # Use the provided time grid
+          seq_along(time_interest)
+        }
+
+        times[[cause]] = time_interest[columns]
+        cif_list[[cause]] = if (length(observed_causes) == 1L) {
+          # Edge case: only one observed cause, randomForestSRC fits a survival forest
+          # CIF(t) = 1 - S(t) (rest CIFs = 0)
+          1 - prediction$survival[, columns, drop = FALSE]
+        } else {
+          # CIF array dimensions: [obs x times x causes]
+          mat = prediction$cif[, columns, i, drop = FALSE]
+          # Drop only the cause dimension
+          dim(mat) = dim(mat)[1:2]
+          mat
+        }
+      }
+
+      # Add absent causes with CIF(t=0) = 0
+      causes = as.character(task$causes)
+      absent_causes = setdiff(causes, observed_causes)
+      if (length(absent_causes)) {
+        times[absent_causes] = list(0)
+        cif_list[absent_causes] = list(matrix(0, nrow = task$nrow, ncol = 1L))
+      }
+
+      # Return the CIFs in task cause order
+      structure(list(cif = cif_list[causes]), times = times[causes])
     }
   )
 )

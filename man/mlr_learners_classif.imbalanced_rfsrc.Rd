@@ -7,8 +7,23 @@
 \title{Classification Imbalanced Random Forest Src Learner}
 \description{
 Imbalanced Random forest for classification between two classes.
-Calls \code{randomForestSRC::imbalanced.rfsrc()} from from \CRANpkg{randomForestSRC}.
+Calls \code{randomForestSRC::imbalanced.rfsrc()} from \CRANpkg{randomForestSRC}.
 }
+\section{Sampling and performance}{
+
+The random forest quantile classifier (RFQ, \code{method = "rfq"}) uses the training prevalence of the minority class
+as its probability threshold for class assignment.
+The balanced random forest (BRF, \code{method = "brf"}) changes how each tree is sampled to address class imbalance.
+BRF supplies its own case weights, sample size, and sampling with replacement.
+Use unweighted training data and leave \code{sampsize}, \code{sampsize.ratio}, and \code{samptype} unset for BRF.
+For RFQ and standard classification, setting \code{ratio} supplies a custom sample and replaces \code{bootstrap} and \code{samp}.
+With \code{perf.type = NULL}, RFQ and BRF use normalized Brier error,
+and standard classification uses misclassification error.
+The upstream training default for \code{block.size} is \code{NULL}, including when importance is enabled.
+With \code{fast = TRUE}, RFQ and standard classification use the defaults of \code{rfsrc.fast()} for sampling,
+the number of candidate split points, and forest storage.
+}
+
 \section{Dictionary}{
 
 This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}:
@@ -30,43 +45,42 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \section{Parameters}{
 \tabular{lllll}{
    Id \tab Type \tab Default \tab Levels \tab Range \cr
-   ntree \tab integer \tab 500 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   ntree \tab integer \tab 3000 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    method \tab character \tab rfq \tab rfq, brf, standard \tab - \cr
-   block.size \tab integer \tab 10 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   block.size \tab integer \tab NULL \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    fast \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
-   ratio \tab numeric \tab - \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
-   mtry \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   ratio \tab numeric \tab NULL \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
+   mtry \tab integer \tab NULL \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    mtry.ratio \tab numeric \tab - \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
-   nodesize \tab integer \tab 15 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   nodedepth \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   splitrule \tab character \tab gini \tab gini, auc, entropy \tab - \cr
-   nsplit \tab integer \tab 10 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
+   nodesize \tab integer \tab 1 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   nodedepth \tab integer \tab NULL \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
+   splitrule \tab character \tab auc \tab gini, auc, entropy, random, gini.unwt, gini.hvwt \tab - \cr
+   nsplit \tab integer \tab NULL \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
    importance \tab character \tab FALSE \tab FALSE, TRUE, none, permute, random, anti \tab - \cr
-   bootstrap \tab character \tab by.root \tab by.root, by.node, none, by.user \tab - \cr
-   samptype \tab character \tab swor \tab swor, swr \tab - \cr
-   samp \tab untyped \tab - \tab  \tab - \cr
+   bootstrap \tab character \tab by.root \tab by.root, by.user, none \tab - \cr
+   samptype \tab character \tab - \tab swor, swr \tab - \cr
+   samp \tab untyped \tab NULL \tab  \tab - \cr
    membership \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
    sampsize \tab untyped \tab - \tab  \tab - \cr
    sampsize.ratio \tab numeric \tab - \tab  \tab \eqn{[0, 1]}{[0, 1]} \cr
    na.action \tab character \tab na.omit \tab na.omit, na.impute \tab - \cr
    nimpute \tab integer \tab 1 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   ntime \tab integer \tab - \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
    proximity \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
    distance \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
    forest.wt \tab character \tab FALSE \tab FALSE, TRUE, inbag, oob, all \tab - \cr
-   xvar.wt \tab untyped \tab - \tab  \tab - \cr
-   split.wt \tab untyped \tab - \tab  \tab - \cr
-   forest \tab logical \tab TRUE \tab TRUE, FALSE \tab - \cr
+   xvar.wt \tab untyped \tab NULL \tab  \tab - \cr
+   split.wt \tab untyped \tab NULL \tab  \tab - \cr
+   forest \tab logical \tab - \tab TRUE, FALSE \tab - \cr
    var.used \tab character \tab FALSE \tab FALSE, all.trees \tab - \cr
-   split.depth \tab character \tab FALSE \tab FALSE, all.trees \tab - \cr
-   seed \tab integer \tab - \tab  \tab \eqn{(-\infty, -1]}{(-Inf, -1]} \cr
-   do.trace \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
-   get.tree \tab untyped \tab - \tab  \tab - \cr
-   outcome \tab character \tab train \tab train, test \tab - \cr
-   ptn.count \tab integer \tab 0 \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
+   split.depth \tab character \tab FALSE \tab FALSE, all.trees, by.tree \tab - \cr
+   seed \tab integer \tab NULL \tab  \tab \eqn{(-\infty, -1]}{(-Inf, -1]} \cr
+   do.trace \tab numeric \tab FALSE \tab  \tab \eqn{[0, \infty)}{[0, Inf)} \cr
+   get.tree \tab untyped \tab NULL \tab  \tab - \cr
+   outcome \tab character \tab train \tab train \tab - \cr
+   ptn.count \tab integer \tab 0 \tab  \tab \eqn{[0, 0]}{[0, 0]} \cr
    cores \tab integer \tab 1 \tab  \tab \eqn{[1, \infty)}{[1, Inf)} \cr
-   save.memory \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
-   perf.type \tab character \tab - \tab gmean, misclass, brier, none \tab - \cr
+   save.memory \tab logical \tab - \tab TRUE, FALSE \tab - \cr
+   perf.type \tab character \tab NULL \tab none, default, standard, misclass, brier, gmean, g.mean \tab - \cr
    case.depth \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
    marginal.xvar \tab untyped \tab NULL \tab  \tab - \cr
 }
@@ -81,6 +95,19 @@ Note that \code{mtry} and \code{mtry.ratio} are mutually exclusive.
 \item \code{sampsize}: This hyperparameter can alternatively be set via the added
 hyperparameter \code{sampsize.ratio} as \code{sampsize = max(ceiling(sampsize.ratio * n_obs), 1)}.
 Note that \code{sampsize} and \code{sampsize.ratio} are mutually exclusive.
+\code{sampsize} and \code{samptype} control root sampling with \code{bootstrap = "by.root"}.
+Use \code{samp} to supply in-bag counts with \code{bootstrap = "by.user"}.
+\item \code{block.size}: When unset, \code{rfsrc()} uses \code{NULL} without variable importance and \code{10} with it.
+\item \code{mtry}: When unset, upstream rounds up the square root of the number of features, or one third for regression.
+Random splitting uses one candidate feature per split.
+\item \code{nsplit}: When unset, \code{rfsrc()} uses \code{10} for standard splitting rules and \code{1} for \code{splitrule = "random"}.
+\item \code{na.action}: Use \code{"na.impute"} for missing predictors at prediction time.
+Upstream 3.10.0 can crash with \code{"na.random"} when the prediction data have missing values.
+\item \code{importance} and \code{block.size} apply during training because prediction supplies no test outcomes.
+\item \code{proximity}, \code{distance}, and \code{forest.wt} apply during training and are stored in the model.
+The matrices computed at prediction time are not returned.
+\item \code{outcome} and \code{ptn.count} retain their defaults of \code{"train"} and \code{0} for prediction.
+Upstream requires test outcomes for \code{outcome = "test"}, and pruning with \code{ptn.count} can suppress predictions.
 \item \code{cores}: This value is set as the option \code{rf.cores} during training and is
 set to 1 by default.
 }
@@ -133,6 +160,8 @@ Chao C, Leo B (2004).
 }
 \author{
 HarutyunyanLiana
+
+bblodfon
 }
 \section{Super classes}{
 \code{\link[mlr3:Learner]{mlr3::Learner}} -> \code{\link[mlr3:LearnerClassif]{mlr3::LearnerClassif}} -> \code{LearnerClassifImbalancedRandomForestSRC}
@@ -193,11 +222,8 @@ HarutyunyanLiana
 \if{html}{\out{<a id="method-LearnerClassifImbalancedRandomForestSRC-selected_features"></a>}}
 \if{latex}{\out{\hypertarget{method-LearnerClassifImbalancedRandomForestSRC-selected_features}{}}}
 \subsection{\code{LearnerClassifImbalancedRandomForestSRC$selected_features()}}{
-  Selected features are extracted from the model slot \code{var.used}.
-
-\strong{Note}: Due to a known issue in \code{randomForestSRC}, enabling \code{var.used = "all.trees"}
-causes prediction to fail. Therefore, this setting should be used exclusively
-for feature selection purposes and not when prediction is required.
+  Returns the features used in at least one split, based on the model's \code{var.used} counts.
+Set \code{var.used = "all.trees"} before training to record split counts.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{LearnerClassifImbalancedRandomForestSRC$selected_features()}
@@ -212,14 +238,14 @@ for feature selection purposes and not when prediction is required.
 \if{html}{\out{<a id="method-LearnerClassifImbalancedRandomForestSRC-oob_error"></a>}}
 \if{latex}{\out{\hypertarget{method-LearnerClassifImbalancedRandomForestSRC-oob_error}{}}}
 \subsection{\code{LearnerClassifImbalancedRandomForestSRC$oob_error()}}{
-  OOB error extracted from the model slot \code{err.rate}.
+  Returns the final overall out-of-bag (OOB) error.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{LearnerClassifImbalancedRandomForestSRC$oob_error()}
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{
-    \code{numeric()}.
+    \code{numeric(1)}, or \code{NA_real_} when OOB error is unavailable.
   }
 }
 

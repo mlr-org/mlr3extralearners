@@ -29,7 +29,14 @@ test_that("paramtest surv.rfsrc predict", {
     "m.target", # for multivariate families only
     "cores", # set as option(rf.cores)
     "estimator", # additionally implemented by author
-    "perf.type" # scoring is done with measures
+    "perf.type", # scoring is done with measures
+    "importance", # prediction supplies no test outcomes
+    "block.size", # controls error and importance calculations
+    "var.used", # split counts are recorded during training
+    "split.depth", # unavailable when predicting on new data
+    "proximity", # prediction matrices are not returned
+    "distance", # prediction matrices are not returned
+    "forest.wt" # prediction matrices are not returned
   )
 
   paramtest = run_paramtest(learner, fun_list, exclude, "predict")

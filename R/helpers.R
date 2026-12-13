@@ -1,10 +1,8 @@
 toproper = function(str, split = " ", fixed = TRUE) {
   str = strsplit(str, split, fixed)
-  str = lapply(str,
-    function(x) {
-      paste0(toupper(substr(x, 1, 1)), tolower(substr(x, 2, 1000)), collapse = split)
-    }
-  )
+  str = lapply(str, function(x) {
+    paste0(toupper(substr(x, 1, 1)), tolower(substr(x, 2, 1000)), collapse = split)
+  })
   unlist(str)
 }
 
@@ -50,16 +48,16 @@ pprob_to_matrix = function(pp, task) {
 #' @return (named `list()`) with new hyperparameter settings.
 #' @noRd
 convert_ratio = function(pv, target, ratio, n) {
-  switch(to_decimal(c(target, ratio) %in% names(pv)) + 1L,
+  switch(
+    to_decimal(c(target, ratio) %in% names(pv)) + 1L,
     # !mtry && !mtry.ratio
     pv,
 
     # !mtry && mtry.ratio
-    { # nolint
+    {
       pv[[target]] = max(ceiling(pv[[ratio]] * n), 1)
       remove_named(pv, ratio)
     },
-
 
     # mtry && !mtry.ratio
     pv,
@@ -68,6 +66,40 @@ convert_ratio = function(pv, target, ratio, n) {
     stopf("Hyperparameters '%s' and '%s' are mutually exclusive", target, ratio)
   )
 }
+
+# Shared helpers for randomForestSRC learners
+
+# Return the names of features used in at least one split, based on the fitted forest's
+# split counts recorded by var.used = "all.trees".
+rfsrc_selected_features = function(model) {
+  if (is.null(model)) {
+    stopf("No model stored")
+  }
+
+  split_counts = model$var.used
+  if (is.null(split_counts)) {
+    stopf("Set parameter 'var.used' to 'all.trees'.")
+  }
+
+  names(split_counts)[split_counts > 0L]
+}
+
+# Extract the final value from a vector of OOB errors or the final row from an error matrix.
+# Classification uses the overall error in the first column, and competing risks uses
+# one column per observed cause. Return NA_real_ if no OOB errors were recorded.
+rfsrc_final_oob_errors = function(model) {
+  errors = model[["err.rate"]]
+  if (!length(errors)) {
+    return(NA_real_)
+  }
+
+  if (is.matrix(errors)) {
+    errors[nrow(errors), ]
+  } else {
+    errors[length(errors)]
+  }
+}
+
 # Helper functions for RWeka
 
 # Formats an RWeka argument into the mlr3 naming style
@@ -77,7 +109,9 @@ format_rweka_once = function(x) {
     x = substr(x, 2, nchar(x))
   }
   last_char = substr(x, nchar(x), nchar(x))
-  if (last_char == "-") x = substr(x, 1, nchar(x) - 1)
+  if (last_char == "-") {
+    x = substr(x, 1, nchar(x) - 1)
+  }
   x = gsub("-", "_", x, fixed = TRUE)
   x
 }
@@ -104,7 +138,8 @@ ordered_features = function(task, learner) {
   task$data(cols = intersect(cols, task$feature_names))
 }
 
-as_numeric_matrix = function(x) { # for svm / #181
+as_numeric_matrix = function(x) {
+  # for svm / #181
   x = as.matrix(x)
   if (is.logical(x)) {
     storage.mode(x) = "double"
