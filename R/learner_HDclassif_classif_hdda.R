@@ -12,21 +12,15 @@
 #'     One of the 14 models of hdda() (default "AkjBkQkDk"), or "ALL" to estimate all
 #'     models and keep the one with the highest BIC.}
 #'   \item{d_select}{"Cattell" (default), "BIC" or "CV".}
-#'   \item{threshold}{Strictly within 0 and 1 (default 0.2).}
+#'   \item{threshold}{Strictly within 0 and 1 (default 0.2). For regularization, higher values select fewer dimensions, and potentially underfit. Typically, on the example code, I found that values between 0.01 and 0.5 are worth exploring, on a log scale.}
 #'   \item{scaling}{TRUE or FALSE (default).}
-#'   \item{com_dim}{Common intrinsic dimension (integer >= 1), only used by the
+#'   \item{com_dim}{Common intrinsic dimension (integer >= 1 or NULL by default), only used by the
 #'     common dimension models ("AkjBkQkD" to "ABQD"). If not set, it is selected
-#'     with d_select.}
+#'     with d_select. Lower values give a simpler model. It must stay below the number of features. 
+#'     From my experience with the example datasets, values from 1 to 10 are a good search space for reglarization, provided they stay below the number of features (common dimension models only).}
 #' }
 #' Other arguments of hdda() (such as cv.dim, cv.threshold, cv.vfold or noise.ctrl) are not supported by this learner, and thus always take their default values.
 #' Please refer to HDclassif::hdda for more details.
-#'
-#' @section Regularization:
-#' These are some hyperparameters that can have an influence on regularization:
-#' \describe{
-#'   \item{threshold}{Higher values select fewer dimensions. Values between 0.01 and 0.5 are worth exploring, on a log scale.}
-#'   \item{com_dim}{Lower values give a simpler model. It must stay below the number of features. Values from 1 to 10 are a good search space, provided they stay below the number of features (common dimension models only).}
-#' }
 #'
 #'
 #' @template seealso_learner
