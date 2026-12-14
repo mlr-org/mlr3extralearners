@@ -171,12 +171,12 @@ print(learner$model)
 #>  parameter : cost C = 1 
 #> 
 #> Gaussian Radial Basis kernel function. 
-#>  Hyperparameter : sigma =  0.0126663088116066 
+#>  Hyperparameter : sigma =  0.0106177543230633 
 #> 
-#> Number of Support Vectors : 112 
+#> Number of Support Vectors : 107 
 #> 
-#> Objective Function Value : -59.7102 
-#> Training error : 0.028777 
+#> Objective Function Value : -59.89 
+#> Training error : 0.05036 
 
 
 # Make predictions for the test rows
@@ -185,5 +185,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2173913 
+#>  0.2608696 
 ```

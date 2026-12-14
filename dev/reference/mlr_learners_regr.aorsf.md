@@ -225,18 +225,18 @@ print(learner$model)
 #>                  N trees: 500
 #>       N predictors total: 10
 #>    N predictors per node: 4
-#>  Average leaves per tree: 3.26
+#>  Average leaves per tree: 3.27
 #> Min observations in leaf: 5
-#>           OOB stat value: 0.57
+#>           OOB stat value: 0.65
 #>            OOB stat type: RSQ
 #>      Variable importance: anova
 #> 
 #> -----------------------------------------
 print(learner$importance())
-#>         cyl          wt        disp          am          hp        carb 
-#> 0.141025641 0.086842105 0.062500000 0.062500000 0.061333333 0.058047493 
-#>        qsec        gear        drat          vs 
-#> 0.028205128 0.022580645 0.012953368 0.006666667 
+#>        carb          wt          am          hp        disp        drat 
+#> 0.098958333 0.086720867 0.084459459 0.079575597 0.049738220 0.033678756 
+#>         cyl        qsec        gear          vs 
+#> 0.032258065 0.021447721 0.017094017 0.009433962 
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
@@ -244,5 +244,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 18.70683 
+#>  4.92539 
 ```

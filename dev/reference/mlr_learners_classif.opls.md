@@ -218,7 +218,7 @@ print(learner$model)
 #> 139 samples x 60 variables and 1 response
 #> standard scaling of predictors and response(s)
 #>       R2X(cum) R2Y(cum) Q2(cum) RMSEE pre ort
-#> Total    0.275    0.446   0.364 0.376   1   1
+#> Total    0.266    0.443   0.312 0.377   1   1
 
 
 # Make predictions for the test rows

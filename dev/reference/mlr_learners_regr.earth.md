@@ -194,11 +194,11 @@ ids = partition(task)
 learner$train(task, row_ids = ids$train)
 
 print(learner$model)
-#> Selected 4 of 10 terms, and 2 of 10 predictors
+#> Selected 5 of 10 terms, and 3 of 10 predictors
 #> Termination condition: GRSq -Inf at 10 terms
-#> Importance: hp, wt, am-unused, carb-unused, cyl-unused, disp-unused, ...
-#> Number of terms at each degree of interaction: 1 3 (additive model)
-#> GCV 7.015047    RSS 65.47377    GRSq 0.810267    RSq 0.9070308
+#> Importance: wt, hp, am, carb-unused, cyl-unused, disp-unused, drat-unused, ...
+#> Number of terms at each degree of interaction: 1 4 (additive model)
+#> GCV 7.924035    RSS 54.33624    GRSq 0.8099075    RSq 0.9315667
 
 
 # Make predictions for the test rows
@@ -207,5 +207,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 7.782581 
+#> 12.96754 
 ```

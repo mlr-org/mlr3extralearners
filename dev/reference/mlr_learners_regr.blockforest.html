@@ -218,10 +218,10 @@ not needed for downstream use or not reliable for performance estimation.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># feature importance</span></span></span>
 <span class="r-in"><span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         cyl          hp        disp        drat        carb          wt </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9.964417865 8.041434298 6.249231690 4.681827154 4.112015749 3.536927701 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          am          vs        gear        qsec </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2.551240792 2.503168954 1.064002536 0.002574771 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        cyl       carb         wt         hp       gear         am       disp </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  8.7373710  4.9281776  3.5426729  3.0118716  2.8028199  2.4955253  1.9645945 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       drat         vs       qsec </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.4459603  0.2341147 -0.2384796 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test observations</span></span></span>
 <span class="r-in"><span><span class="va">pred</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -229,18 +229,18 @@ not needed for downstream use or not reliable for performance estimation.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">──</span> <span style="color: #0000BB; font-weight: bold;">&lt;PredictionRegr&gt;</span><span style="font-weight: bold;"> for </span><span style="color: #0000BB; font-weight: bold;">11</span><span style="font-weight: bold;"> observations:</span> <span style="color: #00BBBB;">───────────────────────────────────────</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  row_ids truth response</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        1  21.0 20.76828</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        3  22.8 26.14607</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        5  18.7 17.61894</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        7  14.3 15.85356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        8  24.4 22.78301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       14  15.2 16.89102</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      ---   ---      ---</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       26  27.3 30.77193</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       27  26.0 24.94843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       29  15.8 18.52862</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       28  30.4 24.48268</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       31  15.0 17.09504</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       32  21.4 24.03221</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">pred</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> regr.mse </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4.382181 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10.52241 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

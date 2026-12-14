@@ -221,13 +221,13 @@ print(learner$model)
 #> 
 #> Coefficients:
 #> (Intercept)           am         carb          cyl         disp         drat  
-#>     -5.1115       0.2538       1.2540      -0.2147       0.0359       0.3703  
+#>    20.66207      2.33473      0.61320     -0.39609      0.01859      0.85933  
 #>        gear           hp         qsec           vs           wt  
-#>      1.3182      -0.0283       2.2540      -1.8047      -8.5059  
+#>    -0.38584     -0.03909      0.72046     -0.17393     -4.11500  
 #> 
 #> Degrees of Freedom: 20 Total (i.e. Null);  10 Residual
-#> Null Deviance:       759.7 
-#> Residual Deviance: 54.3  AIC: 103.5
+#> Null Deviance:       818.7 
+#> Residual Deviance: 85.07     AIC: 113
 
 
 # Make predictions for the test rows
@@ -236,5 +236,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 16.77672 
+#> 7.945921 
 ```

@@ -187,16 +187,16 @@ ISSN 1932-6157.
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimating optimal shrinkage intensity lambda.freq (frequencies): 1 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Estimating variances (pooled across classes)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Estimating optimal shrinkage intensity lambda.var (variance vector): 0.0223 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Estimating optimal shrinkage intensity lambda.var (variance vector): 0.0231 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Computing inverse correlation matrix (pooled across classes)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Estimating optimal shrinkage intensity lambda (correlation matrix): 0.1142 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Estimating optimal shrinkage intensity lambda (correlation matrix): 0.1033 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $regularization</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       lambda   lambda.var lambda.freqs </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   0.11424177   0.02225488   1.00000000 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   0.10326603   0.02309594   1.00000000 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $freqs</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   M   R </span>
@@ -204,36 +204,36 @@ ISSN 1932-6157.
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $alpha</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         M         R </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -3.947296  1.309089 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -4.806027  1.737496 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $beta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V1        V10       V11       V12       V13         V14        V15</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M  1.42614  0.4862528  1.400897  3.171317  1.253446  0.04190845 -0.4005053</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R -1.42614 -0.4862528 -1.400897 -3.171317 -1.253446 -0.04190845  0.4005053</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V16        V17        V18        V19        V2        V20        V21</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M -0.453127 -0.8304426 -0.2214438  0.1379907 -1.045016  0.6470604  0.4235207</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R  0.453127  0.8304426  0.2214438 -0.1379907  1.045016 -0.6470604 -0.4235207</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V22       V23        V24        V25          V26        V27</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M  0.02655034  1.099977  0.9417544 -0.5884198 -0.006385218 -0.3384875</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R -0.02655034 -1.099977 -0.9417544  0.5884198  0.006385218  0.3384875</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V28        V29        V3       V30       V31         V32         V33</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M -0.2107734 -0.3090228 -9.843678  1.444509 -1.539861  0.02478561 -0.02199039</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R  0.2107734  0.3090228  9.843678 -1.444509  1.539861 -0.02478561  0.02199039</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V34        V35       V36       V37       V38        V39        V4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M -0.3808723  0.1717938 -1.317891 -1.821488  2.129013  0.6275468  10.43545</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R  0.3808723 -0.1717938  1.317891  1.821488 -2.129013 -0.6275468 -10.43545</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V40       V41       V42      V43        V44         V45       V46</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M -2.911048  1.211961 -1.111783  1.72885  0.9895789 -0.04785675  2.363038</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R  2.911048 -1.211961  1.111783 -1.72885 -0.9895789  0.04785675 -2.363038</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         V47       V48       V49        V5       V50       V51       V52</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M  1.362752  3.568651  9.976997  3.691306 -14.47971  2.731322  1.254084</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R -1.362752 -3.568651 -9.976997 -3.691306  14.47971 -2.731322 -1.254084</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          V53       V54       V55       V56        V57       V58       V59</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M -0.6769155  4.349373 -11.21356 -1.356622 -0.1814004 -1.966205  7.796827</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R  0.6769155 -4.349373  11.21356  1.356622  0.1814004  1.966205 -7.796827</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V6       V60        V7        V8        V9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M  0.6925652 -3.163279 -3.393371 -2.251495  2.195897</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R -0.6925652  3.163279  3.393371  2.251495 -2.195897</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V1        V10       V11       V12       V13        V14        V15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M  8.967257  0.4670593  1.109704  1.314884  1.678247 -0.8332899 -0.7449547</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R -8.967257 -0.4670593 -1.109704 -1.314884 -1.678247  0.8332899  0.7449547</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V16       V17         V18        V19        V2        V20       V21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M -1.043121 -1.030603 -0.09637917  0.1559587  3.903772  0.9950476  1.334021</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R  1.043121  1.030603  0.09637917 -0.1559587 -3.903772 -0.9950476 -1.334021</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V22       V23        V24       V25        V26       V27        V28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M -0.05598341  1.032489  0.8078089 -1.721247 -0.1330406  1.432921 -0.3464236</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R  0.05598341 -1.032489 -0.8078089  1.721247  0.1330406 -1.432921  0.3464236</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          V29        V3        V30       V31       V32       V33        V34</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M -0.8467614 -10.42431  0.3882777 -2.300268  1.276037  1.482471 -0.6349299</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R  0.8467614  10.42431 -0.3882777  2.300268 -1.276037 -1.482471  0.6349299</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V35       V36       V37       V38       V39        V4       V40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M  0.104804 -2.369746 -1.639703  1.759451  1.489727  11.05476 -3.230305</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R -0.104804  2.369746  1.639703 -1.759451 -1.489727 -11.05476  3.230305</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V41        V42       V43       V44        V45       V46       V47</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M  1.094425 -0.7244926  2.131417  0.665346 -0.6911601  2.627318  3.568786</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R -1.094425  0.7244926 -2.131417 -0.665346  0.6911601 -2.627318 -3.568786</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        V48       V49        V5       V50        V51       V52       V53     V54</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M  2.73174  11.35798  2.374749 -10.66008  0.3424126 -1.500631 -2.586337  1.3206</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R -2.73174 -11.35798 -2.374749  10.66008 -0.3424126  1.500631  2.586337 -1.3206</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V55       V56       V57       V58       V59        V6       V60</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M -9.756983 -11.97357  7.882181 -1.646051  8.360834  1.535515 -6.637102</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R  9.756983  11.97357 -7.882181  1.646051 -8.360834 -1.535515  6.637102</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         V7        V8        V9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M  1.93027 -4.985668  5.463586</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R -1.93027  4.985668 -5.463586</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"class")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "shrinkage"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -248,7 +248,7 @@ ISSN 1932-6157.
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2028986 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2753623 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

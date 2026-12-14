@@ -172,10 +172,10 @@ print(learner$model)
 #> Problem type: classification 
 #> 
 #> Gaussian Radial Basis kernel function. 
-#>  Hyperparameter : sigma =  0.0109524960349808 
+#>  Hyperparameter : sigma =  0.0126261888086297 
 #> 
 #> Number of training instances learned : 139 
-#> Train error : 0.09352518 
+#> Train error : 0.057553957 
 
 
 # Make predictions for the test rows
@@ -184,5 +184,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.1449275 
+#>  0.3188406 
 ```
