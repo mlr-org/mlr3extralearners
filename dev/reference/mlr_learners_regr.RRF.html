@@ -220,13 +220,13 @@ IEEE.
 <span class="r-out co"><span class="r-pr">#&gt;</span>                      Number of trees: 500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> No. of variables tried at each split: 3</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           Mean of squared residuals: 8.13754</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                     % Var explained: 78.42</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           Mean of squared residuals: 7.455154</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                     % Var explained: 80.62</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      disp        wt        hp       cyl      drat        am      carb      qsec </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 207.87129 184.62212 119.90745  74.61560  49.78663  26.56443  20.07603  18.71980 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        vs      gear </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  11.81727  10.61061 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       disp         hp         wt        cyl       drat       qsec         vs </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 183.308789 169.059444 132.723434 100.626956  58.571685  42.072225  19.658443 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         am       carb       gear </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  10.815476   8.274563   6.609058 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -234,7 +234,7 @@ IEEE.
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> regr.mse </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3.146146 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6.371383 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

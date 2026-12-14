@@ -186,25 +186,25 @@ print(learner$model)
 #> 
 #> Coefficients:
 #>                          (Intercept)     poly(am, degree = 1, raw = FALSE)  
-#>                              20.0381                              -95.2823  
+#>                               20.681                               -12.296  
 #> poly(carb, degree = 2, raw = FALSE)1  poly(carb, degree = 2, raw = FALSE)2  
-#>                             -75.1977                              -15.1662  
+#>                              -87.138                                66.001  
 #>  poly(cyl, degree = 2, raw = FALSE)1   poly(cyl, degree = 2, raw = FALSE)2  
-#>                              33.4315                              -45.5169  
+#>                               32.945                               -38.591  
 #> poly(disp, degree = 2, raw = FALSE)1  poly(disp, degree = 2, raw = FALSE)2  
-#>                            -143.6098                               61.1126  
+#>                             -129.777                                38.771  
 #> poly(drat, degree = 2, raw = FALSE)1  poly(drat, degree = 2, raw = FALSE)2  
-#>                              -7.2426                                7.3163  
+#>                               -1.107                                 1.935  
 #> poly(gear, degree = 2, raw = FALSE)1  poly(gear, degree = 2, raw = FALSE)2  
-#>                              65.8772                                0.7697  
+#>                               49.978                               -26.787  
 #>   poly(hp, degree = 2, raw = FALSE)1    poly(hp, degree = 2, raw = FALSE)2  
-#>                              48.4710                               29.4055  
+#>                               97.455                               -68.722  
 #> poly(qsec, degree = 2, raw = FALSE)1  poly(qsec, degree = 2, raw = FALSE)2  
-#>                               3.4607                               -2.3935  
+#>                                6.880                                10.612  
 #>    poly(vs, degree = 1, raw = FALSE)    poly(wt, degree = 2, raw = FALSE)1  
-#>                             -93.9844                              -11.3177  
+#>                              -45.561                                36.551  
 #>   poly(wt, degree = 2, raw = FALSE)2  
-#>                               5.1838  
+#>                               11.667  
 #> 
 
 
@@ -214,5 +214,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 320.9725 
+#> 487.6306 
 ```

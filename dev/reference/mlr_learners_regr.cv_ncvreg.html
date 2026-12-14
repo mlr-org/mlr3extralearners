@@ -213,316 +213,318 @@ Custom <code>lambda</code>, defaults to the lambda with the minimum CV error.</p
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $cve</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 43.19982 39.70287 34.80842 30.52578 27.06606 24.30421 22.13267 20.45901</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [9] 19.20388 18.29926 17.68688 17.31693 17.14687 17.14044 17.26679 17.45258</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [17] 17.12030 16.88291 16.85955 16.81826 16.75282 16.58078 16.42808 16.27823</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [25] 16.43431 15.69732 13.21962 11.88013 11.83739 11.77560 11.71454 11.71368</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [33] 11.73447 11.75699 11.82641 11.91799 11.67751 11.80593 11.90043 11.87354</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [41] 11.91602 13.58405 13.33205 14.02223 13.90066 14.25566 14.32215 14.34789</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [49] 14.21893 13.76877 14.29801 14.20681 20.11747 21.13009 21.03784 25.61638</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [57] 25.61857 30.07471 60.18819 69.89050 70.06598 69.87200 70.75097 70.50206</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [65] 70.25032 70.25658 69.96736 69.97339 69.97931 69.98511 69.12612 71.46879</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] 71.77688 71.78307 71.61797 74.19071 74.28883 74.29545 74.30026 74.30671</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [81] 74.39333 74.39971 74.40597 74.41211 74.41813 74.42403 77.58934 78.11882</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [89] 78.12535 78.13182 78.13821 78.15117 78.15733 78.20712 78.21333 78.21946</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [97] 78.22552 78.23151 78.23743 78.24329</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 35.777281 34.702246 31.899103 27.298371 23.484273 20.341721 17.771467</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [8] 15.687983 14.017625 12.697029 11.671728 10.894950 10.326577  9.932237</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [15]  9.682521  9.558110  9.499433  9.226248  9.075366  8.848751  8.662521</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [22]  8.523725  8.410923  8.135581  7.913084  7.735400  7.595625  7.487827</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [29]  7.406912  7.348514  7.308891  7.256004  7.188536  7.539206  8.080683</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [36]  8.011460  8.009702  8.094000  8.238453  8.662399  9.001735  9.798276</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [43] 10.272430  9.838778 12.362531 12.367084 12.857395 11.876113 12.016574</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [50] 12.357484 11.618003 11.993984 12.033656 12.112483 12.468444 12.704319</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [57] 12.701610 12.910137 13.166790 14.466016 15.305955 15.298785 15.298923</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [64] 15.299037 16.150322 16.378057 16.594870 16.594906 16.594923 16.532301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [71] 16.666674 16.871681 16.813823 16.817530 16.593296 16.570764 16.570944</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [78] 16.571129 16.470785 16.470945 16.659379 16.661357 16.661796 15.886157</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [85] 15.885149 15.884185 15.883262 15.882380 15.881535 15.880726 15.879951</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [92] 15.879321 15.882756 15.927399 15.926398 15.925427 15.924484 15.923570</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [99] 15.922954 15.867045</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $cvse</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 12.155098 11.970346 11.044772 10.042471  9.129709  8.297537  7.541510</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [8]  6.860900  6.258026  5.737565  5.305627  4.968378  4.730177  4.591553</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [15]  4.547821  4.578120  4.432900  4.322326  4.312207  4.298473  4.282891</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [22]  4.258947  4.240923  4.225257  4.138047  4.134678  3.676088  3.523730</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [29]  3.513744  3.506238  3.500022  3.491425  3.482481  3.475089  3.468842</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [36]  3.461543  3.466437  3.461441  3.455959  3.440559  3.436247  3.597690</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [43]  3.616866  3.570576  3.561921  3.591429  3.608601  3.598989  3.573249</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [50]  3.240735  3.409298  3.431716  4.552230  4.692664  4.674744  6.179341</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [57]  6.180056  7.947549 31.789799 33.069862 33.055670 33.067522 33.089971</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [64] 33.111117 33.135355 33.138177 33.164181 33.166897 33.169560 33.172170</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [71] 33.094533 35.275295 35.273914 35.277511 35.290070 35.305898 35.300120</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [78] 35.303450 35.306962 35.310161 35.304286 35.307349 35.310353 35.313302</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [85] 35.316195 35.319034 38.278729 38.235754 38.239063 38.242349 38.245611</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [92] 38.248478 38.251701 38.252343 38.255510 38.258655 38.261777 38.264877</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [99] 38.267955 38.271012</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 11.220162 11.103556 10.249599  8.812343  7.648062  6.708755  5.951802</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [8]  5.340000  4.841777  4.431307  4.088367  3.797885  3.549237  3.335419</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [15]  3.152208  2.993771  2.857965  2.767824  2.757702  2.689368  2.614338</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [22]  2.544709  2.476535  2.363797  2.267375  2.185716  2.117497  2.061542</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [29]  2.016760  1.982102  1.956548  1.936754  1.920268  1.918930  2.000027</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [36]  1.983393  1.982985  1.981949  1.988426  2.236537  2.241412  2.696034</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [43]  2.730743  2.613837  3.521400  3.522307  3.582268  3.136443  3.126215</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [50]  3.170025  3.117659  3.169787  3.157252  3.177401  3.295879  3.426443</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [57]  3.426087  3.837578  3.818703  4.469311  4.633644  4.632861  4.632924</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [64]  4.632971  5.141237  5.210290  5.285925  5.286039  5.286142  5.270206</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [71]  5.254265  5.229518  5.233239  5.234060  5.177688  5.153785  5.153802</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [78]  5.153819  5.161540  5.161560  5.148704  5.150527  5.150559  4.651702</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [85]  4.650820  4.649966  4.649138  4.648335  4.647556  4.646802  4.646070</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [92]  4.645407  4.647342  4.646889  4.646217  4.645566  4.644934  4.644321</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [99]  4.643892  4.617478</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fold</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  6 10  1  5  3  1  2  8  9  6  2  3  9  5  7  4  7  1  4  8 10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  8  3  7  4 10  2  5  1  3 10  1  8  5  1  7  2  9  4  9  6  6</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $lambda</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 5.528159871 5.155580397 4.808111534 4.484060909 4.181850211 3.900007503</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [7] 3.637160050 3.392027636 3.163416326 2.950212653 2.751378194 2.565944513</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [13] 2.393008440 2.231727681 2.081316704 1.941042924 1.810223128 1.688220147</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [19] 1.574439760 1.468327789 1.369367411 1.277076630 1.191005940 1.110736126</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [25] 1.035876228 0.966061637 0.900952316 0.840231146 0.783602378 0.730790201</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [31] 0.681537387 0.635604048 0.592766463 0.552815987 0.515558040 0.480811153</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [37] 0.448406091 0.418185021 0.390000750 0.363716005 0.339202764 0.316341633</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [43] 0.295021265 0.275137819 0.256594451 0.239300844 0.223172768 0.208131670</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [49] 0.194104292 0.181022313 0.168822015 0.157443976 0.146832779 0.136936741</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [55] 0.127707663 0.119100594 0.111073613 0.103587623 0.096606164 0.090095232</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [61] 0.084023115 0.078360238 0.073079020 0.068153739 0.063560405 0.059276646</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [67] 0.055281599 0.051555804 0.048081115 0.044840609 0.041818502 0.039000075</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] 0.036371601 0.033920276 0.031634163 0.029502127 0.027513782 0.025659445</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [79] 0.023930084 0.022317277 0.020813167 0.019410429 0.018102231 0.016882201</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [85] 0.015744398 0.014683278 0.013693674 0.012770766 0.011910059 0.011107361</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [91] 0.010358762 0.009660616 0.009009523 0.008402311 0.007836024 0.007307902</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [97] 0.006815374 0.006356040 0.005927665 0.005528160</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 5.204330560 4.853576099 4.526461314 4.221392971 3.936885213 3.671552326</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [7] 3.424101988 3.193328974 2.978109289 2.777394690 2.590207583 2.415636261</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [13] 2.252830462 2.100997229 1.959397048 1.827340244 1.704183628 1.589327355</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [19] 1.482212011 1.382315882 1.289152418 1.202267860 1.121239030 1.045671272</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [25] 0.975196528 0.909471546 0.848176207 0.791011970 0.737700410 0.687981872</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [31] 0.641614196 0.598371547 0.558043307 0.520433056 0.485357610 0.452646131</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [37] 0.422139297 0.393688521 0.367155233 0.342410199 0.319332897 0.297810929</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [43] 0.277739469 0.259020758 0.241563626 0.225283046 0.210099723 0.195939705</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [49] 0.182734024 0.170418363 0.158932736 0.148221201 0.138231588 0.128915242</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [55] 0.120226786 0.112123903 0.104567127 0.097519653 0.090947155 0.084817621</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [61] 0.079101197 0.073770041 0.068798187 0.064161420 0.059837155 0.055804331</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [67] 0.052043306 0.048535761 0.045264613 0.042213930 0.039368852 0.036715523</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] 0.034241020 0.031933290 0.029781093 0.027773947 0.025902076 0.024156363</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [79] 0.022528305 0.021009972 0.019593970 0.018273402 0.017041836 0.015893274</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [85] 0.014822120 0.013823159 0.012891524 0.012022679 0.011212390 0.010456713</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [91] 0.009751965 0.009094715 0.008481762 0.007910120 0.007377004 0.006879819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [97] 0.006416142 0.005983715 0.005580433 0.005204331</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fit</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $beta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>               5.5282     5.1556     4.8081     4.4841    4.1819    3.9000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 20.30476 22.1831604 23.9349612 25.5686964 27.092323 28.513263</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.00000 -0.3034336 -0.5864168 -0.8503279 -1.096452 -1.325989</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt           0.00000  0.0000000  0.0000000  0.0000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                3.6372    3.3920    3.1634    2.9502    2.7514    2.5659</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 29.838436 31.074297 32.226865 33.301753 34.304198 35.239082</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.540055 -1.739694 -1.925878 -2.099514 -2.261447 -2.412467</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                2.3930    2.2317    2.0813    1.9410    1.8102    1.6882</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 36.110957 36.924071 37.682384 38.389589 38.885294 38.885294</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -2.553308 -2.684658 -2.807154 -2.921395 -3.001471 -3.001471</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                1.5744    1.4683    1.3694    1.2771    1.1910    1.1107</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 38.885294 38.885294 38.885294 38.885294 38.885294 38.885294</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -3.001471 -3.001471 -3.001471 -3.001471 -3.001471 -3.001471</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                 1.0359    0.9661    0.9010    0.8402    0.7836    0.7308</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 39.1672041 40.534478 40.534191 40.534002 40.533878 40.533796</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.0000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.0000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -2.7745635 -1.665544 -1.665325 -1.665181 -1.665086 -1.665024</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.0000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.0000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.0000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.0000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.0000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.0000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -0.5222896 -3.071731 -3.072062 -3.072280 -3.072423 -3.072517</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                0.6815    0.6356    0.5928    0.5528    0.5156    0.4808</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 40.533743 40.533707 40.533684 40.533669 40.533659 40.533652</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.664983 -1.664957 -1.664939 -1.664927 -1.664920 -1.664915</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.000000  0.000000  0.000000  0.000000  0.000000  0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.072578 -3.072619 -3.072646 -3.072663 -3.072675 -3.072682</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                0.4484    0.4182      0.3900      0.3637     0.3392     0.3163</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 40.533648 40.533645 40.50444826 40.46344329 40.4255267 40.3901927</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.000000  0.000000  0.00000000  0.00000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.000000  0.000000 -0.03579548 -0.08670863 -0.1341299 -0.1783357</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.664911 -1.664909 -1.64828816 -1.62504600 -1.6036083 -1.5836330</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.000000  0.000000  0.00000000  0.00000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.000000  0.000000  0.00000000  0.00000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000  0.000000  0.00000000  0.00000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.000000  0.000000  0.00000000  0.00000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000  0.000000  0.00000000  0.00000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.000000  0.000000  0.00000000  0.00000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.072687 -3.072690 -3.06700776 -3.05832308 -3.0499162 -3.0420660</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                 0.2950     0.2751     0.2566     0.2393    0.2232     0.2081</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 40.3572409 40.3265100 40.2978502 40.2711220 40.246195 40.2263856</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.2195615 -0.2580087 -0.2938648 -0.3273042 -0.358490 -0.3829662</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.5650046 -1.5476316 -1.5314295 -1.5163194 -1.502228 -1.4909804</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.0347447 -3.0279169 -3.0215492 -3.0156107 -3.010072 -3.0060087</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                 0.1941     0.1810     0.1688     0.1574     0.1468     0.1369</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 40.2265989 40.2267815 40.2269160 22.5850880 22.5894301 22.5932878</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.0000000  0.0000000  0.0000000  2.4577521  2.4571093  2.4565281</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.3830001 -0.3829765 -0.3829441 -0.3820010 -0.3819682 -0.3819369</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.4911483 -1.4912838 -1.4913812 -0.6528234 -0.6530975 -0.6533391</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             5.2043     4.8536    4.5265    4.2214    3.9369    3.6716   3.4241</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept)   19.6 21.4772281 23.227937 24.860655 26.383332 27.803386 29.12773</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am             0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb           0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl            0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp           0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat           0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear           0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp             0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec           0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs             0.0  0.0000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt             0.0 -0.5628709 -1.087806 -1.577363 -2.033925 -2.459716 -2.85681</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                3.1933    2.9781    2.7774    2.5902    2.4156   2.2528</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 30.362824 31.514674 32.588893 33.590713 34.525014 35.39635</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.000000  0.000000  0.000000  0.000000  0.000000  0.00000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.227142 -3.572514 -3.894609 -4.194997 -4.475139 -4.73640</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                2.1010    1.9594    1.8273    1.7042      1.5893     1.4822</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 36.208953 36.966793 37.673558 38.168954 37.72499940 36.0585743</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.000000  0.000000  0.000000  0.000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.000000  0.000000  0.000000  0.000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.000000  0.000000  0.000000  0.000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.000000  0.000000  0.000000  0.000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.000000  0.000000  0.000000  0.000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000  0.000000  0.000000  0.000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.000000  0.000000  0.000000  0.000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000  0.000000  0.000000  0.000000  0.02387686  0.1135008</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.000000  0.000000  0.000000  0.000000  0.00000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -4.980054 -5.207286 -5.419203 -5.567743 -5.56339527 -5.5470742</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 1.3823     1.2892     1.2023     1.1212     1.0457     0.9752</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 34.5045286 33.0552204 31.7035907 30.4430564 29.2674778 28.1711293</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.0000000  0.0000000  0.0000000  0.6537605  0.6536077  0.6534728</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.1970807  0.2750276  0.3477211  0.4155154  0.4787405  0.5377045</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.0057259 -3.0055415 -3.0054223 -3.1060816 -3.1059939 -3.1059240</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                 0.1277     0.1191      0.1111      0.1036      0.0966</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 22.5967073 22.5997320 17.28075370 17.27842123 17.27674917</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           2.4560048  2.4555354  3.13409245  3.13398046  3.13383944</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.3819073 -0.3818796  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -0.6535520 -0.6537391  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.0000000  0.0000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.0000000  0.0000000  0.84909038  0.84905760  0.84902917</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.0000000  0.0000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.0000000  0.0000000 -0.02395547 -0.02394907 -0.02394394</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.6533538  0.6532491  0.62368324  0.62382228  0.62392831</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.0000000  0.0000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.1058685 -3.1058246 -2.76824106 -2.76853704 -2.76879591</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0901      0.0840      0.0784      0.0731      0.0682</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 16.72304386 16.72266922 16.72230727 16.72195758 16.72161974</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           4.13965988  4.13993538  4.14020144  4.14045838  4.14070652</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.33176301  1.33203038  1.33228856  1.33253788  1.33277863</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.5318538 -5.5176593 -5.5044213 -5.4920756 -5.4805619 -5.4698243</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 0.9095     0.8482     0.7910     0.7377     0.6880     0.6416</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 27.1486711 26.1951231 25.3058410 24.4764936 23.7030414 22.9817173</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.5926945  0.6439784  0.6918059  0.7364099  0.7780079  0.8168022</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.0000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.4598103 -5.4504712 -5.4417615 -5.4336388 -5.4260636 -5.4189989</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                0.5984     0.5580     0.5204     0.4854     0.4526     0.4221</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 22.309008 21.6816371 21.4642175 21.4642008 21.4642007 21.4642007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.852982  0.8867233  0.8984166  0.8984175  0.8984175  0.8984175</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.000000  0.0000000  0.0000000  0.0000000  0.0000000  0.0000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.412410 -5.4062659 -5.4041365 -5.4041363 -5.4041363 -5.4041363</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 0.3937     0.3672     0.3424     0.3193    0.2978      0.2777</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 21.4642007 21.4642007 21.4642007 19.0312813 15.552150 35.68921622</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.0000000  0.0000000  0.0000000  0.8206629  1.994001  2.22240807</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp           0.0000000  0.0000000  0.0000000  0.0000000  0.000000 -0.04605446</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.8984175  0.8984175  0.8984175  0.9651282  1.060544  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.0000000  0.0000000  0.0000000  0.0000000  0.000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.4041363 -5.4041363 -5.4041363 -5.1047227 -4.676631 -3.00506267</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.2590      0.2416      0.2253      0.2101      0.1959</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 35.68840369 35.68779768 35.67836247 35.63944618 30.23172255</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           2.22301358  2.22346520  2.23672148  2.28546223  2.13961585</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb         0.00000000  0.00000000 -0.01553863 -0.06498047 -0.52517142</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02359448  0.02359942  0.02360420  0.02360882  0.02361327</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.38907113  1.38916170  1.38924918  1.38933368  1.38941530</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.29533603 -1.29567591 -1.29600416 -1.29632118 -1.29662734</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.05268842 -0.05269254 -0.05269652 -0.05270037 -0.05270408</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.96304873  0.96315208  0.96325190  0.96334831  0.96344142</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         0.00000000  0.00000000  0.00000000  0.00000000  1.22846266</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.04605859 -0.04606168 -0.04587613 -0.04532502 -0.03951145</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.16914445 -5.16973065 -5.17029677 -5.17084349 -5.17137147</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0636      0.0593      0.0553      0.0516      0.0481</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 16.72129337 16.72097807 16.72067349 16.72037926 16.72009503</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           4.14094616  4.14117758  4.14140106  4.14161689  4.14182530</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.33301111  1.33323560  1.33345238  1.33366171  1.33386385</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.00469034 -3.00441264 -2.99839112 -2.97541270 -2.51988189</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.1827      0.1704      0.1589      0.1482      0.1382</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 30.23018068 30.22920516 30.22857683 30.22816415 30.22788762</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           2.13999490  2.14029359  2.14052423  2.14069975  2.14083192</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.52518399 -0.52518352 -0.52517804 -0.52517134 -0.52516509</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02361757  0.02362173  0.02362574  0.02362962  0.02363336</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.38949412  1.38957026  1.38964379  1.38971481  1.38978341</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.29692302 -1.29720858 -1.29748435 -1.29775067 -1.29800787</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.05270767 -0.05271113 -0.05271447 -0.05271769 -0.05272081</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.96353134  0.96361819  0.96370206  0.96378305  0.96386128</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.22868531  1.22880839  1.22887612  1.22891336  1.22893393</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.03951568 -0.03951879 -0.03952106 -0.03952271 -0.03952392</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.17188136 -5.17237377 -5.17284930 -5.17330852 -5.17375199</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0448      0.0418      0.0390      0.0364      0.0339</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 16.71982048 16.71955527 16.71929910 16.71905165 16.71881264</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           4.14202657  4.14222094  4.14240863  4.14258989  4.14276492</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.33405905  1.33424753  1.33442954  1.33460529  1.33477500</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02363697  0.02364046  0.02364383  0.02364708  0.02365023</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.38984965  1.38991363  1.38997543  1.39003510  1.39009274</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.29825625 -1.29849611 -1.29872775 -1.29895144 -1.29916747</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.05272382 -0.05272672 -0.05272952 -0.05273223 -0.05273484</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.96393682  0.96400978  0.96408023  0.96414827  0.96421398</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.17418024 -5.17459381 -5.17499318 -5.17537885 -5.17575128</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0316      0.0295      0.0275      0.0257      0.0239</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 16.71858178 16.71835880 16.71814343 16.71793542 20.58914489</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           4.14293394  4.14309717  4.14325479  4.14340699  3.88307632</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.33493887  1.33509712  1.33524992  1.33539747  1.36867163</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.00000000  0.00000000  0.00000000  0.00000000 -0.32550035</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02365326  0.02365619  0.02365902  0.02366175  0.02479288</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.39014840  1.39020215  1.39025406  1.39030419  1.24112016</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.29937608 -1.29957753 -1.29977207 -1.29995994 -1.48698259</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.05273737 -0.05273980 -0.05274216 -0.05274443 -0.04974073</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.96427743  0.96433871  0.96439788  0.96445503  0.92270922</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.00000000  0.00000000  0.00000000  0.00000000 -0.25223187</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.17611093 -5.17645823 -5.17679361 -5.17711748 -5.31694975</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0223      0.0208      0.0194      0.0181      0.0169</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 20.59298785 20.59659615 20.59998206 20.60315695 20.60613142</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           3.88262376  3.88218809  3.88176905  3.88136631  3.88097949</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.36854910  1.36842145  1.36828972  1.36815477  1.36801738</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -0.32581551 -0.32610829 -0.32638013 -0.32663238 -0.32686625</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02478932  0.02478579  0.02478229  0.02477882  0.02477538</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.24104563  1.24097025  1.24089465  1.24081940  1.24074499</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.48713444 -1.48725714 -1.48735388 -1.48742746 -1.48748037</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.04973302 -0.04972566 -0.04971863 -0.04971193 -0.04970552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.92263495  0.92255964  0.92248374  0.92240767  0.92233178</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -0.25263038 -0.25299501 -0.25332907 -0.25363543 -0.25391661</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.31674852 -5.31653294 -5.31630499 -5.31606644 -5.31581890</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0157      0.0147      0.0137      0.0128      0.0119</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 20.60891540 20.61151825 20.61394881 20.61621546 20.61832618</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           3.88060817  3.88025191  3.87991027  3.87958279  3.87926900</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.36787819  1.36773777  1.36759661  1.36745514  1.36731372</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -0.32708286 -0.32728324 -0.32746836 -0.32763910 -0.32779629</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02477198  0.02476861  0.02476527  0.02476198  0.02475873</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.24067181  1.24060023  1.24053050  1.24046286  1.24039747</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.48751478 -1.48753262 -1.48753559 -1.48752523 -1.48750289</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.04969940 -0.04969356 -0.04968797 -0.04968263 -0.04967753</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.92225633  0.92218157  0.92210770  0.92203488  0.92196324</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -0.25417482 -0.25441201 -0.25462991 -0.25483005 -0.25501379</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.31556377 -5.31530234 -5.31503577 -5.31476507 -5.31449119</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0111      0.0104      0.0097      0.0090      0.0084</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 20.62028858 20.62210990 20.62379708 20.62535679 20.62679538</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           3.87896845  3.87868068  3.87840526  3.87814176  3.87788974</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.36717268  1.36703229  1.36689280  1.36675442  1.36661734</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -0.32794072 -0.32807311 -0.32819415 -0.32830449 -0.32840474</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02475552  0.02475235  0.02474923  0.02474616  0.02474314</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.24033446  1.24027391  1.24021588  1.24016039  1.24010745</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.48746977 -1.48742697 -1.48737547 -1.48731615 -1.48724982</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.04967266 -0.04966800 -0.04966354 -0.04965929 -0.04965522</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.92189290  0.92182394  0.92175642  0.92169042  0.92162596</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -0.25518237 -0.25533689 -0.25547834 -0.25560763 -0.25572559</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.31421496 -5.31393714 -5.31365843 -5.31337944 -5.31310073</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0078      0.0073      0.0068      0.0064      0.0059</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 20.62811896 20.62933340 20.63044433 20.63145716 20.63237707</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           3.87764880  3.87741854  3.87719857  3.87698851  3.87678800</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.36648171  1.36634768  1.36621537  1.36608488  1.36595631</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -0.32849547 -0.32857724 -0.32865057 -0.32871594 -0.32877383</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02474016  0.02473724  0.02473437  0.02473155  0.02472878</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.24005705  1.24000914  1.23996370  1.23992066  1.23987996</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.48717721 -1.48709898 -1.48701576 -1.48692810 -1.48683651</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.04965133 -0.04964762 -0.04964408 -0.04964069 -0.04963746</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.92156307  0.92150178  0.92144211  0.92138404  0.92132758</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -0.25583297 -0.25593047 -0.25601873 -0.25609835 -0.25616988</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.31282281 -5.31254615 -5.31227114 -5.31199817 -5.31172758</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0055</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 20.63320904</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> am           3.87659667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> carb         1.36582974</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -0.32882469</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.02472607</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.23984154</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> gear        -1.48674147</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.04963438</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.92127273</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -0.25623383</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -5.31145967</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -2.51949173 -2.51921915 -2.51902709 -2.51889073 -2.51879324</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.1289      0.1202      0.1121      0.1046      0.0975</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 30.22769873 39.88028464 39.87951640 39.87866269 39.87775914</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           2.14093069  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.52515986 -0.68879654 -0.68879538 -0.68878296 -0.68876193</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl          0.00000000 -1.36881365 -1.36886003 -1.36885962 -1.36882248</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.22894543  1.24271598  1.24318529  1.24359372  1.24394614</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.03952479 -0.02304064 -0.02304962 -0.02305789 -0.02306543</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs           0.00000000 -2.72516490 -2.72598454 -2.72662832 -2.72712109</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -2.51872315 -2.82445949 -2.82412621 -2.82385807 -2.82364646</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0909      0.0848      0.0791      0.0738      0.0688</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 39.87683470 39.87591247 38.33040417 38.32896268 38.32773617</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.00000000  0.00000000  0.75346375  0.75391543  0.75430505</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.68873457 -0.68870279 -0.68320353 -0.68317407 -0.68314974</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.36875725 -1.36867129 -1.18468954 -1.18442575 -1.18419988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.24424748  1.24450265  1.17079065  1.17056920  1.17037099</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.02307225 -0.02307836 -0.02673684 -0.02673608 -0.02673522</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.00000000  0.00000000  0.00000000  0.00000000  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.72748539 -2.72774152 -2.39150541 -2.39064481 -2.38989040</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -2.82348350 -2.82336201 -2.59171430 -2.59177229 -2.59182611</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 0.0642      0.0598      0.0558     0.0520       0.0485</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 38.3266980 38.32582423 38.32509362 38.3244872 39.779660054</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.7546398  0.75492617  0.75517001  0.7553766  0.608705707</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.6831298 -0.68311375 -0.68310091 -0.6830908 -0.464613598</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.1840074 -1.18384413 -1.18370647 -1.1835911 -1.310058659</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.0000000  0.00000000  0.00000000  0.0000000  0.006958236</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.1701941  1.17003661  1.16989687  1.1697732  1.054678863</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.0000000  0.00000000  0.00000000  0.0000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.0267343 -0.02673334 -0.02673237 -0.0267314 -0.031988284</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.0000000  0.00000000  0.00000000  0.0000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.3892311 -2.38865693 -2.38815851 -2.3877274 -2.190743300</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -2.5918759 -2.59192166 -2.59196366 -2.5920020 -3.140233811</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   0.0453       0.0422       0.0394      0.0367       0.0342</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 39.781238825 39.782597079 39.783753507 39.78472569 39.785530121</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.608254852  0.607848494  0.607483582  0.60715720  0.606866566</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.464722600 -0.464829687 -0.464934501 -0.46503674 -0.465136143</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.310338860 -1.310589067 -1.310811467 -1.31100814 -1.311181052</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.006956058  0.006953857  0.006951646  0.00694944  0.006947249</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.054795880  1.054916546  1.055039774  1.05516459  1.055290135</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000000  0.000000000  0.000000000  0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.031983963 -0.031979994 -0.031976359 -0.03197304 -0.031970011</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000000  0.000000000  0.000000000  0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.191530969 -2.192264236 -2.192945548 -2.19357734 -2.194162040</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.140083666 -3.139924552 -3.139758397 -3.13958694 -3.139411743</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   0.0319       0.0298       0.0278       0.0259       0.0242</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 39.786182271 39.786696596 39.787086600 39.787364862 39.787543083</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.606609036  0.606382097  0.606183367  0.606010592  0.605861644</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.465232511 -0.465325674 -0.465415502 -0.465501899 -0.465584799</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.311332077 -1.311462979 -1.311575425 -1.311670985 -1.311751135</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.006945084  0.006942953  0.006940865  0.006938825  0.006936838</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.055415632  1.055540407  1.055663865  1.055785490  1.055904837</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000000  0.000000000  0.000000000  0.000000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.031967261 -0.031964769 -0.031962520 -0.031960496 -0.031958682</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000000  0.000000000  0.000000000  0.000000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.194702027 -2.195199652 -2.195657216 -2.196076965 -2.196461084</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.139234204 -3.139055570 -3.138876943 -3.138699297 -3.138523487</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   0.0225       0.0210       0.0196      0.0183       0.0170</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 39.787632127 39.787642056 39.787582173 39.78746106 39.787286630</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.605734517  0.605627322  0.605538286  0.60546575  0.605408152</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.465664164 -0.465739978 -0.465812248 -0.46588100 -0.465946267</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.311817262 -1.311870662 -1.311912551 -1.31194406 -1.311966246</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.006934911  0.006933045  0.006931244  0.00692951  0.006927845</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.056021525  1.056135232  1.056245691  1.05635268  1.056456038</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000000  0.000000000  0.000000000  0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.031957063 -0.031955625 -0.031954354 -0.03195324 -0.031952264</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000000  0.000000000  0.000000000  0.00000000  0.000000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.196811694 -2.197130847 -2.197420525 -2.19768263 -2.197919006</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.138350253 -3.138180236 -3.138013983 -3.13785196 -3.137694542</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   0.0159       0.0148       0.0138       0.0129       0.0120</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 39.787066129 39.786806213 39.786512961 39.786191915 40.565426987</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.605364044  0.605332071  0.605310971  0.605299574  0.433309878</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.466008113 -0.466066602 -0.466121812 -0.466173830 -0.565194865</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.311980090 -1.311986503 -1.311986330 -1.311980349 -1.332061990</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.006926249  0.006924723  0.006923267  0.006921881  0.006123253</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.056555620  1.056651332  1.056743111  1.056830920  1.117683263</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.000000000  0.000000000  0.000000000  0.000000000  0.160542554</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.031951420 -0.031950697 -0.031950084 -0.031949570 -0.032945679</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec         0.000000000  0.000000000  0.000000000  0.000000000 -0.081747328</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.198131396 -2.198321480 -2.198490862 -2.198641064 -2.270410194</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -3.137542051 -3.137394734 -3.137252783 -3.137116338 -2.923095330</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                  0.0112       0.0105       0.0098       0.0091       0.0085</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 40.56173227 40.558165306 40.554724713 40.551408932 40.548216243</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.43355791  0.433805945  0.434053465  0.434299998  0.434545108</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.56519749 -0.565191424 -0.565177266 -0.565155572 -0.565126882</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.33173258 -1.331416602 -1.331113783 -1.330823852 -1.330546527</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.00612421  0.006125242  0.006126344  0.006127508  0.006128728</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.11771312  1.117733461  1.117744876  1.117747939  1.117743199</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.16083634  0.161107717  0.161357648  0.161587082  0.161796941</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.03295176 -0.032957539 -0.032963014 -0.032968199 -0.032973103</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec        -0.08170607 -0.081661540 -0.081614050 -0.081563893 -0.081511346</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.27010012 -2.269791609 -2.269485192 -2.269181351 -2.268880526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -2.92305908 -2.923044585 -2.923050425 -2.923075248 -2.923117751</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   0.0079       0.0074       0.0069       0.0064       0.0060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 40.545144786 40.542192571 40.539357497 40.536637360 40.534029872</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.434788394  0.435029486  0.435268048  0.435503771  0.435736375</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.565091712 -0.565050557 -0.565003890 -0.564952165 -0.564895813</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.330281518 -1.330028528 -1.329787259 -1.329557406 -1.329338663</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.006129999  0.006131314  0.006132669  0.006134057  0.006135475</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.117731184  1.117712400  1.117687334  1.117656449  1.117620192</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.161988126  0.162161510  0.162317943  0.162458252  0.162583237</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.032977735 -0.032982106 -0.032986223 -0.032990096 -0.032993734</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec        -0.081456672 -0.081400122 -0.081341930 -0.081282322 -0.081221506</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.268583122 -2.268289507 -2.268000012 -2.267714940 -2.267434560</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -2.923176686 -2.923250853 -2.923339104 -2.923440341 -2.923553511</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                   0.0056       0.0052</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> (Intercept) 40.531532667 40.529143313</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> am           0.435965607  0.436191236</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> carb        -0.564835249 -0.564770865</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> cyl         -1.329130720 -1.328933268</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> disp         0.006136918  0.006138381</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> drat         1.117578989  1.117533246</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> gear         0.162693676  0.162790323</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> hp          -0.032997146 -0.033000340</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> qsec        -0.081159683 -0.081097039</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> vs          -2.267159115 -2.266888818</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> wt          -2.923677611 -2.923811681</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $iter</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1]   0   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   2   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [19]   1   1   1   1   1   1 177  39   1   1   1   1   1   1   1   1   1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [37]   1   1   8   7   7   7   7   7   7   7   7   5   1   1   1 152   1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [55]   1   1 102   1   1 237   1   1   1   1   1   1   1   1   1   1   1   1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [73]   1   1   1   1   1   1 120   1   1   1   1   1   1   1   1   1   1   1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1]   0   3   3   3   2   2   2   2   2   2   2   2   2   2   2   2   2   3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [19]   3   3   3   3   3   3   3   3   3   3   3   3   3   3   3   2   1   1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [37]   1   1   1   1  68  42  51   1   1   9  13  46   1   1   1   1   1   1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [55] 109   1   1   1   1   1  73   1   1   1   1   1   1  80   1   1   1   1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [73]   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1 117   1   1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [91]   1   1   1   1   1   1   1   1   1   1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $lambda</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 5.528159871 5.155580397 4.808111534 4.484060909 4.181850211 3.900007503</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [7] 3.637160050 3.392027636 3.163416326 2.950212653 2.751378194 2.565944513</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [13] 2.393008440 2.231727681 2.081316704 1.941042924 1.810223128 1.688220147</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [19] 1.574439760 1.468327789 1.369367411 1.277076630 1.191005940 1.110736126</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [25] 1.035876228 0.966061637 0.900952316 0.840231146 0.783602378 0.730790201</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [31] 0.681537387 0.635604048 0.592766463 0.552815987 0.515558040 0.480811153</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [37] 0.448406091 0.418185021 0.390000750 0.363716005 0.339202764 0.316341633</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [43] 0.295021265 0.275137819 0.256594451 0.239300844 0.223172768 0.208131670</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [49] 0.194104292 0.181022313 0.168822015 0.157443976 0.146832779 0.136936741</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [55] 0.127707663 0.119100594 0.111073613 0.103587623 0.096606164 0.090095232</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [61] 0.084023115 0.078360238 0.073079020 0.068153739 0.063560405 0.059276646</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [67] 0.055281599 0.051555804 0.048081115 0.044840609 0.041818502 0.039000075</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] 0.036371601 0.033920276 0.031634163 0.029502127 0.027513782 0.025659445</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [79] 0.023930084 0.022317277 0.020813167 0.019410429 0.018102231 0.016882201</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [85] 0.015744398 0.014683278 0.013693674 0.012770766 0.011910059 0.011107361</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [91] 0.010358762 0.009660616 0.009009523 0.008402311 0.007836024 0.007307902</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [97] 0.006815374 0.006356040 0.005927665 0.005528160</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 5.204330560 4.853576099 4.526461314 4.221392971 3.936885213 3.671552326</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [7] 3.424101988 3.193328974 2.978109289 2.777394690 2.590207583 2.415636261</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [13] 2.252830462 2.100997229 1.959397048 1.827340244 1.704183628 1.589327355</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [19] 1.482212011 1.382315882 1.289152418 1.202267860 1.121239030 1.045671272</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [25] 0.975196528 0.909471546 0.848176207 0.791011970 0.737700410 0.687981872</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [31] 0.641614196 0.598371547 0.558043307 0.520433056 0.485357610 0.452646131</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [37] 0.422139297 0.393688521 0.367155233 0.342410199 0.319332897 0.297810929</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [43] 0.277739469 0.259020758 0.241563626 0.225283046 0.210099723 0.195939705</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [49] 0.182734024 0.170418363 0.158932736 0.148221201 0.138231588 0.128915242</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [55] 0.120226786 0.112123903 0.104567127 0.097519653 0.090947155 0.084817621</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [61] 0.079101197 0.073770041 0.068798187 0.064161420 0.059837155 0.055804331</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [67] 0.052043306 0.048535761 0.045264613 0.042213930 0.039368852 0.036715523</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] 0.034241020 0.031933290 0.029781093 0.027773947 0.025902076 0.024156363</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [79] 0.022528305 0.021009972 0.019593970 0.018273402 0.017041836 0.015893274</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [85] 0.014822120 0.013823159 0.012891524 0.012022679 0.011212390 0.010456713</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [91] 0.009751965 0.009094715 0.008481762 0.007910120 0.007377004 0.006879819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [97] 0.006416142 0.005983715 0.005580433 0.005204331</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $penalty</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "MCP"</span>
@@ -537,310 +539,334 @@ Custom <code>lambda</code>, defaults to the lambda with the minimum CV error.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $convex.min</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 40</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $loss</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 854.0295 730.8288 627.7530 541.9062 470.7878 412.2404 364.4037 325.6747</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   [9] 294.6732 270.2120 251.2704 236.9722 226.5661 219.4081 214.9478 212.7147</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [17] 212.2579 212.2579 212.2579 212.2579 212.2579 212.2579 212.2579 212.2579</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [25] 191.6032 145.8575 145.8575 145.8575 145.8575 145.8575 145.8575 145.8575</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [33] 145.8575 145.8575 145.8575 145.8575 145.8575 145.8575 144.8918 143.6816</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [41] 142.7266 141.9861 141.4257 141.0163 140.7329 140.5543 140.4622 140.4402</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [49] 140.4402 140.4402 140.4402 132.5979 132.5979 132.5978 132.5978 132.5978</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [57] 126.9301 126.9301 126.9301 118.9541 118.9541 118.9540 118.9540 118.9540</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [65] 118.9540 118.9540 118.9539 118.9539 118.9539 118.9539 118.9539 118.9539</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [73] 118.9539 118.9539 118.9539 118.9538 118.9538 118.9538 118.6242 118.6242</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [81] 118.6241 118.6241 118.6241 118.6241 118.6241 118.6241 118.6241 118.6240</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [89] 118.6240 118.6240 118.6240 118.6240 118.6240 118.6240 118.6240 118.6240</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [97] 118.6240 118.6239 118.6239 118.6239</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [1] 725.62000 616.43025 525.07679 448.99283 385.96235 334.07325 291.67678</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   [8] 257.35225 229.87643 208.19702 191.40955 178.73747 169.51475 163.17086</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [15] 159.21777 157.23865 156.83381 153.92540 143.70731 135.17289 128.07866</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [22] 122.21491 117.40071 113.48009 110.31870 107.80089 105.82723 104.31225</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [29] 103.18263 102.37550 101.83704 101.52123 101.38880 101.37940 101.37940</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [36] 101.37940 101.37940 101.37940 101.37940 101.37940  97.25914  95.07248</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [43]  85.83367  85.83366  85.83366  85.64015  85.09131  80.08826  80.08826</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [50]  80.08825  80.08825  80.08825  80.08825  80.08825  73.78079  73.78078</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [57]  73.78077  73.78076  73.78076  73.78075  73.20803  73.20802  73.20801</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [64]  73.20801  73.20800  73.20800  73.20800  72.29964  72.29962  72.29961</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [71]  72.29960  72.29960  72.29959  72.29958  72.29958  72.29957  72.29957</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [78]  72.29956  72.29956  72.29956  72.29956  72.29955  72.29955  72.29955</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [85]  72.29955  72.29955  72.29955  72.23151  72.23150  72.23149  72.23148</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [92]  72.23147  72.23146  72.23145  72.23144  72.23144  72.23143  72.23143</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [99]  72.23142  72.23142</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $linear.predictors</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      5.5282   5.1556   4.8081   4.4841   4.1819   3.9000   3.6372   3.3920</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  20.30476 20.96943 21.58929 22.16738 22.70651 23.20931 23.67822 24.11552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.30476 20.36256 20.41646 20.46673 20.51361 20.55733 20.59811 20.63613</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  20.30476 20.36256 20.41646 20.46673 20.51361 20.55733 20.59811 20.63613</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  20.30476 20.96943 21.58929 22.16738 22.70651 23.20931 23.67822 24.11552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  20.30476 20.36256 20.41646 20.46673 20.51361 20.55733 20.59811 20.63613</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 20.30476 20.96943 21.58929 22.16738 22.70651 23.20931 23.67822 24.11552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 20.30476 20.96943 21.58929 22.16738 22.70651 23.20931 23.67822 24.11552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 20.30476 20.96943 21.58929 22.16738 22.70651 23.20931 23.67822 24.11552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 20.30476 20.96943 21.58929 22.16738 22.70651 23.20931 23.67822 24.11552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 20.30476 20.96943 21.58929 22.16738 22.70651 23.20931 23.67822 24.11552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 20.30476 19.75569 19.24363 18.76607 18.32071 17.90535 17.51800 17.15674</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.30476 20.96943 21.58929 22.16738 22.70651 23.20931 23.67822 24.11552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      3.1634   2.9502   2.7514   2.5659   2.3930   2.2317   2.0813   1.9410</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  24.52335 24.90370 25.25841 25.58921 25.89772 26.18544 26.45377 26.70401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.67160 20.70467 20.73551 20.76428 20.79111 20.81613 20.83946 20.86122</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  20.67160 20.70467 20.73551 20.76428 20.79111 20.81613 20.83946 20.86122</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  24.52335 24.90370 25.25841 25.58921 25.89772 26.18544 26.45377 26.70401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  20.67160 20.70467 20.73551 20.76428 20.79111 20.81613 20.83946 20.86122</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 24.52335 24.90370 25.25841 25.58921 25.89772 26.18544 26.45377 26.70401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 24.52335 24.90370 25.25841 25.58921 25.89772 26.18544 26.45377 26.70401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 24.52335 24.90370 25.25841 25.58921 25.89772 26.18544 26.45377 26.70401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 24.52335 24.90370 25.25841 25.58921 25.89772 26.18544 26.45377 26.70401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 24.52335 24.90370 25.25841 25.58921 25.89772 26.18544 26.45377 26.70401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.81984 16.50564 16.21262 15.93935 15.68449 15.44681 15.22515 15.01843</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 24.52335 24.90370 25.25841 25.58921 25.89772 26.18544 26.45377 26.70401</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      1.8102   1.6882   1.5744   1.4683   1.3694   1.2771   1.1910   1.1107</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.87647 20.87647 20.87647 20.87647 20.87647 20.87647 20.87647 20.87647</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  20.87647 20.87647 20.87647 20.87647 20.87647 20.87647 20.87647 20.87647</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  20.87647 20.87647 20.87647 20.87647 20.87647 20.87647 20.87647 20.87647</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353 14.87353</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941 26.87941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      1.0359   0.9661   0.9010   0.8402   0.7836   0.7308   0.6815   0.6356</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.85724 26.74589 26.74571 26.74559 26.74551 26.74546 26.74543 26.74541</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.84066 20.66560 20.66556 20.66554 20.66552 20.66551 20.66550 20.66550</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  20.71270 19.91302 19.91291 19.91283 19.91278 19.91274 19.91272 19.91271</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  26.42374 24.19635 24.19589 24.19560 24.19540 24.19527 24.19519 24.19513</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  20.72315 19.97446 19.97435 19.97427 19.97423 19.97419 19.97417 19.97416</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  14.84498 14.70818 14.70830 14.70838 14.70843 14.70846 14.70848 14.70850</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  14.99644 15.59898 15.59920 15.59934 15.59943 15.59949 15.59953 15.59956</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  14.22868 11.08354 11.08326 11.08309 11.08297 11.08289 11.08284 11.08281</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  14.17906 10.79172 10.79142 10.79122 10.79109 10.79100 10.79094 10.79091</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 26.91991 27.11449 27.11435 27.11426 27.11420 27.11416 27.11414 27.11412</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 27.11055 28.23568 28.23566 28.23564 28.23564 28.23563 28.23563 28.23563</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 15.13224 16.39763 16.39793 16.39813 16.39826 16.39834 16.39840 16.39844</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 15.17663 16.65873 16.65906 16.65927 16.65941 16.65951 16.65957 16.65961</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 14.96510 15.41468 15.41487 15.41500 15.41508 15.41514 15.41517 15.41520</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 14.96249 15.39932 15.39951 15.39964 15.39972 15.39978 15.39981 15.39984</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 27.05832 27.92850 27.92845 27.92842 27.92839 27.92838 27.92837 27.92836</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 26.95125 27.29880 27.29868 27.29860 27.29855 27.29851 27.29849 27.29848</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 27.27873 29.22477 29.22486 29.22492 29.22496 29.22498 29.22500 29.22501</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 15.31504 17.47274 17.47315 17.47343 17.47361 17.47372 17.47380 17.47385</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 15.10612 16.24404 16.24433 16.24451 16.24464 16.24472 16.24477 16.24481</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 26.61698 25.33289 25.33256 25.33234 25.33220 25.33210 25.33204 25.33200</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.5928   0.5528   0.5156   0.4808   0.4484   0.4182   0.3900   0.3637</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.74539 26.74538 26.74538 26.74537 26.74537 26.74537 26.76004 26.78124</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.66550 20.66549 20.66549 20.66549 20.66549 20.66549 20.71849 20.79395</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  19.91270 19.91269 19.91269 19.91268 19.91268 19.91268 19.96708 20.04466</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  24.19510 24.19507 24.19506 24.19504 24.19504 24.19503 24.17863 24.15612</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.97415 19.97414 19.97414 19.97414 19.97414 19.97414 19.92103 19.84570</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  14.70851 14.70851 14.70852 14.70852 14.70852 14.70852 14.72803 14.75557</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  15.59957 15.59958 15.59959 15.59960 15.59960 15.59960 15.61747 15.64249</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  11.08278 11.08277 11.08276 11.08275 11.08275 11.08275 11.07317 11.06004</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.79088 10.79087 10.79086 10.79085 10.79084 10.79084 10.78180 10.76950</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 27.11411 27.11410 27.11410 27.11409 27.11409 27.11409 27.12808 27.14824</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 28.23562 28.23562 28.23562 28.23562 28.23562 28.23562 28.24754 28.26453</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.39846 16.39848 16.39849 16.39849 16.39850 16.39850 16.45068 16.52436</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 16.65964 16.65965 16.65966 16.65967 16.65968 16.65968 16.71138 16.78432</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 15.41521 15.41522 15.41523 15.41524 15.41524 15.41524 15.39765 15.37228</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 15.39985 15.39986 15.39987 15.39987 15.39988 15.39988 15.45391 15.53041</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 27.92836 27.92836 27.92835 27.92835 27.92835 27.92835 27.94084 27.95870</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 27.29847 27.29846 27.29846 27.29845 27.29845 27.29845 27.27631 27.24503</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 29.22502 29.22502 29.22502 29.22503 29.22503 29.22503 29.19932 29.16260</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.47389 17.47391 17.47392 17.47393 17.47394 17.47394 17.45255 17.42136</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.24483 16.24484 16.24485 16.24486 16.24486 16.24487 16.08256 15.85119</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 25.33197 25.33196 25.33194 25.33194 25.33193 25.33193 25.31342 25.28770</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.3392   0.3163   0.2950   0.2751   0.2566   0.2393   0.2232   0.2081</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.80116 26.81973 26.83705 26.85321 26.86827 26.88232 26.89543 26.90556</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.86427 20.92982 20.99095 21.04796 21.10113 21.15071 21.19696 21.23322</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  20.11704 20.18451 20.24744 20.30612 20.36085 20.41189 20.45949 20.49675</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  24.13560 24.11648 24.09865 24.08203 24.06652 24.05206 24.03858 24.02760</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.77565 19.71034 19.64945 19.59265 19.53968 19.49029 19.44422 19.40797</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  14.78111 14.80491 14.82711 14.84781 14.86711 14.88512 14.90191 14.91519</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  15.66559 15.68711 15.70718 15.72591 15.74336 15.75965 15.77483 15.78693</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  11.04808 11.03694 11.02655 11.01686 11.00782 10.99939 10.99153 10.98513</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.75834 10.74794 10.73825 10.72921 10.72077 10.71291 10.70558 10.69956</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 27.16715 27.18478 27.20122 27.21656 27.23086 27.24420 27.25664 27.26628</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 28.28037 28.29513 28.30890 28.32175 28.33372 28.34489 28.35531 28.36347</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.59270 16.65638 16.71578 16.77117 16.82283 16.87101 16.91594 16.95146</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 16.85194 16.91496 16.97373 17.02855 17.07966 17.12734 17.17180 17.20697</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 15.34846 15.32625 15.30554 15.28622 15.26821 15.25140 15.23574 15.22360</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 15.60147 15.66771 15.72949 15.78710 15.84083 15.89094 15.93767 15.97451</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 27.97538 27.99093 28.00543 28.01896 28.03157 28.04333 28.05430 28.06287</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 27.21601 27.18897 27.16375 27.14022 27.11829 27.09783 27.07875 27.06367</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 29.12831 29.09634 29.06653 29.03873 29.01280 28.98862 28.96606 28.94844</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.39191 17.36444 17.33882 17.31493 17.29264 17.27186 17.25248 17.23763</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 15.63542 15.43427 15.24667 15.07172 14.90857 14.75640 14.61450 14.50336</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 25.26407 25.24205 25.22151 25.20236 25.18450 25.16784 25.15230 25.13983</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.1941   0.1810   0.1688   0.1574   0.1468   0.1369   0.1277   0.1191</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.90572 26.90581 26.90587 27.00992 27.00992 27.00991 27.00990 27.00988</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  21.23330 21.23329 21.23325 21.00920 21.00924 21.00928 21.00932 21.00935</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  20.49690 20.49693 20.49692 20.75814 20.75809 20.75804 20.75800 20.75796</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  24.02797 24.02824 24.02842 24.39675 24.39684 24.39692 24.39700 24.39707</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.40801 19.40811 19.40820 18.41904 18.41937 18.41968 18.41995 18.42020</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  14.91511 14.91503 14.91497 14.95018 14.95013 14.95008 14.95004 14.95001</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  15.78677 15.78663 15.78654 16.24320 16.24303 16.24288 16.24276 16.24265</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  10.98535 10.98551 10.98562 11.28218 11.28218 11.28217 11.28215 11.28214</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.69981 10.69999 10.70011 10.62100 10.62109 10.62116 10.62122 10.62127</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 27.26641 27.26648 27.26652 27.94488 27.94474 27.94461 27.94449 27.94438</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 28.36350 28.36350 28.36350 29.35972 29.35948 29.35926 29.35907 29.35890</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.95126 16.95105 16.95089 16.69403 16.69398 16.69393 16.69390 16.69387</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 17.20674 17.20652 17.20635 17.23916 17.23904 17.23893 17.23884 17.23876</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 15.22342 15.22333 15.22327 13.98159 13.98186 13.98209 13.98231 13.98250</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 15.97440 15.97425 15.97413 15.80223 15.80218 15.80213 15.80210 15.80206</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 28.06293 28.06295 28.06296 28.39535 28.39527 28.39520 28.39513 28.39507</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 27.06375 27.06383 27.06390 25.93833 25.93864 25.93890 25.93914 25.93935</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 28.94834 28.94831 28.94830 28.01659 28.01681 28.01701 28.01719 28.01735</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.23726 17.23704 17.23690 17.92550 17.92520 17.92493 17.92469 17.92448</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 14.50297 14.50292 14.50296 15.22044 15.22029 15.22016 15.22005 15.21996</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 25.14009 25.14029 25.14043 25.19258 25.19265 25.19271 25.19276 25.19279</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.1111   0.1036   0.0966   0.0901   0.0840   0.0784   0.0731   0.0682</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.64041 26.64034 26.64026 25.93915 25.93902 25.93890 25.93878 25.93866</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.48536 20.48538 20.48541 20.84165 20.84175 20.84185 20.84194 20.84203</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  20.14168 20.14172 20.14175 19.36671 19.36658 19.36645 19.36632 19.36620</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  23.89580 23.89620 23.89652 23.73810 23.73808 23.73806 23.73804 23.73802</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.55332 19.55317 19.55307 19.62960 19.62949 19.62938 19.62928 19.62918</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  15.16082 15.16076 15.16071 13.83884 13.83857 13.83830 13.83803 13.83778</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  16.33782 16.33793 16.33802 15.91573 15.91568 15.91563 15.91559 15.91555</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  11.53828 11.53811 11.53795 12.74714 12.74735 12.74756 12.74775 12.74794</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.58187 10.58175 10.58162 10.06125 10.06112 10.06098 10.06086 10.06073</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 28.35106 28.35096 28.35086 28.43842 28.43844 28.43846 28.43848 28.43849</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 29.77248 29.77253 29.77257 30.80711 30.80737 30.80762 30.80785 30.80808</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.80825 16.80809 16.80799 16.98542 16.98545 16.98547 16.98550 16.98552</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 17.64288 17.64279 17.64275 18.05033 18.05041 18.05049 18.05057 18.05065</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 13.55968 13.55980 13.55992 13.68579 13.68587 13.68594 13.68601 13.68608</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 15.69366 15.69358 15.69353 16.54084 16.54102 16.54120 16.54137 16.54154</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 28.72914 28.72904 28.72895 29.26639 29.26650 29.26662 29.26672 29.26683</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 26.48784 26.48752 26.48727 26.26785 26.26768 26.26751 26.26735 26.26720</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 27.26085 27.26090 27.26096 27.03100 27.03094 27.03088 27.03083 27.03078</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.94185 17.94203 17.94217 17.52489 17.52483 17.52478 17.52472 17.52467</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 14.61870 14.61926 14.61968 15.01542 15.01561 15.01579 15.01596 15.01612</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 25.19826 25.19814 25.19802 24.70835 24.70824 24.70813 24.70803 24.70793</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.0636   0.0593   0.0553   0.0516   0.0481   0.0448   0.0418   0.0390</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  25.93855 25.93844 25.93834 25.93824 25.93814 25.93805 25.93796 25.93787</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.84212 20.84220 20.84228 20.84236 20.84244 20.84251 20.84258 20.84265</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  19.36608 19.36597 19.36586 19.36575 19.36565 19.36555 19.36546 19.36537</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  23.73801 23.73799 23.73798 23.73796 23.73795 23.73793 23.73792 23.73791</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.62908 19.62898 19.62889 19.62880 19.62872 19.62863 19.62855 19.62848</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  13.83754 13.83731 13.83708 13.83686 13.83665 13.83644 13.83625 13.83606</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  15.91550 15.91546 15.91543 15.91539 15.91535 15.91532 15.91529 15.91525</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  12.74813 12.74830 12.74848 12.74864 12.74880 12.74895 12.74910 12.74925</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.06061 10.06050 10.06039 10.06028 10.06018 10.06008 10.05998 10.05989</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 28.43851 28.43852 28.43854 28.43855 28.43857 28.43858 28.43859 28.43860</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 30.80831 30.80852 30.80873 30.80893 30.80912 30.80931 30.80949 30.80966</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.98554 16.98556 16.98558 16.98560 16.98562 16.98564 16.98566 16.98567</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 18.05073 18.05080 18.05087 18.05093 18.05100 18.05106 18.05112 18.05118</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 13.68615 13.68621 13.68627 13.68633 13.68639 13.68645 13.68650 13.68655</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 16.54170 16.54186 16.54201 16.54215 16.54229 16.54243 16.54256 16.54268</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 29.26693 29.26703 29.26712 29.26721 29.26730 29.26738 29.26747 29.26754</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 26.26705 26.26691 26.26677 26.26663 26.26650 26.26638 26.26626 26.26614</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 27.03073 27.03068 27.03063 27.03059 27.03054 27.03050 27.03046 27.03042</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.52462 17.52457 17.52452 17.52448 17.52443 17.52439 17.52435 17.52431</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 15.01629 15.01644 15.01659 15.01674 15.01688 15.01701 15.01714 15.01727</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 24.70783 24.70774 24.70765 24.70757 24.70748 24.70740 24.70733 24.70725</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.0364   0.0339   0.0316   0.0295   0.0275   0.0257   0.0239   0.0223</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  25.93778 25.93770 25.93762 25.93755 25.93747 25.93740 26.00508 26.00521</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.84271 20.84278 20.84284 20.84290 20.84295 20.84301 20.88284 20.88272</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  19.36528 19.36519 19.36511 19.36503 19.36495 19.36488 19.33328 19.33325</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  23.73789 23.73788 23.73787 23.73786 23.73785 23.73784 23.83663 23.83684</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.62840 19.62833 19.62826 19.62819 19.62813 19.62807 19.40831 19.40816</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  13.83587 13.83570 13.83552 13.83536 13.83520 13.83505 13.74015 13.74035</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  15.91522 15.91519 15.91516 15.91514 15.91511 15.91508 15.83569 15.83579</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  12.74938 12.74952 12.74965 12.74977 12.74989 12.75001 12.81708 12.81686</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.05980 10.05971 10.05963 10.05955 10.05947 10.05939 10.13069 10.13082</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 28.43862 28.43863 28.43864 28.43865 28.43866 28.43867 28.33867 28.33859</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 30.80983 30.80999 30.81015 30.81030 30.81045 30.81059 30.71119 30.71102</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.98569 16.98571 16.98572 16.98574 16.98575 16.98577 16.96050 16.96039</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 18.05124 18.05129 18.05134 18.05139 18.05144 18.05149 17.94614 17.94601</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 13.68660 13.68665 13.68670 13.68674 13.68679 13.68683 13.92115 13.92152</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 16.54281 16.54292 16.54304 16.54315 16.54325 16.54335 16.58523 16.58506</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 29.26762 29.26769 29.26777 29.26783 29.26790 29.26796 29.22915 29.22907</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 26.26603 26.26592 26.26581 26.26571 26.26561 26.26552 26.45796 26.45822</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 27.03038 27.03034 27.03031 27.03027 27.03024 27.03021 27.18578 27.18581</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.52427 17.52423 17.52420 17.52416 17.52413 17.52410 17.24082 17.24047</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 15.01739 15.01751 15.01762 15.01773 15.01783 15.01794 15.06580 15.06581</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 24.70718 24.70711 24.70704 24.70698 24.70691 24.70685 24.76787 24.76804</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.0208   0.0194   0.0181   0.0169   0.0157   0.0147   0.0137   0.0128</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.00534 26.00547 26.00559 26.00572 26.00583 26.00595 26.00606 26.00617</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.88261 20.88250 20.88240 20.88230 20.88221 20.88212 20.88203 20.88195</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  19.33324 19.33323 19.33324 19.33325 19.33326 19.33328 19.33331 19.33333</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  23.83702 23.83720 23.83735 23.83750 23.83763 23.83776 23.83787 23.83798</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.40802 19.40791 19.40780 19.40771 19.40764 19.40757 19.40752 19.40748</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  13.74055 13.74075 13.74095 13.74115 13.74134 13.74153 13.74172 13.74191</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  15.83588 15.83597 15.83605 15.83613 15.83621 15.83628 15.83634 15.83641</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  12.81664 12.81644 12.81623 12.81604 12.81584 12.81565 12.81547 12.81529</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.13094 10.13107 10.13118 10.13130 10.13141 10.13152 10.13163 10.13174</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 28.33852 28.33845 28.33838 28.33832 28.33826 28.33821 28.33815 28.33810</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 30.71084 30.71067 30.71049 30.71031 30.71014 30.70997 30.70979 30.70963</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.96030 16.96021 16.96013 16.96005 16.95998 16.95991 16.95984 16.95978</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 17.94588 17.94576 17.94564 17.94553 17.94542 17.94532 17.94522 17.94513</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 13.92186 13.92217 13.92246 13.92273 13.92297 13.92319 13.92340 13.92358</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 16.58489 16.58472 16.58456 16.58441 16.58426 16.58411 16.58396 16.58382</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 29.22898 29.22889 29.22880 29.22872 29.22863 29.22855 29.22847 29.22839</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 26.45847 26.45870 26.45893 26.45914 26.45935 26.45954 26.45973 26.45991</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 27.18584 27.18588 27.18592 27.18596 27.18600 27.18604 27.18608 27.18612</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.24016 17.23987 17.23960 17.23936 17.23913 17.23893 17.23874 17.23857</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 15.06581 15.06581 15.06579 15.06577 15.06573 15.06570 15.06566 15.06561</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 24.76819 24.76834 24.76848 24.76862 24.76875 24.76888 24.76900 24.76912</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.0119   0.0111   0.0104   0.0097   0.0090   0.0084   0.0078   0.0073</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.00628 26.00638 26.00648 26.00658 26.00667 26.00676 26.00685 26.00693</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.88186 20.88178 20.88171 20.88163 20.88156 20.88149 20.88142 20.88135</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  19.33337 19.33340 19.33344 19.33348 19.33352 19.33356 19.33361 19.33365</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  23.83808 23.83817 23.83825 23.83833 23.83840 23.83846 23.83852 23.83858</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.40744 19.40741 19.40739 19.40738 19.40738 19.40738 19.40739 19.40740</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  13.74209 13.74227 13.74245 13.74263 13.74281 13.74298 13.74315 13.74332</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  15.83647 15.83653 15.83659 15.83665 15.83670 15.83675 15.83681 15.83686</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  12.81511 12.81494 12.81477 12.81461 12.81445 12.81429 12.81414 12.81399</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.13184 10.13194 10.13203 10.13213 10.13222 10.13231 10.13239 10.13247</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 28.33806 28.33802 28.33798 28.33794 28.33790 28.33787 28.33784 28.33782</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 30.70946 30.70930 30.70914 30.70898 30.70883 30.70868 30.70853 30.70839</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.95973 16.95968 16.95962 16.95958 16.95953 16.95949 16.95945 16.95941</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 17.94504 17.94495 17.94487 17.94479 17.94471 17.94464 17.94457 17.94451</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 13.92375 13.92391 13.92405 13.92418 13.92429 13.92440 13.92449 13.92458</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 16.58368 16.58354 16.58340 16.58327 16.58314 16.58302 16.58289 16.58277</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 29.22831 29.22823 29.22816 29.22808 29.22801 29.22794 29.22787 29.22781</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 26.46008 26.46024 26.46040 26.46054 26.46069 26.46082 26.46095 26.46107</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 27.18616 27.18619 27.18623 27.18626 27.18629 27.18632 27.18635 27.18638</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.23842 17.23828 17.23815 17.23803 17.23793 17.23783 17.23775 17.23767</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 15.06556 15.06551 15.06545 15.06539 15.06533 15.06527 15.06521 15.06515</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 24.76923 24.76934 24.76945 24.76955 24.76965 24.76974 24.76983 24.76992</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      0.0068   0.0064   0.0059   0.0055</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.00702 26.00709 26.00717 26.00724</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.88128 20.88121 20.88115 20.88109</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  19.33370 19.33374 19.33379 19.33384</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  23.83863 23.83868 23.83872 23.83876</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  19.40741 19.40744 19.40746 19.40749</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  13.74348 13.74364 13.74380 13.74396</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  15.83691 15.83695 15.83700 15.83704</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  12.81384 12.81370 12.81356 12.81342</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  10.13255 10.13263 10.13271 10.13278</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 28.33779 28.33777 28.33775 28.33773</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 30.70825 30.70812 30.70798 30.70786</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12 16.95937 16.95934 16.95931 16.95928</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 17.94444 17.94438 17.94433 17.94427</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14 13.92465 13.92472 13.92478 13.92483</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15 16.58265 16.58253 16.58242 16.58231</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 29.22774 29.22768 29.22762 29.22756</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 26.46119 26.46130 26.46141 26.46151</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 27.18640 27.18642 27.18644 27.18646</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19 17.23761 17.23755 17.23750 17.23745</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20 15.06508 15.06501 15.06495 15.06488</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 21 24.77000 24.77009 24.77016 24.77024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    5.2043   4.8536   4.5265   4.2214   3.9369   3.6716   3.4241   3.1933</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    19.6 20.17137 20.70423 21.20117 21.66463 22.09685 22.49993 22.87586</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    19.6 19.66760 19.73064 19.78943 19.84426 19.89540 19.94309 19.98756</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    19.6 19.54095 19.48588 19.43453 19.38663 19.34196 19.30031 19.26146</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    19.6 19.52969 19.46413 19.40298 19.34595 19.29277 19.24317 19.19691</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    19.6 19.68167 19.75784 19.82887 19.89511 19.95689 20.01451 20.06824</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    19.6 19.70418 19.80135 19.89196 19.97647 20.05528 20.12878 20.19733</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7    19.6 19.54095 19.48588 19.43453 19.38663 19.34196 19.30031 19.26146</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8    19.6 19.54095 19.48588 19.43453 19.38663 19.34196 19.30031 19.26146</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9    19.6 19.18634 18.80057 18.44079 18.10526 17.79234 17.50052 17.22836</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10   19.6 19.37772 19.17042 18.97709 18.79679 18.62865 18.47183 18.32559</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11   19.6 18.52216 17.51695 16.57950 15.70523 14.88988 14.12948 13.42033</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12   19.6 18.42422 17.32768 16.30504 15.35133 14.46189 13.63240 12.85881</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13   19.6 20.23891 20.83476 21.39046 21.90870 22.39201 22.84275 23.26311</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14   19.6 20.56819 21.47113 22.31321 23.09854 23.83095 24.51399 25.15099</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15   19.6 19.49592 19.39886 19.30834 19.22392 19.14519 19.07176 19.00329</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16   19.6 19.54377 19.49132 19.44241 19.39680 19.35426 19.31459 19.27759</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17   19.6 19.31580 19.05076 18.80358 18.57306 18.35808 18.15758 17.97060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18   19.6 19.31299 19.04532 18.79570 18.56289 18.34578 18.14330 17.95447</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19   19.6 20.62560 21.58209 22.47410 23.30600 24.08184 24.80538 25.48016</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20   19.6 19.69293 19.77959 19.86042 19.93579 20.00609 20.07165 20.13279</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21   19.6 19.91808 20.21471 20.49136 20.74936 20.98997 21.21437 21.42364</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      2.9781   2.7774   2.5902   2.4156    2.2528    2.1010    1.9594    1.8273</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  23.22644 23.55340 23.85832 24.14269 24.407897 24.655229 24.885891 25.101007</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.02904 20.06772 20.10380 20.13744 20.168819 20.198081 20.225370 20.250820</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  19.22523 19.19144 19.15992 19.13054 19.103129 19.077569 19.053731 19.031500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  19.15378 19.11354 19.07602 19.04103 19.008401 18.977968 18.949585 18.923116</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  20.11835 20.16509 20.20867 20.24932 20.287229 20.322582 20.355552 20.386301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  20.26126 20.32087 20.37647 20.42833 20.476685 20.521784 20.563844 20.603069</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  19.22523 19.19144 19.15992 19.13054 19.103129 19.077569 19.053731 19.031500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  19.22523 19.19144 19.15992 19.13054 19.103129 19.077569 19.053731 19.031500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  16.97454 16.73783 16.51708 16.31120 16.119197 15.940135 15.773141 15.617402</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 18.18920 18.06200 17.94338 17.83275 17.729573 17.633353 17.543618 17.459931</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 12.75898 12.14219 11.56698 11.03054 10.530245 10.063672  9.628544  9.222743</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 12.13736 11.46453 10.83705 10.25186  9.706111  9.197142  8.722476  8.279801</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 23.65514 24.02075 24.36172 24.67971 24.976265 25.252835 25.510765 25.751311</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 25.74506 26.29910 26.81579 27.29766 27.747060 28.166167 28.557027 28.921545</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 18.93943 18.87987 18.82433 18.77253 18.724217 18.679164 18.637148 18.597964</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 19.24309 19.21091 19.18090 19.15291 19.126811 19.102469 19.079767 19.058596</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 17.79622 17.63359 17.48193 17.34048 17.208569 17.085547 16.970817 16.863819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 17.77836 17.61412 17.46095 17.31811 17.184887 17.060647 16.944780 16.836723</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 26.10946 26.69635 27.24368 27.75413 28.230172 28.674132 29.088170 29.474304</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 20.18981 20.24298 20.29257 20.33882 20.381957 20.422183 20.459698 20.494685</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 21.61881 21.80083 21.97057 22.12888 22.276517 22.414205 22.542612 22.662366</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       1.7042    1.5893    1.4822    1.3823    1.2892    1.2023    1.1212</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  25.251790 25.262271 25.301612 25.338299 25.372514 25.404424 25.434182</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.268659 20.302850 20.431186 20.550867 20.662482 20.766575 20.863652</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  19.015917 18.993304 18.908422 18.829265 18.755442 18.686595 18.622388</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  18.904562 18.958442 19.160683 19.349286 19.525177 19.689214 19.842196</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  20.407853 20.455306 20.633423 20.799529 20.954439 21.098909 21.233643</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  20.630563 20.747084 21.184458 21.592337 21.972726 22.327478 22.658320</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  19.015917 19.023866 19.053703 19.081528 19.107478 19.131678 19.154248</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  19.015917 19.038192 19.121804 19.199776 19.272494 19.340311 19.403557</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  15.508239 15.497438 15.456896 15.419087 15.383827 15.350944 15.320276</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 17.401272 17.393768 17.365601 17.339334 17.314837 17.291991 17.270685</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  8.938302  8.946480  8.977179  9.005807  9.032505  9.057405  9.080626</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  7.969514  7.974629  7.993827  8.011731  8.028428  8.044000  8.058522</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 25.919919 25.950412 26.064871 26.171611 26.271157 26.363994 26.450575</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 29.177049 29.182315 29.202084 29.220519 29.237712 29.253746 29.268699</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 18.570498 18.544651 18.447631 18.357154 18.272775 18.194083 18.120695</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 19.043756 19.027806 18.967938 18.912107 18.860038 18.811479 18.766193</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 16.788820 16.729504 16.506856 16.299223 16.105584 15.924996 15.756578</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.760981 16.740845 16.665262 16.594776 16.529041 16.467736 16.410563</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 29.744959 29.711101 29.584014 29.465497 29.354968 29.251889 29.155756</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 20.519208 20.435251 20.120110 19.826222 19.552141 19.296532 19.058150</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 22.746305 22.684486 22.452441 22.236044 22.034232 21.846021 21.670495</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       1.0457    0.9752    0.9095    0.8482    0.7910    0.7377    0.6880</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  25.461935 25.487818 25.511956 25.534467 25.555461 25.575040 25.593300</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.954187 21.038620 21.117362 21.190798 21.259284 21.323154 21.382720</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  18.562508 18.506664 18.454584 18.406014 18.360717 18.318473 18.279076</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  19.984867 20.117922 20.242010 20.357735 20.465661 20.566312 20.660180</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  21.359296 21.476480 21.585766 21.687687 21.782739 21.871384 21.954056</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  22.966866 23.254616 23.522973 23.773243 24.006646 24.224319 24.427321</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  19.175296 19.194926 19.213233 19.230306 19.246229 19.261078 19.274926</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  19.462541 19.517549 19.568850 19.616693 19.661312 19.702924 19.741731</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  15.291676 15.265003 15.240128 15.216929 15.195294 15.175116 15.156299</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 17.250815 17.232284 17.215002 17.198885 17.183854 17.169836 17.156762</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  9.102282  9.122479  9.141314  9.158880  9.175262  9.190540  9.204789</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  8.072066  8.084697  8.096476  8.107462  8.117707  8.127262  8.136172</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 26.531320 26.606623 26.676850 26.742345 26.803426 26.860390 26.913514</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 29.282645 29.295650 29.307780 29.319091 29.329641 29.339479 29.348654</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 18.052252 17.988423 17.928895 17.873379 17.821605 17.773321 17.728290</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.723959 18.684571 18.647838 18.613580 18.581632 18.551836 18.524049</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 15.599511 15.453030 15.316422 15.189020 15.070205 14.959398 14.856058</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.357243 16.307517 16.261142 16.217892 16.177558 16.139942 16.104861</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 29.066102 28.982491 28.904515 28.831794 28.763975 28.700726 28.641740</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 18.835834 18.628502 18.435143 18.254816 18.086642 17.929803 17.783534</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 21.506799 21.354136 21.211761 21.078982 20.955152 20.839668 20.731967</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.6416    0.5984    0.5580    0.5204    0.4854    0.4526    0.4221</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  25.610329 25.626210 25.641021 25.646154 25.646154 25.646154 25.646154</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  21.438271 21.490078 21.538394 21.555138 21.555139 21.555139 21.555139</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  18.242335 18.208069 18.176113 18.165039 18.165038 18.165038 18.165038</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  20.747722 20.829363 20.905503 20.931889 20.931891 20.931891 20.931891</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  22.031155 22.103058 22.170115 22.193354 22.193356 22.193356 22.193356</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  24.616641 24.793202 24.957864 25.014928 25.014932 25.014932 25.014932</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  19.287842 19.299886 19.311119 19.315012 19.315012 19.315012 19.315012</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  19.777923 19.811675 19.843153 19.854062 19.854063 19.854063 19.854063</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  15.138750 15.122384 15.107121 15.101831 15.101831 15.101831 15.101831</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 17.144570 17.133200 17.122596 17.118921 17.118921 17.118921 17.118921</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  9.218077  9.230469  9.242026  9.246032  9.246032  9.246032  9.246032</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  8.144483  8.152233  8.159460  8.161965  8.161965  8.161965  8.161965</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 26.963059 27.009264 27.052355 27.067289 27.067290 27.067290 27.067290</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 29.357211 29.365191 29.372634 29.375213 29.375213 29.375213 29.375213</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.686294 17.647129 17.610604 17.597945 17.597944 17.597944 17.597944</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.498134 18.473966 18.451427 18.443616 18.443616 18.443616 18.443616</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 14.759684 14.669804 14.585982 14.556933 14.556931 14.556931 14.556931</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.072144 16.041633 16.013177 16.003316 16.003315 16.003315 16.003315</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.586729 28.535426 28.487581 28.471000 28.470999 28.470998 28.470998</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 17.647123 17.519906 17.401262 17.360146 17.360143 17.360143 17.360143</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.631525 20.537852 20.450492 20.420217 20.420215 20.420215 20.420215</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.3937    0.3672    0.3424    0.3193    0.2978    0.2777    0.2590</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  25.646154 25.646154 25.646154 25.970024 26.433090 26.656815 26.657086</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  21.555139 21.555139 21.555139 21.381690 21.133756 20.961950 20.961879</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  18.165038 18.165038 18.165038 17.897517 17.514997 17.292271 17.292015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  20.931891 20.931891 20.931891 20.883833 20.815205 20.455982 20.456023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  22.193356 22.193356 22.193356 22.049780 21.844576 23.247690 23.247809</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  25.014932 25.014932 25.014932 25.052841 25.107219 21.848096 21.848063</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  19.315012 19.315012 19.315012 19.132882 18.872493 19.687103 19.687062</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  19.854063 19.854063 19.854063 19.711959 19.508820 19.687103 19.687062</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  15.101831 15.101831 15.101831 15.048291 14.971726 15.168809 15.168767</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 17.118921 17.118921 17.118921 16.976922 16.773890 16.190531 16.190362</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  9.246032  9.246032  9.246032  9.584493 10.068417 10.471474 10.471768</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  8.161965  8.161965  8.161965  8.541850  9.084996  9.488048  9.488366</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 27.067290 27.067290 27.067290 27.412601 27.906353 28.260892 28.261231</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 29.375213 29.375213 29.375213 29.481992 29.634666 30.663616 30.663796</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.597944 17.597944 17.597944 17.344370 16.981785 18.203227 18.203105</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.443616 18.443616 18.443616 18.193277 17.835333 18.458658 18.458503</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 14.556931 14.556931 14.556931 14.301772 13.936869 12.866434 12.866037</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.003315 16.003315 16.003315 15.859059 15.652778 16.075221 16.075115</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.470998 28.470998 28.470998 28.439166 28.393601 28.160811 28.160700</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 17.360143 17.360143 17.360143 17.664332 18.099117 16.227199 16.227080</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.420215 20.420215 20.420215 20.671350 21.030314 21.528071 21.528171</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.2416    0.2253    0.2101    0.1959    0.1827    0.1704    0.1589</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  26.657289 26.676798 26.741744 27.055057 27.055251 27.055392 27.055495</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.961826 20.976622 21.022762 21.042536 21.042456 21.042395 21.042349</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  17.291824 17.304497 17.342187 17.468139 17.467875 17.467683 17.467542</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  20.456054 20.471397 20.520411 20.229614 20.229580 20.229562 20.229552</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  23.247897 23.238097 23.207768 23.226274 23.226511 23.226667 23.226772</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  21.848038 21.844121 21.831058 22.305737 22.305870 22.305942 22.305979</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  19.687032 19.658978 19.569127 19.418308 19.418411 19.418475 19.418516</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  19.687032 19.658978 19.569127 19.418308 19.418411 19.418475 19.418516</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  15.168736 15.170591 15.176072 15.059608 15.059538 15.059492 15.059461</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 16.190236 16.190044 16.187712 15.916368 15.916166 15.916027 15.915931</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 10.471987 10.470048 10.466979 10.401205 10.401446 10.401627 10.401762</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  9.488602  9.489566  9.496007  9.653623  9.653906  9.654112  9.654262</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 28.261484 28.275260 28.322569 28.706799 28.707111 28.707331 28.707488</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 30.663929 30.656046 30.632755 31.253112 31.253432 31.253641 31.253780</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 18.203013 18.211529 18.237280 17.775234 17.775021 17.774880 17.774785</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.458388 18.466392 18.490190 18.468525 18.468365 18.468248 18.468164</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 12.865742 12.862734 12.849310 13.356550 13.356251 13.356022 13.355849</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.075037 16.090148 16.137145 16.361595 16.361473 16.361382 16.361315</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.160617 28.163438 28.171421 27.674924 27.674688 27.674538 27.674440</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.226991 16.236731 16.267123 17.035716 17.035563 17.035451 17.035371</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 21.528246 21.487986 21.361254 19.772768 19.772676 19.772659 19.772674</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.1482    0.1382    0.1289    0.1202    0.1121    0.1046    0.0975</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  27.055570 27.055625 27.055666 27.080000 27.079972 27.079914 27.079834</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  21.042314 21.042288 21.042269 20.465899 20.465563 20.465291 20.465075</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  17.467439 17.467365 17.467311 17.718485 17.718401 17.718338 17.718292</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  20.229547 20.229544 20.229543 19.491441 19.491081 19.490785 19.490546</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  23.226842 23.226890 23.226924 24.449349 24.449816 24.450194 24.450497</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  22.305998 22.306007 22.306012 24.087811 24.088076 24.088265 24.088391</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  19.418541 19.418558 19.418568 18.508359 18.508379 18.508440 18.508533</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  19.418541 19.418558 19.418568 18.508359 18.508379 18.508440 18.508533</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  15.059440 15.059426 15.059415 15.035659 15.035703 15.035747 15.035790</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 15.915863 15.915815 15.915781 15.995975 15.995906 15.995859 15.995829</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 10.401862 10.401936 10.401990 10.264004 10.264153 10.264261 10.264337</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  9.654372  9.654452  9.654511  9.629132  9.629281  9.629383  9.629444</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 28.707600 28.707681 28.707740 28.326857 28.327140 28.327367 28.327546</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 31.253874 31.253939 31.253984 30.669247 30.669860 30.670406 30.670887</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.774720 17.774675 17.774644 17.583885 17.583869 17.583875 17.583897</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.468102 18.468057 18.468024 18.308624 18.308762 18.308904 18.309046</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 13.355720 13.355625 13.355554 14.319039 14.318734 14.318461 14.318218</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.361265 16.361228 16.361201 16.487589 16.487607 16.487624 16.487639</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 27.674376 27.674333 27.674304 28.110312 28.109799 28.109340 28.108931</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 17.035313 17.035271 17.035242 16.382586 16.382117 16.381707 16.381351</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 19.772700 19.772727 19.772751 20.177391 20.177401 20.177399 20.177387</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.0909    0.0848    0.0791    0.0738    0.0688    0.0642    0.0598</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  27.079738 27.079631 27.278641 27.278681 27.278718 27.278753 27.278785</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.464907 20.464780 20.480179 20.480426 20.480644 20.480837 20.481006</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  17.718260 17.718241 17.580026 17.579991 17.579961 17.579935 17.579914</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  19.490355 19.490207 19.604240 19.604540 19.604804 19.605036 19.605240</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  24.450733 24.450912 24.228698 24.228277 24.227907 24.227583 24.227301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  24.088465 24.088496 23.719333 23.718888 23.718503 23.718171 23.717886</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  18.508648 18.508778 18.483318 18.483464 18.483588 18.483692 18.483779</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  18.508648 18.508778 18.483318 18.483464 18.483588 18.483692 18.483779</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  15.035830 15.035868 15.036695 15.036675 15.036655 15.036637 15.036620</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 15.995814 15.995811 15.917878 15.917877 15.917876 15.917874 15.917873</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 10.264384 10.264409 10.462937 10.462928 10.462918 10.462909 10.462900</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  9.629473  9.629475  9.826566  9.826538  9.826514  9.826493  9.826474</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 28.327683 28.327785 28.580823 28.580798 28.580773 28.580748 28.580724</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 30.671308 30.671674 30.783261 30.783100 30.782950 30.782811 30.782683</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.583931 17.583975 17.584502 17.584529 17.584551 17.584567 17.584579</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.309184 18.309317 18.261406 18.261352 18.261301 18.261252 18.261207</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 14.318004 14.317817 13.984413 13.984339 13.984281 13.984237 13.984205</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.487652 16.487664 16.448427 16.448383 16.448345 16.448312 16.448283</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.108570 28.108253 28.058551 28.058700 28.058838 28.058965 28.059082</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.381046 16.380787 16.540013 16.540335 16.540622 16.540877 16.541103</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.177367 20.177341 20.256775 20.256717 20.256665 20.256618 20.256578</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.0558    0.0520    0.0485    0.0453   0.0422    0.0394    0.0367</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  27.278815 27.278843 27.044524 27.044600 27.04468 27.044751 27.044825</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.481154 20.481283 20.693024 20.692782 20.69255 20.692329 20.692119</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  17.579895 17.579880 17.796813 17.796790 17.79676 17.796729 17.796693</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  19.605418 19.605572 19.516489 19.516296 19.51612 19.515953 19.515801</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  24.227056 24.226844 24.331374 24.331685 24.33197 24.332233 24.332472</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  23.717642 23.717435 23.602892 23.603380 23.60383 23.604248 23.604631</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  18.483852 18.483912 18.433689 18.433504 18.43334 18.433192 18.433061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  18.483852 18.483912 18.433689 18.433504 18.43334 18.433192 18.433061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  15.036604 15.036589 14.523653 14.523811 14.52397 14.524133 14.524296</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 15.917871 15.917870 15.591332 15.591439 15.59155 15.591651 15.591755</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 10.462891 10.462883 10.771407 10.771297 10.77119 10.771082 10.770977</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  9.826458  9.826444  9.895452  9.895446  9.89544  9.895434  9.895427</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 28.580701 28.580679 28.323736 28.323768 28.32381 28.323860 28.323917</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 30.782564 30.782456 31.019597 31.019478 31.01937 31.019282 31.019203</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.584588 17.584593 17.641731 17.641657 17.64159 17.641523 17.641462</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.261164 18.261125 18.222560 18.222550 18.22254 18.222545 18.222549</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 13.984182 13.984168 13.914444 13.914655 13.91485 13.915018 13.915173</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.448257 16.448235 16.729520 16.729462 16.72940 16.729340 16.729277</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.059190 28.059288 28.300178 28.300129 28.30007 28.299995 28.299913</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.541302 16.541478 16.543079 16.542876 16.54269 16.542510 16.542346</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.256542 20.256510 20.270817 20.270889 20.27095 20.271000 20.271041</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      0.0342    0.0319    0.0298   0.0278    0.0259    0.0242    0.0225</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  27.04490 27.044969 27.045039 27.04511 27.045171 27.045235 27.045296</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.69192 20.691730 20.691551 20.69138 20.691223 20.691074 20.690933</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  17.79665 17.796614 17.796571 17.79653 17.796482 17.796436 17.796390</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  19.51566 19.515534 19.515416 19.51531 19.515212 19.515124 19.515044</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  24.33269 24.332887 24.333066 24.33323 24.333373 24.333503 24.333619</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  23.60498 23.605306 23.605602 23.60587 23.606116 23.606338 23.606539</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  18.43295 18.432844 18.432756 18.43268 18.432614 18.432558 18.432512</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  18.43295 18.432844 18.432756 18.43268 18.432614 18.432558 18.432512</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  14.52446 14.524618 14.524777 14.52493 14.525085 14.525234 14.525379</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 15.59186 15.591958 15.592056 15.59215 15.592243 15.592332 15.592418</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 10.77087 10.770775 10.770678 10.77058 10.770493 10.770406 10.770322</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  9.89542  9.895414  9.895407  9.89540  9.895394  9.895387  9.895381</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 28.32398 28.324048 28.324120 28.32419 28.324272 28.324351 28.324430</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 31.01913 31.019077 31.019029 31.01899 31.018957 31.018932 31.018914</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.64140 17.641351 17.641301 17.64125 17.641211 17.641171 17.641134</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.22256 18.222567 18.222580 18.22260 18.222614 18.222633 18.222654</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 13.91531 13.915437 13.915548 13.91565 13.915731 13.915806 13.915871</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.72921 16.729148 16.729084 16.72902 16.728957 16.728895 16.728834</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.29982 28.299729 28.299628 28.29952 28.299416 28.299307 28.299197</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.54219 16.542054 16.541924 16.54180 16.541695 16.541594 16.541501</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.27107 20.271096 20.271113 20.27112 20.271127 20.271127 20.271122</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.0210    0.0196    0.0183    0.0170    0.0159    0.0148   0.0138</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  27.045354 27.045410 27.045464 27.045516 27.045565 27.045611 27.04566</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.690801 20.690678 20.690563 20.690455 20.690356 20.690263 20.69018</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  17.796345 17.796299 17.796254 17.796209 17.796166 17.796123 17.79608</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  19.514971 19.514907 19.514849 19.514797 19.514751 19.514710 19.51467</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  24.333722 24.333812 24.333892 24.333962 24.334022 24.334073 24.33412</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  23.606719 23.606882 23.607026 23.607155 23.607270 23.607370 23.60746</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  18.432474 18.432443 18.432420 18.432402 18.432390 18.432382 18.43238</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  18.432474 18.432443 18.432420 18.432402 18.432390 18.432382 18.43238</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  14.525520 14.525656 14.525787 14.525913 14.526034 14.526150 14.52626</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 15.592501 15.592581 15.592657 15.592729 15.592799 15.592865 15.59293</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 10.770241 10.770164 10.770090 10.770020 10.769953 10.769890 10.76983</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  9.895374  9.895368  9.895362  9.895356  9.895351  9.895345  9.89534</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 28.324511 28.324591 28.324670 28.324749 28.324827 28.324903 28.32498</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 31.018901 31.018893 31.018889 31.018890 31.018894 31.018901 31.01891</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.641100 17.641069 17.641040 17.641013 17.640989 17.640966 17.64095</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.222676 18.222698 18.222721 18.222745 18.222769 18.222793 18.22282</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 13.915927 13.915974 13.916014 13.916047 13.916073 13.916094 13.91611</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.728774 16.728716 16.728659 16.728605 16.728552 16.728501 16.72845</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.299086 28.298976 28.298866 28.298758 28.298651 28.298547 28.29845</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.541417 16.541341 16.541271 16.541208 16.541152 16.541101 16.54106</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.271113 20.271101 20.271086 20.271068 20.271048 20.271027 20.27100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.0129    0.0120    0.0112    0.0105    0.0098    0.0091    0.0085</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  27.045697 27.074599 27.074457 27.074317 27.074179 27.074044 27.073912</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.690098 20.630397 20.630456 20.630519 20.630588 20.630660 20.630736</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  17.796041 17.772961 17.772978 17.772998 17.773021 17.773046 17.773073</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  19.514644 19.455478 19.455567 19.455657 19.455749 19.455841 19.455933</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  24.334153 24.498829 24.498746 24.498654 24.498555 24.498448 24.498336</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  23.607534 23.512418 23.512254 23.512099 23.511953 23.511815 23.511686</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  18.432381 18.487869 18.488034 18.488188 18.488332 18.488466 18.488591</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  18.432381 18.438820 18.439010 18.439191 18.439364 18.439528 18.439684</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  14.526367 14.565431 14.565371 14.565306 14.565236 14.565162 14.565084</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 15.592987 15.542934 15.542870 15.542808 15.542750 15.542694 15.542642</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 10.769773 10.724835 10.724870 10.724909 10.724952 10.724998 10.725046</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  9.895335  9.904598  9.904563  9.904528  9.904495  9.904463  9.904432</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 28.325050 28.322257 28.322289 28.322316 28.322338 28.322356 28.322369</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 31.018924 30.937633 30.937710 30.937787 30.937865 30.937943 30.938021</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.640928 17.681944 17.682059 17.682166 17.682267 17.682362 17.682452</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.222840 18.245427 18.245554 18.245673 18.245784 18.245888 18.245984</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 13.916120 13.885773 13.885315 13.884878 13.884462 13.884067 13.883692</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.728406 16.753347 16.753417 16.753484 16.753549 16.753612 16.753672</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.298346 28.341354 28.341267 28.341186 28.341112 28.341043 28.340980</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.541015 16.600852 16.601067 16.601273 16.601468 16.601653 16.601829</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.270980 20.222242 20.222147 20.222060 20.221981 20.221910 20.221847</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       0.0079    0.0074    0.0069    0.0064    0.0060    0.0056    0.0052</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  27.073782 27.073655 27.073530 27.073408 27.073290 27.073174 27.073061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  20.630815 20.630898 20.630982 20.631070 20.631159 20.631249 20.631341</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  17.773102 17.773133 17.773166 17.773200 17.773236 17.773272 17.773310</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  19.456026 19.456118 19.456211 19.456303 19.456395 19.456486 19.456576</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  24.498217 24.498093 24.497965 24.497833 24.497697 24.497559 24.497418</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  23.511566 23.511453 23.511347 23.511249 23.511157 23.511072 23.510994</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  18.488706 18.488812 18.488910 18.489001 18.489083 18.489158 18.489226</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  18.439832 18.439972 18.440105 18.440231 18.440350 18.440462 18.440568</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  14.565003 14.564919 14.564832 14.564743 14.564652 14.564559 14.564465</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 15.542591 15.542544 15.542499 15.542456 15.542416 15.542377 15.542341</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 10.725098 10.725151 10.725207 10.725265 10.725324 10.725385 10.725447</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  9.904402  9.904373  9.904345  9.904318  9.904292  9.904267  9.904243</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 28.322378 28.322384 28.322386 28.322384 28.322380 28.322372 28.322362</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 30.938099 30.938176 30.938253 30.938330 30.938406 30.938481 30.938556</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 17.682535 17.682613 17.682686 17.682753 17.682816 17.682874 17.682928</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 18.246074 18.246157 18.246233 18.246304 18.246368 18.246427 18.246481</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 13.883336 13.882999 13.882680 13.882378 13.882093 13.881824 13.881571</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 16.753731 16.753788 16.753842 16.753895 16.753945 16.753994 16.754041</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 28.340922 28.340870 28.340823 28.340780 28.340742 28.340707 28.340677</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 16.601996 16.602154 16.602303 16.602444 16.602577 16.602701 16.602819</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 20.221790 20.221739 20.221695 20.221657 20.221624 20.221597 20.221575</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $penalty.factor</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 1 1 1 1 1 1 1 1 1 1</span>
@@ -849,60 +875,60 @@ Custom <code>lambda</code>, defaults to the lambda with the minimum CV error.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 21</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $y</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 22.8 21.4 18.1 22.8 19.2 16.4 15.2 10.4 14.7 32.4 33.9 15.5 15.2 13.3 19.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [16] 27.3 26.0 30.4 15.8 15.0 21.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 22.8 21.4 18.7 18.1 24.4 22.8 19.2 17.8 16.4 17.3 10.4 10.4 32.4 30.4 15.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [16] 15.2 13.3 19.2 30.4 15.8 19.7</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $X</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>               am       carb        cyl        disp        drat       gear</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,]  1.1547005 -0.9526279 -1.1893017 -1.03071483  0.53097325  0.3735437</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,] -0.8660254 -0.9526279 -0.1034175  0.17886408 -0.93669127 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,] -0.8660254 -0.9526279 -0.1034175 -0.08724328 -1.54662976 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,] -0.8660254 -0.3464102 -1.1893017 -0.76622024  0.66439729  0.3735437</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,] -0.8660254  0.8660254 -0.1034175 -0.55010881  0.66439729  0.3735437</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,] -0.8660254  0.2598076  0.9824666  0.32240078 -0.95575184 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,] -0.8660254  0.2598076  0.9824666  0.32240078 -0.95575184 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,] -0.8660254  0.8660254  0.9824666  1.90453000 -1.22259994 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,] -0.8660254  0.8660254  0.9824666  1.64648650 -0.65078259 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [10,]  1.1547005 -0.9526279 -1.1893017 -1.26698592  0.96936654  0.3735437</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11,]  1.1547005 -0.9526279 -1.1893017 -1.32827125  1.23621463  0.3735437</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [12,] -0.8660254 -0.3464102  0.9824666  0.66269565 -1.54662976 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13,] -0.8660254 -0.3464102  0.9824666  0.54980162 -0.80326722 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [14,] -0.8660254  0.8660254  0.9824666  0.92073915  0.30224631 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15,] -0.8660254 -0.3464102  0.9824666  1.32393212 -0.93669127 -0.9338592</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [16,]  1.1547005 -0.9526279 -1.1893017 -1.26456676  0.96936654  0.3735437</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17,]  1.1547005 -0.3464102 -1.1893017 -0.93152936  1.63648677  1.6809466</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [18,]  1.1547005 -0.3464102 -1.1893017 -1.13473862  0.37848862  1.6809466</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19,]  1.1547005  0.8660254  0.9824666  0.92880301  1.23621463  1.6809466</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [20,]  1.1547005  3.2908965  0.9824666  0.52561004 -0.05990467  1.6809466</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21,]  1.1547005 -0.3464102 -1.1893017 -0.92588466  1.02654828  0.3735437</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>               hp        qsec         vs          wt</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,] -0.8000593  0.36112265  1.0488088 -0.91994832</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,] -0.5614451  0.80006044  1.0488088 -0.01435838</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,] -0.6316258  1.21255619  1.0488088  0.23354054</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,] -0.7719871  2.62984927  1.0488088 -0.08012748</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,] -0.3789755  0.19718203  1.0488088  0.21330389</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,]  0.4210839 -0.27877460 -0.9534626  0.85075826</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,]  0.4210839  0.03852982 -0.9534626  0.55732688</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,]  0.7719871  0.02795301 -0.9534626  2.04472041</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,]  1.1228903 -0.26819779 -0.9534626  2.14084448</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [10,] -1.1790348  0.81592566  1.0488088 -1.04136820</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11,] -1.1930709  1.04332716  1.0488088 -1.41068700</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [12,]  0.0000000 -0.55906017 -0.9534626  0.29425048</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13,]  0.0000000 -0.33165867 -0.9534626  0.20824473</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [14,]  1.3334322 -1.33116760 -0.9534626  0.61803682</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15,]  0.3509032 -0.46386885 -0.9534626  0.62309599</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [16,] -1.1790348  0.51448646  1.0488088 -1.30950377</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17,] -0.8281316 -0.64896309 -0.9534626 -1.10207814</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [18,] -0.5193368 -0.54319495  1.0488088 -1.73649701</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19,]  1.6001187 -1.81241264 -0.9534626 -0.05989084</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [20,]  2.5966838 -1.75952857 -0.9534626  0.34484209</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21,] -0.5754813  0.35583425  1.0488088 -0.45450545</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>               am       carb        cyl        disp       drat       gear</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,]  1.5811388 -1.2613124 -1.3975425 -1.14192330  0.6185126  0.5275044</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,] -0.6324555 -1.2613124 -0.2236068  0.09554003 -0.7802774 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,] -0.6324555 -0.5045250  0.9503289  0.93701509 -0.6531147 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,] -0.6324555 -1.2613124 -0.2236068 -0.17670191 -1.3615927 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,] -0.6324555 -0.5045250 -1.3975425 -0.82265776  0.3278549  0.5275044</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,] -0.6324555 -0.5045250 -1.3975425 -0.87133132  0.7456753  0.5275044</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,] -0.6324555  1.0090500 -0.2236068 -0.65023787  0.7456753  0.5275044</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,] -0.6324555  1.0090500 -0.2236068 -0.65023787  0.7456753  0.5275044</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,] -0.6324555  0.2522625  0.9503289  0.24238567 -0.7984435 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10,] -0.6324555  0.2522625  0.9503289  0.24238567 -0.7984435 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11,] -0.6324555  1.0090500  0.9503289  1.86098771 -1.0527690 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [12,] -0.6324555  1.0090500  0.9503289  1.76199064 -0.9256062 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13,]  1.5811388 -1.2613124 -1.3975425 -1.38364114  1.0363330  0.5275044</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [14,]  1.5811388 -0.5045250 -1.3975425 -1.40839041  2.5804518  0.5275044</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15,] -0.6324555 -0.5045250  0.9503289  0.59052536 -1.3615927 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [16,] -0.6324555 -0.5045250  0.9503289  0.47502878 -0.6531147 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17,] -0.6324555  1.0090500  0.9503289  0.85451753  0.4005193 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [18,] -0.6324555 -0.5045250  0.9503289  1.26700531 -0.7802774 -0.8571946</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19,]  1.5811388 -0.5045250 -1.3975425 -1.24834515  0.4731837  1.9122034</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [20,]  1.5811388  1.0090500  0.9503289  0.86276729  1.2906584  1.9122034</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21,]  1.5811388  2.5226249 -0.2236068 -0.83668235  0.2006922  1.9122034</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                hp         qsec         vs         wt</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1,] -0.91198769  0.343365878  1.0488088 -1.0859783</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [2,] -0.61681125  0.800225973  1.0488088 -0.1284814</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3,]  0.51180451 -0.531823943 -0.9534626  0.1122301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [4,] -0.70362785  1.229564376  1.0488088  0.1336267</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5,] -1.45025059  1.108468929  1.0488088 -0.1552271</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [6,] -0.87726105  2.704727093  1.0488088 -0.1980202</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7,] -0.39108810  0.172731384  1.0488088  0.1122301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8,] -0.39108810  0.502991694  1.0488088  0.1122301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9,]  0.59862111 -0.322659081 -0.9534626  0.7862224</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [10,]  0.59862111 -0.212572311 -0.9534626  0.4224805</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11,]  1.03270410 -0.003407448 -0.9534626  2.0486205</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [12,]  1.20633729 -0.091476864 -0.9534626  2.2347707</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13,] -1.38079731  0.816738989  1.0488088 -1.2143577</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [14,] -1.62388379  0.293826831  1.0488088 -1.8402076</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15,]  0.07772153 -0.614389021 -0.9534626  0.1978165</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [16,]  0.07772153 -0.377702466 -0.9534626  0.1068810</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17,]  1.72723688 -1.418022442 -0.9534626  0.5401617</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [18,]  0.51180451 -0.515310928 -0.9534626  0.5455109</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19,] -0.56472130 -0.597876005  1.0488088 -1.9493302</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [20,]  2.05713995 -1.918917245 -0.9534626 -0.1766237</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21,]  0.51180451 -1.368483395 -0.9534626 -0.6045552</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"center")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]   0.4285714   2.5714286   6.1904762 235.8190476   3.5714286   3.7142857</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] 150.0000000  17.9271429   0.4761905   3.2291905</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]   0.2857143   2.6666667   6.3809524 246.4190476   3.5095238   3.6190476</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] 145.5238095  17.9861905   0.4761905   3.3350952</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"scale")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]   0.4948717   1.6495722   1.8418171 124.0100980   0.5246431   0.7648752</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7]  71.2447158   1.8909286   0.4994328   0.9883060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]   0.4517540   1.3213749   1.7036708 121.2157133   0.5504758   0.7221786</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7]  57.5926740   1.8167487   0.4994328   0.9347289</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"nonsingular")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  1  2  3  4  5  6  7  8  9 10</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -910,16 +936,16 @@ Custom <code>lambda</code>, defaults to the lambda with the minimum CV error.</p
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "ncvreg"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $min</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 37</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 33</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $lambda.min</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.4484061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.5580433</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $null.dev</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 40.66807</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 34.55333</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $Bias</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5.773179</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.113745</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"class")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "cv.ncvreg"</span>
@@ -931,7 +957,7 @@ Custom <code>lambda</code>, defaults to the lambda with the minimum CV error.</p
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> regr.mse </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4.426232 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8.890395 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -256,7 +256,7 @@ print(learner$model)
 #> #attributes=61 #classindex=0
 #> Network structure (nodes followed by parents)
 #> Class(2): 
-#> V1(2): Class 
+#> V1(1): Class 
 #> V10(2): Class 
 #> V11(2): Class 
 #> V12(2): Class 
@@ -269,7 +269,7 @@ print(learner$model)
 #> V19(1): Class 
 #> V2(1): Class 
 #> V20(1): Class 
-#> V21(2): Class 
+#> V21(1): Class 
 #> V22(1): Class 
 #> V23(1): Class 
 #> V24(1): Class 
@@ -294,15 +294,15 @@ print(learner$model)
 #> V41(1): Class 
 #> V42(1): Class 
 #> V43(1): Class 
-#> V44(3): Class 
+#> V44(2): Class 
 #> V45(2): Class 
-#> V46(1): Class 
+#> V46(2): Class 
 #> V47(2): Class 
 #> V48(2): Class 
 #> V49(2): Class 
 #> V5(1): Class 
 #> V50(1): Class 
-#> V51(1): Class 
+#> V51(2): Class 
 #> V52(1): Class 
 #> V53(1): Class 
 #> V54(1): Class 
@@ -316,11 +316,11 @@ print(learner$model)
 #> V7(1): Class 
 #> V8(1): Class 
 #> V9(2): Class 
-#> LogScore Bayes: -1082.0444879037168
-#> LogScore BDeu: -1108.1392097904475
-#> LogScore MDL: -1115.9985703014456
-#> LogScore ENTROPY: -1044.448698271051
-#> LogScore AIC: -1073.448698271051
+#> LogScore Bayes: -1077.346600927939
+#> LogScore BDeu: -1099.679306664113
+#> LogScore MDL: -1105.4976025940416
+#> LogScore ENTROPY: -1038.8822044967774
+#> LogScore AIC: -1065.8822044967774
 #> 
 
 
@@ -330,5 +330,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2898551 
+#>  0.2318841 
 ```

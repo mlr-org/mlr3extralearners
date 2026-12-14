@@ -224,8 +224,8 @@ print(learner$model)
 #> Classifications
 #> 
 #> wt <= 2.26 : 31.066666666666663
-#> wt > 2.26 : 18.161111111111115
-#> wt is missing : 20.004761904761907
+#> wt > 2.26 : 19.150000000000002
+#> wt is missing : 20.85238095238095
 #> 
 
 
@@ -235,5 +235,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 10.37827 
+#> 27.21879 
 ```
