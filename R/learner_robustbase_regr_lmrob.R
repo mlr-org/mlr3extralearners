@@ -11,11 +11,25 @@
 #'
 #' @section Initial parameter values:
 #' - `max_it`:
-#'   - Default: `50`
-#'   - Controls the maximum number of IRWLS iterations.
+#'   - Default: `50`, matching `robustbase::lmrob.control()`.
+#'   - Maximum number of IRWLS iterations.
+#'   - An exploratory grid search can use integer values from
+#'     10 to 200 on a linear scale.
+#'   - Small values may stop the algorithm before convergence.
+#'     Larger values allow more iterations but may increase
+#'     computation time. This is not a regularization parameter.
 #' - `tuning_psi`:
-#'   - Default: `4.685061`
-#'   - Controls the tuning constant of the bisquare psi function.
+#'   - Default: `4.685061`, the default Tukey bisquare tuning
+#'     constant used by `robustbase::lmrob.control()`.
+#'   - This constant is calibrated for approximately 95%
+#'     asymptotic efficiency under normally distributed errors.
+#'   - An exploratory grid search can use values from 4 to 6
+#'     on a linear scale, as in the tuning experiment.
+#'   - Smaller values downweight large residuals more strongly,
+#'     increasing robustness but potentially reducing efficiency.
+#'     Larger values reduce downweighting and may increase
+#'     sensitivity to outliers. The impact on underfitting and
+#'     validation error depends on the data.
 #'
 #' @template seealso_learner
 #' @template example

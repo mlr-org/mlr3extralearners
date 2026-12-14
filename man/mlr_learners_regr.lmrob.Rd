@@ -39,13 +39,27 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \itemize{
 \item \code{max_it}:
 \itemize{
-\item Default: \code{50}
-\item Controls the maximum number of IRWLS iterations.
+\item Default: \code{50}, matching \code{robustbase::lmrob.control()}.
+\item Maximum number of IRWLS iterations.
+\item An exploratory grid search can use integer values from
+10 to 200 on a linear scale.
+\item Small values may stop the algorithm before convergence.
+Larger values allow more iterations but may increase
+computation time. This is not a regularization parameter.
 }
 \item \code{tuning_psi}:
 \itemize{
-\item Default: \code{4.685061}
-\item Controls the tuning constant of the bisquare psi function.
+\item Default: \code{4.685061}, the default Tukey bisquare tuning
+constant used by \code{robustbase::lmrob.control()}.
+\item This constant is calibrated for approximately 95\%
+asymptotic efficiency under normally distributed errors.
+\item An exploratory grid search can use values from 4 to 6
+on a linear scale, as in the tuning experiment.
+\item Smaller values downweight large residuals more strongly,
+increasing robustness but potentially reducing efficiency.
+Larger values reduce downweighting and may increase
+sensitivity to outliers. The impact on underfitting and
+validation error depends on the data.
 }
 }
 }
