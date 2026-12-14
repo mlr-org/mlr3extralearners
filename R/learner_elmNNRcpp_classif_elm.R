@@ -12,10 +12,6 @@
 #' model with few neurons is heavily constrained, and a model with many
 #' neurons can fit the training data almost perfectly.
 #'
-#' On iris, nhid = 5 gives a validation error of 0.080 and a training error of
-#' 0.068, nhid = 50 gives 0.027 and 0.012, and nhid = 500 gives 0.067 and
-#' 0.010. Small values underfit, and large values overfit.
-#'
 #' This learner sets nhid = 10 by default, and the best result on iris is
 #' obtained for nhid between 20 and 50. Since nhid is an integer, it should be
 #' tuned over a range with a random search, for example with to_tune(5, 500).
