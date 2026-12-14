@@ -33,7 +33,8 @@ Authors@R: c(
     person("Florian", "Delage", role = "ctb"),
     person("Antoine", "Debin", , "antoine.debin@gmail.com", role = "ctb"),
     person("Khalifa Ababacar", "Seck", , "seckhalifaa@gmail.com", role = "ctb"),
-    person("Daniel", "Agyapong", , "agyapongdaniel7777@gmail.com", role = "ctb")
+    person("Daniel", "Agyapong", , "agyapongdaniel7777@gmail.com", role = "ctb"),
+    person("Jordan", "Pawa", , "jordanpawakom@gmail.com", role = "ctb")
   )
 Description: Extra learners for use in mlr3.
 License: LGPL-3
