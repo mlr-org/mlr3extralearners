@@ -50,6 +50,7 @@ Other contributors:
   \item Antoine Debin \email{antoine.debin@gmail.com} [contributor]
   \item Khalifa Ababacar Seck \email{seckhalifaa@gmail.com} [contributor]
   \item Daniel Agyapong \email{agyapongdaniel7777@gmail.com} [contributor]
+  \item Gabor Verdier \email{gaborverdierpro@gmail.com} [contributor]
 }
 
 }
