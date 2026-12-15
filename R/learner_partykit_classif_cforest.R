@@ -15,6 +15,11 @@
 #'     as `mtry = max(ceiling(mtryratio * n_features), 1)`.
 #'     Note that `mtry` and `mtryratio` are mutually exclusive.
 #'
+#' @section Initial parameter values:
+#' - `teststat`, `testtype`, `mincriterion`, and `saveinfo` are initialized to the values that `partykit::cforest()`
+#'   passes to `partykit::ctree_control()` by default.
+#'   For `testtype`, `mincriterion`, and `saveinfo`, these differ from the defaults of `partykit::ctree_control()`.
+#'
 #' @references
 #' `r format_bib("hothorn_2015", "hothorn_2006")`
 #'

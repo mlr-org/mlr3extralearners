@@ -11,7 +11,7 @@
 #' @templateVar id regr.gbm
 #' @template learner
 #'
-#' @section Parameter changes:
+#' @section Initial parameter values:
 #' - `keep.data`:
 #'   - Actual default: TRUE
 #'   - Adjusted default: FALSE

@@ -24,6 +24,9 @@
 #' is equal to `"coxph"` (default).
 #' By default the Breslow estimator is used for computing the baseline hazard.
 #'
+#' @section Initial parameter values:
+#' - `family` is initialized to `"coxph"` (default is `mboost::Gaussian()`) to fit a Cox proportional hazards model.
+#'
 #' @inheritSection mlr_learners_regr.glmboost Offset
 #'
 #' @references

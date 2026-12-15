@@ -20,6 +20,7 @@
 #'   * Actual default: 1L
 #'   * Initial value: -1L
 #'   * Reason for change: Prevents accidental conflicts with mlr messaging system.
+#' * `objective` is initialized to `"regression"`, the default of \CRANpkg{lightgbm}.
 #'
 #' @inheritSection mlr_learners_classif.lightgbm Early Stopping and Validation
 #'

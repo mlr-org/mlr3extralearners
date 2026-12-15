@@ -15,6 +15,8 @@
 #'   - Actual default: `"link"`
 #'   - Adjusted default: `"response"`
 #'   - Reason for change: Response scale more natural for predictions.
+#' - `family` is initialized to `"gaussian"`, the default of `stats::glm()`.
+#' - `use_pred_offset` is initialized to `TRUE`, see section *Offset*.
 #'
 #' @section Custom mlr3 parameters:
 #' - `tol` and `wtol` are passed to `stats::glm.control()` and require R >= 4.7.0.

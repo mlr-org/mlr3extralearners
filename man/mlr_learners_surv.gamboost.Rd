@@ -66,6 +66,13 @@ By default the Breslow estimator is used for computing the baseline hazard.
 }
 }
 
+\section{Initial parameter values}{
+
+\itemize{
+\item \code{family} is initialized to \code{"coxph"} (default is \code{mboost::Gaussian()}) to fit a Cox proportional hazards model.
+}
+}
+
 \section{Offset}{
 
 If a \code{Task} contains a column with the \code{offset} role, it is automatically

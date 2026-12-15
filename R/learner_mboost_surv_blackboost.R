@@ -24,6 +24,9 @@
 #' @template learner
 #' @templateVar id surv.blackboost
 #'
+#' @section Initial parameter values:
+#' - `family` is initialized to `"coxph"` (default is `mboost::Gaussian()`) to fit a Cox proportional hazards model.
+#'
 #' @inheritSection mlr_learners_regr.glmboost Offset
 #'
 #' @details

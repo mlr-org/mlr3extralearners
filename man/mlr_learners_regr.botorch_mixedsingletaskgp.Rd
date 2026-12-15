@@ -9,6 +9,14 @@ Gaussian Process via \href{https://botorch.org/}{botorch} and \href{https://gpyt
 See \href{https://botorch.readthedocs.io/en/latest/models.html#module-botorch.models.gp_regression_mixed}{here} for more details.
 Uses \CRANpkg{reticulate} to interface with Python.
 }
+\section{Initial parameter values}{
+
+\itemize{
+\item \code{input_transform} is initialized to \code{"normalize"}, which scales the features to the unit cube.
+\item \code{outcome_transform} is initialized to \code{"standardize"}, which standardizes the target.
+}
+}
+
 \section{Dictionary}{
 
 This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}:

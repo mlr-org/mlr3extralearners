@@ -56,7 +56,7 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 }
 }
 
-\section{Parameter Changes}{
+\section{Parameter changes}{
 
 \itemize{
 \item Parameter: keeptrees

@@ -9,11 +9,10 @@
 #'
 #' @section Initial parameter values:
 #' - `importance`:
-#'   - Actual default: `FALSE`
+#'   - Actual default: `"none"`
 #'   - Initial value: `"simple"`
-#'   - Reason for change: The default value of `FALSE` will resolve to "none", which
-#'     turns importance calculation off. To enable importance calculation by default,
-#'     `importance` is set to `"simple"`.
+#'   - Reason for change: The default value `"none"` turns importance calculation off.
+#'     To enable importance calculation by default, `importance` is set to `"simple"`.
 #'
 #' @templateVar id classif.rFerns
 #' @template learner
@@ -34,7 +33,7 @@ LearnerClassifRferns = R6Class("LearnerClassifRferns",
         consistentSeed = p_uty(default = NULL, custom_check = function(p) checkmate::checkInteger(p, len = 2, null.ok = TRUE), tags = "train"),
         depth          = p_int(lower = 1L, upper = 16L, default = 5L, tags = "train"), # can be tuned
         ferns          = p_int(default = 1000L, tags = "train"),
-        importance     = p_uty(default = FALSE, tags = "train"),
+        importance     = p_uty(default = "none", tags = "train"),
         saveForest     = p_lgl(default = TRUE, tags = "train"),
         threads        = p_int(default = 0, tags = "train")
       )

@@ -11,9 +11,8 @@
 #' Predictions are computed with the `predict()` method of SpatialML using only the local models,
 #' i.e., `local.w = 1` and `global.w = 0`.
 #'
-#' @section Initial parameter values:
-#' - `print.results` is set to `FALSE` and not exposed as a hyperparameter.
-#'   This also disables the progress bar controlled by `progress`.
+#' `print.results` is set to `FALSE` and not exposed as a hyperparameter.
+#' This also disables the progress bar controlled by `progress`.
 #'
 #' @section Custom mlr3 parameters:
 #' - `min.node.size`, `max.depth`, `replace`, and `sample.fraction` are passed to `ranger::ranger()`.

@@ -29,6 +29,7 @@
 #'   - Actual default: TRUE
 #'   - Adjusted default: FALSE
 #'   - Reason for change: consistent with other mlr3 learners
+#' - `loss_function` is initialized to `"RMSE"`, the default of \CRANpkg{catboost} for regression.
 #'
 #' @inheritSection mlr_learners_classif.catboost Early stopping
 #'

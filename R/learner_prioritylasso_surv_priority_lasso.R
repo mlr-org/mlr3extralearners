@@ -7,6 +7,8 @@
 #' Patient outcome prediction based on multi-omics data taking practitioners’
 #' preferences into account.
 #' Calls `prioritylasso::prioritylasso()` from \CRANpkg{prioritylasso}.
+#' `family` is set to `"cox"` and `type.measure` (the cross-validation measure) to `"deviance"`.
+#' Both cannot be changed.
 #'
 #' @section Prediction types:
 #' This learner returns three prediction types:
@@ -20,10 +22,8 @@
 #' for computing the baseline hazard.
 #'
 #' @section Initial parameter values:
-#' - `family` is set to `"cox"` for the Cox survival objective and cannot be changed
-#' - `type.measure` is set to `"deviance"` (cross-validation measure) and cannot be changed
 #' - `cox.ties` is initialized to `"breslow"` to keep the tie-handling behavior of earlier glmnet versions,
-#' and to silence the glmnet v5.0 warning about the upcoming default change to `"efron"`
+#'   and to silence the glmnet v5.0 warning about the upcoming default change to `"efron"`.
 #'
 #' @inheritSection mlr_learners_classif.priority_lasso Scope and supported arguments
 #' @inheritSection mlr_learners_classif.priority_lasso Custom mlr3 parameters

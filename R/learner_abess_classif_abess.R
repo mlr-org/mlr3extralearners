@@ -5,14 +5,14 @@
 #' @description
 #' Adaptive best-subset selection for classification.
 #' Calls `abess::abess()` from \CRANpkg{abess}.
+#' If `family` is `NULL`, it is set to `"binomial"` for binary classification tasks
+#' and to `"multinomial"` for multiclass classification tasks.
 #'
 #' @templateVar id classif.abess
 #' @template learner
 #'
 #' @section Initial parameter values:
 #' - `num.threads`: This parameter is initialized to 1 (default is 0) to avoid conflicts with the mlr3 parallelization.
-#' - `family`: Depends on the task type, if the parameter `family` is `NULL`, it is set to `"binomial"` for binary
-#' classification tasks and to `"multinomial"` for multiclass classification problems.
 #'
 #' @template seealso_learner
 #' @template example

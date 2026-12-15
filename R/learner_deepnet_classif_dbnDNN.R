@@ -10,6 +10,8 @@
 #'
 #' @section Initial parameter values:
 #' - `output` is set to `"softmax"` to enable class probabilities.
+#' - `hidden`, `activationfun`, `learningrate`, `momentum`, `learningrate_scale`, `numepochs`, `batchsize`,
+#'   `hidden_dropout`, `visible_dropout`, and `cd` are initialized to the defaults of `deepnet::dbn.dnn.train()`.
 #'
 #' @templateVar id classif.dbnDNN
 #' @template learner

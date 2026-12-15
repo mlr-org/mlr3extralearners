@@ -90,6 +90,15 @@ Note that \code{mtry} and \code{mtryratio} are mutually exclusive.
 }
 }
 
+\section{Initial parameter values}{
+
+\itemize{
+\item \code{teststat}, \code{testtype}, \code{mincriterion}, and \code{saveinfo} are initialized to the values that \code{partykit::cforest()}
+passes to \code{partykit::ctree_control()} by default.
+For \code{testtype}, \code{mincriterion}, and \code{saveinfo}, these differ from the defaults of \code{partykit::ctree_control()}.
+}
+}
+
 \examples{
 \dontshow{if (learner_is_runnable("classif.cforest")) withAutoprint(\{ # examplesIf}
 # Define the Learner
