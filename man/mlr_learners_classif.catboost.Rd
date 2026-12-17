@@ -136,6 +136,8 @@ See \url{https://catboost.ai/en/docs/concepts/r-installation}.
 \item Adjusted default: FALSE
 \item Reason for change: consistent with other mlr3 learners
 }
+\item \code{loss_function_twoclass} is initialized to \code{"Logloss"} and \code{loss_function_multiclass} to \code{"MultiClass"}.
+Depending on the task, one of them is passed as \code{loss_function}.
 }
 }
 

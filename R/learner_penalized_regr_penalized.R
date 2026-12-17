@@ -7,7 +7,7 @@
 #' Calls `penalized::penalized()` from: \CRANpkg{penalized}.
 #'
 #' @section Initial parameter values:
-#' - `trace` is set to `"FALSE"` to disable printing output during model training.
+#' - `trace` is set to `FALSE` to disable printing output during model training.
 #'
 #' @templateVar id regr.penalized
 #' @template learner

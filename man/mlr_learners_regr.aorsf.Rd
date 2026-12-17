@@ -10,12 +10,12 @@ Calls \code{aorsf::orsf()} from \CRANpkg{aorsf}.
 Note that although the learner has the property \code{"missing"} and it can in
 principle deal with missing values, the behavior has to be configured using
 the parameter \code{na_action}.
+\code{pred_simplify} is not exposed as a hyperparameter, because it has to be \code{TRUE} for response predictions.
 }
 \section{Initial parameter values}{
 
 \itemize{
 \item \code{n_thread}: This parameter is initialized to 1 (default is 0) to avoid conflicts with the mlr3 parallelization.
-\item \code{pred_simplify} has to be TRUE, otherwise response is NA in prediction
 }
 }
 

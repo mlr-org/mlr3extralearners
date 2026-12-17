@@ -11,7 +11,7 @@
 #' @template learner
 #' @templateVar id classif.bart
 #'
-#' @section Parameter Changes:
+#' @section Parameter changes:
 #' * Parameter: keeptrees
 #'
 #'  * Original: FALSE

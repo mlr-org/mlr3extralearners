@@ -30,7 +30,7 @@ the baseline hazard.
 \section{Initial parameter values}{
 
 \itemize{
-\item \code{trace} is set to \code{"FALSE"} to disable printing output during model training.
+\item \code{trace} is set to \code{FALSE} to disable printing output during model training.
 }
 }
 

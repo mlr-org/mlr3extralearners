@@ -45,6 +45,14 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 }
 }
 
+\section{Initial parameter values}{
+
+\itemize{
+\item \code{nug_thres}, \code{trace}, \code{maxit}, and \code{optim_start} are initialized to the defaults of \code{GPfit::GP_fit()}.
+\item \code{scale} is initialized to \code{TRUE}, see the note below.
+}
+}
+
 \examples{
 \dontshow{if (learner_is_runnable("regr.gpfit")) withAutoprint(\{ # examplesIf}
 # Define the Learner

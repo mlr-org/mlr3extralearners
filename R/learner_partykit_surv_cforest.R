@@ -19,8 +19,11 @@
 #' @inheritSection mlr_learners_classif.cforest Custom mlr3 parameters
 #'
 #' @section Initial parameter values:
-#' * `cores`: This parameter is initialized to 1 (default is `NULL`) to avoid
-#' threading conflicts with \CRANpkg{future}.
+#' - `cores` is initialized to 1 (default is `NULL`) to avoid
+#'   threading conflicts with \CRANpkg{future}.
+#' - `teststat`, `testtype`, `mincriterion`, and `saveinfo` are initialized to the values that `partykit::cforest()`
+#'   passes to `partykit::ctree_control()` by default.
+#'   For `testtype`, `mincriterion`, and `saveinfo`, these differ from the defaults of `partykit::ctree_control()`.
 #'
 #' @references
 #' `r format_bib("hothorn_2015", "hothorn_2006")`

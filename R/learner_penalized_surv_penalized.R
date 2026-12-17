@@ -16,7 +16,7 @@
 #' 2. `crank`: the expected mortality using `mlr3proba::surv_return()`.
 #'
 #' @section Initial parameter values:
-#' - `trace` is set to `"FALSE"` to disable printing output during model training.
+#' - `trace` is set to `FALSE` to disable printing output during model training.
 #'
 #' @template learner
 #' @templateVar id surv.penalized

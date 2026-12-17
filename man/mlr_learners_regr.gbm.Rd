@@ -46,7 +46,7 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 }
 }
 
-\section{Parameter changes}{
+\section{Initial parameter values}{
 
 \itemize{
 \item \code{keep.data}:

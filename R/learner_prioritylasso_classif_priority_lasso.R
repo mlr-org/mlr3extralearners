@@ -8,6 +8,7 @@
 #' preferences into account.
 #' Calls `prioritylasso::prioritylasso()` from \CRANpkg{prioritylasso}.
 #' Only binary classification is supported.
+#' `family` is set to `"binomial"` and cannot be changed.
 #'
 #' @section Scope and supported arguments:
 #' This learner intentionally exposes a focused subset of training and prediction arguments.
@@ -17,9 +18,6 @@
 #' (e.g. handling missing test data, or performing relaxed lasso fits).
 #'
 #' Please open an issue if there is a need for supporting more learner parameters.
-#'
-#' @section Initial parameter values:
-#' - `family` is set to `"binomial"` and cannot be changed
 #'
 #' @section Custom mlr3 parameters:
 #' - `adaptive.order`: if `TRUE`, the priority order of blocks is estimated from the data

@@ -14,6 +14,8 @@ This learner works with tasks that have at least two features.
 
 \itemize{
 \item \code{output} is set to \code{"softmax"} to enable class probabilities.
+\item \code{hidden}, \code{activationfun}, \code{learningrate}, \code{momentum}, \code{learningrate_scale}, \code{numepochs}, \code{batchsize},
+\code{hidden_dropout}, \code{visible_dropout}, and \code{cd} are initialized to the defaults of \code{deepnet::dbn.dnn.train()}.
 }
 }
 

@@ -48,13 +48,6 @@ After loading a marshaled \code{LearnerRegrTabPFN} into R again,
 you then need to call \verb{$unmarshal()} to transform it into a useable state.
 }
 
-\section{Initial parameter values}{
-
-\itemize{
-\item \code{n_jobs} is initialized to 1 to avoid threading conflicts with \CRANpkg{future}.
-}
-}
-
 \section{Custom mlr3 parameters}{
 
 \itemize{

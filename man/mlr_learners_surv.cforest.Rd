@@ -91,8 +91,11 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \section{Initial parameter values}{
 
 \itemize{
-\item \code{cores}: This parameter is initialized to 1 (default is \code{NULL}) to avoid
+\item \code{cores} is initialized to 1 (default is \code{NULL}) to avoid
 threading conflicts with \CRANpkg{future}.
+\item \code{teststat}, \code{testtype}, \code{mincriterion}, and \code{saveinfo} are initialized to the values that \code{partykit::cforest()}
+passes to \code{partykit::ctree_control()} by default.
+For \code{testtype}, \code{mincriterion}, and \code{saveinfo}, these differ from the defaults of \code{partykit::ctree_control()}.
 }
 }
 

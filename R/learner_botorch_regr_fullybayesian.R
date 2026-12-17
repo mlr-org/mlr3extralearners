@@ -9,6 +9,13 @@
 #' See [here](https://botorch.readthedocs.io/en/latest/models.html#module-botorch.models.fully_bayesian) for more details.
 #' Uses \CRANpkg{reticulate} to interface with Python.
 #'
+#' @section Initial parameter values:
+#' - `input_transform` is initialized to `"normalize"`, which scales the features to the unit cube.
+#' - `outcome_transform` is initialized to `"standardize"`, which standardizes the target.
+#' - `warmup_steps`, `num_samples`, `thinning`, `max_tree_depth`, and `jit_compile` are initialized to the defaults of
+#'   `botorch.fit.fit_fully_bayesian_model_nuts()`.
+#' - `disable_progbar` is initialized to `TRUE` (default is `False`) to suppress the progress bar of the MCMC sampler.
+#'
 #' @templateVar id regr.botorch_fullybayesian
 #' @template learner
 #'

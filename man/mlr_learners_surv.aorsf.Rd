@@ -16,16 +16,6 @@ the parameter \code{na_action}.
 \itemize{
 \item \code{n_thread}: This parameter is initialized to 1 (default is 0) to avoid conflicts with the mlr3 parallelization.
 }
-
-
-\itemize{
-\item \code{mtry}:
-\itemize{
-\item This hyperparameter can alternatively be set via the added hyperparameter \code{mtry_ratio}
-as \code{mtry = max(ceiling(mtry_ratio * n_features), 1)}.
-Note that \code{mtry} and \code{mtry_ratio} are mutually exclusive.
-}
-}
 }
 
 \section{Prediction types}{
@@ -98,6 +88,18 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
    attach_data \tab logical \tab TRUE \tab TRUE, FALSE \tab - \cr
    verbose_progress \tab logical \tab FALSE \tab TRUE, FALSE \tab - \cr
    na_action \tab character \tab fail \tab fail, impute_meanmode \tab - \cr
+}
+}
+
+\section{Custom mlr3 parameters}{
+
+\itemize{
+\item \code{mtry}:
+\itemize{
+\item This hyperparameter can alternatively be set via the added hyperparameter \code{mtry_ratio}
+as \code{mtry = max(ceiling(mtry_ratio * n_features), 1)}.
+Note that \code{mtry} and \code{mtry_ratio} are mutually exclusive.
+}
 }
 }
 

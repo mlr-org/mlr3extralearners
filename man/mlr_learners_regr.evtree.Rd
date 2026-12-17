@@ -7,13 +7,10 @@
 \description{
 Evolutionary learning of globally optimal regression trees.
 Calls \code{evtree::evtree()} from\CRANpkg{evtree}.
-}
-\section{Initial parameter values}{
 
-\code{pmutatemajor}, \code{pmutateminor}, \code{pcrossover}, \code{psplit}, and \code{pprune},
+\code{pmutatemajor}, \code{pmutateminor}, \code{pcrossover}, \code{psplit}, and \code{pprune}
 are scaled internally to sum to 100.
 }
-
 \seealso{
 \itemize{
 \item \link[mlr3misc:Dictionary]{Dictionary} of \link[mlr3:Learner]{Learners}: \link[mlr3:mlr_learners]{mlr3::mlr_learners}.

@@ -8,10 +8,11 @@
 #' Note that although the learner has the property `"missing"` and it can in
 #' principle deal with missing values, the behavior has to be configured using
 #' the parameter `na_action`.
+#' `pred_simplify` is not exposed as a hyperparameter,
+#' because it has to be `TRUE` for response predictions and `FALSE` for probability predictions.
 #'
 #' @section Initial parameter values:
 #' * `n_thread`: This parameter is initialized to 1 (default is 0) to avoid conflicts with the mlr3 parallelization.
-#' * `pred_simplify` has to be TRUE, otherwise response is NA in prediction
 #'
 #' @templateVar id classif.aorsf
 #' @template learner

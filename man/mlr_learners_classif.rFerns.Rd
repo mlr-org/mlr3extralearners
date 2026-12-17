@@ -14,11 +14,10 @@ Calls \code{rFerns::rFerns()} from \CRANpkg{rFerns}.
 \itemize{
 \item \code{importance}:
 \itemize{
-\item Actual default: \code{FALSE}
+\item Actual default: \code{"none"}
 \item Initial value: \code{"simple"}
-\item Reason for change: The default value of \code{FALSE} will resolve to "none", which
-turns importance calculation off. To enable importance calculation by default,
-\code{importance} is set to \code{"simple"}.
+\item Reason for change: The default value \code{"none"} turns importance calculation off.
+To enable importance calculation by default, \code{importance} is set to \code{"simple"}.
 }
 }
 }
@@ -47,7 +46,7 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
    consistentSeed \tab untyped \tab NULL \tab  \tab - \cr
    depth \tab integer \tab 5 \tab  \tab \eqn{[1, 16]}{[1, 16]} \cr
    ferns \tab integer \tab 1000 \tab  \tab \eqn{(-\infty, \infty)}{(-Inf, Inf)} \cr
-   importance \tab untyped \tab FALSE \tab  \tab - \cr
+   importance \tab untyped \tab "none" \tab  \tab - \cr
    saveForest \tab logical \tab TRUE \tab TRUE, FALSE \tab - \cr
    threads \tab integer \tab 0 \tab  \tab \eqn{(-\infty, \infty)}{(-Inf, Inf)} \cr
 }

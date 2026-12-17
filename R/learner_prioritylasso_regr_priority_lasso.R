@@ -7,10 +7,8 @@
 #' Patient outcome prediction based on multi-omics data taking practitioners’
 #' preferences into account.
 #' Calls `prioritylasso::prioritylasso()` from \CRANpkg{prioritylasso}.
-#'
-#' @section Initial parameter values:
-#' - `family` is set to `"gaussian"` and cannot be changed
-#' - `type.measure` set to `"mse"` (cross-validation measure) and cannot be changed
+#' `family` is set to `"gaussian"` and `type.measure` (the cross-validation measure) to `"mse"`.
+#' Both cannot be changed.
 #'
 #' @inheritSection mlr_learners_classif.priority_lasso Scope and supported arguments
 #' @inheritSection mlr_learners_classif.priority_lasso Custom mlr3 parameters

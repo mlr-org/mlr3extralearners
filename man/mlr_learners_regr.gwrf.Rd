@@ -12,15 +12,10 @@ The learner requires a spatial task with coordinates, e.g., a \code{TaskRegrST} 
 
 Predictions are computed with the \code{predict()} method of SpatialML using only the local models,
 i.e., \code{local.w = 1} and \code{global.w = 0}.
-}
-\section{Initial parameter values}{
 
-\itemize{
-\item \code{print.results} is set to \code{FALSE} and not exposed as a hyperparameter.
+\code{print.results} is set to \code{FALSE} and not exposed as a hyperparameter.
 This also disables the progress bar controlled by \code{progress}.
 }
-}
-
 \section{Custom mlr3 parameters}{
 
 \itemize{

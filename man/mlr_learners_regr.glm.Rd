@@ -60,6 +60,8 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 \item Adjusted default: \code{"response"}
 \item Reason for change: Response scale more natural for predictions.
 }
+\item \code{family} is initialized to \code{"gaussian"}, the default of \code{stats::glm()}.
+\item \code{use_pred_offset} is initialized to \code{TRUE}, see section \emph{Offset}.
 }
 }
 

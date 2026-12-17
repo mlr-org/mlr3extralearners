@@ -29,6 +29,8 @@
 #'   - Actual default: TRUE
 #'   - Adjusted default: FALSE
 #'   - Reason for change: consistent with other mlr3 learners
+#' - `loss_function_twoclass` is initialized to `"Logloss"` and `loss_function_multiclass` to `"MultiClass"`.
+#'   Depending on the task, one of them is passed as `loss_function`.
 #'
 #' @section Early stopping:
 #' Early stopping can be used to find the optimal number of boosting rounds.

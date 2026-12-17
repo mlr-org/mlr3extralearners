@@ -42,6 +42,14 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 }
 }
 
+\section{Initial parameter values}{
+
+\itemize{
+\item \code{committees} is initialized to 1, the default of \code{Cubist::cubist()}, because the parameter is required.
+\item \code{neighbors} is initialized to 0, the default of \code{Cubist::predict.cubist()}, because the parameter is required.
+}
+}
+
 \examples{
 \dontshow{if (learner_is_runnable("regr.cubist")) withAutoprint(\{ # examplesIf}
 # Define the Learner

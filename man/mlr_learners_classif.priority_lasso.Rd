@@ -9,6 +9,7 @@ Patient outcome prediction based on multi-omics data, taking practitioners'
 preferences into account.
 Calls \code{prioritylasso::prioritylasso()} from \CRANpkg{prioritylasso}.
 Only binary classification is supported.
+\code{family} is set to \code{"binomial"} and cannot be changed.
 }
 \section{Scope and supported arguments}{
 
@@ -19,13 +20,6 @@ because they are not consistently supported or forwarded through the full train/
 (e.g. handling missing test data, or performing relaxed lasso fits).
 
 Please open an issue if there is a need for supporting more learner parameters.
-}
-
-\section{Initial parameter values}{
-
-\itemize{
-\item \code{family} is set to \code{"binomial"} and cannot be changed
-}
 }
 
 \section{Custom mlr3 parameters}{

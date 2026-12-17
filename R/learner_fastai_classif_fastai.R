@@ -18,12 +18,12 @@
 #' After loading a marshaled `lrn("classif.fastai")` into R again, you then need to call `$unmarshal()` to transform it into a useable state.
 #'
 #' @section Initial parameter values:
-#' - `n_epoch`:
-#'   Needs to be set for `fastai::fit()` to work.
-#'   If no value is given, it is set to 5.
-#' - `eval_metric`:
-#'   Needs to be set for `fastai::predict()` to work.
-#'   If no value is given, it is set to `fastai::accuracy()`.
+#' - `n_epoch` is initialized to 5, because it needs to be set for `fastai::fit()` to work.
+#' - `num_workers` is initialized to 1 to avoid threading conflicts with \CRANpkg{future}.
+#'
+#' @section Custom mlr3 parameters:
+#' - `eval_metric` is passed as `metrics` to `fastai::tabular_learner()`.
+#'   If no value is given, `fastai::accuracy()` is used, because fastai requires a metric.
 #'
 #' @templateVar id classif.fastai
 #' @template learner
