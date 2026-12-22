@@ -7,9 +7,11 @@
 - Raise the minimum versions to `mlr3misc` 0.24.0 and `mlr3proba` 0.9.0
   (fixes Kaplan-Meier formula issue when using it as a fallback learner
   in tests).
+- Install `mlr3cmprsk` (\>= 0.0.9) from CRAN and declare its minimum R
+  version (4.0.0).
 - `cmprsk.coxboost` and `cmprsk.rfsrc` learners now return CIFs with
   cause-specific training event time grids by default, as enabled by
-  `mlr3cmprsk@v0.0.9`. This significantly reduces the CIF predictions
+  `mlr3cmprsk` 0.0.9. This significantly reduces the CIF predictions
   size, without losing any resolution due to the CIF constant
   interpolation convention in `mlr3cmprsk`. Both learners store a single
   zero at time 0 for each cause absent from training, regardless of the

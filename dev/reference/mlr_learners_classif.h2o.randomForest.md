@@ -197,53 +197,53 @@ print(learner$model)
 #> ==============
 #> 
 #> H2OBinomialModel: drf
-#> Model ID:  DRF_model_R_1797244098009_58 
+#> Model ID:  DRF_model_R_1797941134755_58 
 #> Model Summary: 
 #>   number_of_trees number_of_internal_trees model_size_in_bytes min_depth
-#> 1              50                       50               13428         5
+#> 1              50                       50               12343         4
 #>   max_depth mean_depth min_leaves max_leaves mean_leaves
-#> 1        10    6.98000         14         21    16.80000
+#> 1         9    6.20000         10         21    15.04000
 #> 
 #> 
 #> H2OBinomialMetrics: drf
 #> ** Reported on training data. **
 #> ** Metrics reported on Out-Of-Bag training samples **
 #> 
-#> MSE:  0.1353935
-#> RMSE:  0.3679586
-#> LogLoss:  0.4232199
-#> Mean Per-Class Error:  0.1841833
-#> AUC:  0.9054726
-#> AUCPR:  0.9052584
-#> Gini:  0.8109453
-#> R^2:  0.4577244
+#> MSE:  0.1129637
+#> RMSE:  0.3361007
+#> LogLoss:  0.3720548
+#> Mean Per-Class Error:  0.1169831
+#> AUC:  0.9367089
+#> AUCPR:  0.9113781
+#> Gini:  0.8734177
+#> R^2:  0.5395419
 #> 
 #> Confusion Matrix (vertical: actual; across: predicted) for F1-optimal threshold:
 #>         M  R    Error     Rate
-#> M      53 19 0.263889   =19/72
-#> R       7 60 0.104478    =7/67
-#> Totals 60 79 0.187050  =26/139
+#> M      75  4 0.050633    =4/79
+#> R      11 49 0.183333   =11/60
+#> Totals 86 53 0.107914  =15/139
 #> 
 #> Maximum Metrics: Maximum metrics at their respective thresholds
 #>                         metric threshold     value idx
-#> 1                       max f1  0.428571  0.821918  49
-#> 2                       max f2  0.277778  0.895722  65
-#> 3                 max f0point5  0.642857  0.843621  27
-#> 4                 max accuracy  0.555556  0.812950  36
+#> 1                       max f1  0.550000  0.867257  33
+#> 2                       max f2  0.277778  0.892308  56
+#> 3                 max f0point5  0.550000  0.900735  33
+#> 4                 max accuracy  0.550000  0.892086  33
 #> 5                max precision  1.000000  1.000000   0
-#> 6                   max recall  0.277778  1.000000  65
+#> 6                   max recall  0.200000  1.000000  66
 #> 7              max specificity  1.000000  1.000000   0
-#> 8             max absolute_mcc  0.428571  0.637206  49
-#> 9   max min_per_class_accuracy  0.473684  0.805556  42
-#> 10 max mean_per_class_accuracy  0.428571  0.815817  49
-#> 11                     max tns  1.000000 72.000000   0
-#> 12                     max fns  1.000000 59.000000   0
-#> 13                     max fps  0.000000 72.000000  87
-#> 14                     max tps  0.277778 67.000000  65
+#> 8             max absolute_mcc  0.550000  0.781178  33
+#> 9   max min_per_class_accuracy  0.500000  0.866667  39
+#> 10 max mean_per_class_accuracy  0.550000  0.883017  33
+#> 11                     max tns  1.000000 79.000000   0
+#> 12                     max fns  1.000000 57.000000   0
+#> 13                     max fps  0.000000 79.000000  90
+#> 14                     max tps  0.200000 60.000000  66
 #> 15                     max tnr  1.000000  1.000000   0
-#> 16                     max fnr  1.000000  0.880597   0
-#> 17                     max fpr  0.000000  1.000000  87
-#> 18                     max tpr  0.277778  1.000000  65
+#> 16                     max fnr  1.000000  0.950000   0
+#> 17                     max fpr  0.000000  1.000000  90
+#> 18                     max tpr  0.200000  1.000000  66
 #> 
 #> Gains/Lift Table: Extract with `h2o.gainsLift(<model>, <data>)` or `h2o.gainsLift(<model>, valid=<T/F>, xval=<T/F>)`
 #> 
@@ -256,5 +256,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.1449275 
+#>  0.2898551 
 ```

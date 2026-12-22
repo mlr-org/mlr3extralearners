@@ -229,7 +229,7 @@ ids = partition(task)
 learner$train(task, row_ids = ids$train)
 
 print(learner$model)
-#> VotedPerceptron: Number of perceptrons=62
+#> VotedPerceptron: Number of perceptrons=58
 
 
 # Make predictions for the test rows

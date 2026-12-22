@@ -335,12 +335,12 @@ Additional arguments passed to <code><a href="https://mlr3.mlr-org.com/reference
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> regr.mse </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7.642901 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6.746109 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Estimate the conditional average treatment effect for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">learner</span><span class="op">$</span><span class="fu">treatment_effect</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 2.655005 2.465188 2.735991 2.796082 2.385463 2.378887 2.410405 2.429282</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] 2.690860 2.455932 2.635752</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 3.098033 2.677210 3.537903 3.441665 2.622260 2.602875 2.673555 2.683767</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] 3.872043 2.649351 3.840268</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

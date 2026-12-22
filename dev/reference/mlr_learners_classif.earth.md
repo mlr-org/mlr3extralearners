@@ -191,18 +191,20 @@ ids = partition(task)
 
 # Train the learner on the training ids
 learner$train(task, row_ids = ids$train)
+#> Warning: glm.fit: algorithm did not converge
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
+#> Warning: the glm algorithm did not converge for response "y"
 
 print(learner$model)
-#> GLM (family binomial, link logit):
-#>  nulldev  df       dev  df   devratio     AIC iters converged
-#>  191.823 138   21.1433 125       0.89   49.14    12         1
+#> GLM (family binomial, link logit, maxit=25):
+#>  nulldev  df         dev  df   devratio     AIC iters converged
+#>  191.477 138 8.23089e-08 121          1      36    25         0
 #> 
-#> Earth selected 14 of 21 terms, and 10 of 60 predictors
-#> Termination condition: RSq changed by less than 0.001 at 21 terms
-#> Importance: V9, V12, V17, V18, V51, V40, V45, V30, V13, V39, V1-unused, ...
-#> Number of terms at each degree of interaction: 1 13 (additive model)
-#> Earth GCV 0.09988273    RSS 9.013878    GRSq 0.6037153    RSq 0.7389731
+#> Earth selected 18 of 31 terms, and 12 of 60 predictors
+#> Termination condition: RSq changed by less than 0.001 at 31 terms
+#> Importance: V11, V17, V36, V48, V23, V39, V18, V45, V60, V27, V41, ...
+#> Number of terms at each degree of interaction: 1 17 (additive model)
+#> Earth GCV 0.09768095    RSS 7.600842    GRSq 0.6114795    RSq 0.7793406
 
 
 # Make predictions for the test rows
@@ -211,5 +213,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.3623188 
+#>  0.2463768 
 ```

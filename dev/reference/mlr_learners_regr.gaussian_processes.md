@@ -256,13 +256,13 @@ print(learner$model)
 #> 
 #> All values shown based on: Normalize training data
 #> 
-#> Average Target Value : 0.33931687858389437
+#> Average Target Value : 0.4141843971631206
 #> Inverted Covariance Matrix:
-#>     Lowest Value = -0.2891389837344673
-#>     Highest Value = 0.8841191519025479
+#>     Lowest Value = -0.23234458217262682
+#>     Highest Value = 0.8791492802542918
 #> Inverted Covariance Matrix * Target-value Vector:
-#>     Lowest Value = -0.1778625598323786
-#>     Highest Value = 0.3275742400377742
+#>     Lowest Value = -0.21340823584288643
+#>     Highest Value = 0.21641212889490302
 #>  
 #> 
 
@@ -273,5 +273,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#>  12.8451 
+#> 5.838453 
 ```

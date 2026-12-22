@@ -324,7 +324,7 @@ print(learner$model)
 #>                     Number of events: 1=12, 2=74
 #>                      Number of trees: 500
 #>            Forest terminal node size: 15
-#>        Average no. of terminal nodes: 9.25
+#>        Average no. of terminal nodes: 8.722
 #> No. of variables tried at each split: 5
 #>               Total no. of variables: 17
 #>        Resampling used to grow trees: swor
@@ -333,28 +333,26 @@ print(learner$model)
 #>                               Family: surv-CR
 #>                       Splitting rule: logrankCR *random*
 #>        Number of random split points: 10
-#>    (OOB) Requested performance error: 0.37567388, 0.22708951
+#>    (OOB) Requested performance error: 0.48231362, 0.22665001
 #> 
 print(learner$importance(cause = 1)) # VIMP for cause = 1
-#>           age          bili        hepato          chol         edema 
-#>  0.1045796522  0.0745950241  0.0401126148  0.0397503027  0.0391842150 
-#>       protime       ascites           sex           ast      platelet 
-#>  0.0259907617  0.0237626965  0.0229383952  0.0220364753  0.0147647245 
-#>           trt      alk.phos          trig       spiders       albumin 
-#>  0.0008405355  0.0006675107 -0.0079433572 -0.0098193895 -0.0222176268 
+#>       protime           age      platelet          bili           trt 
+#>  0.0452221672  0.0247508947  0.0165114157  0.0104907066  0.0074486769 
+#>           ast      alk.phos         edema       albumin        hepato 
+#>  0.0069401416  0.0043465569  0.0033334330  0.0028808587  0.0019727437 
+#>       spiders          chol          trig       ascites           sex 
+#>  0.0014603316  0.0004942668 -0.0001990029 -0.0039403162 -0.0087004955 
 #>         stage        copper 
-#> -0.0291241552 -0.0314988989 
+#> -0.0096664023 -0.0539160614 
 print(learner$importance(cause = 2)) # VIMP for cause = 2
-#>          bili           age         edema       ascites       albumin 
-#>  1.865999e-01  1.158933e-01  9.730411e-02  8.956191e-02  5.617026e-02 
-#>        copper      alk.phos         stage       protime          trig 
-#>  5.076613e-02  2.207015e-02  2.131169e-02  1.993817e-02  1.889328e-02 
-#>          chol      platelet           ast        hepato           sex 
-#>  1.550950e-02  1.311214e-02  1.047208e-02  4.956899e-03  2.024954e-03 
-#>       spiders           trt 
-#> -1.383315e-05 -7.835973e-04 
+#>         bili       copper        edema      protime         chol      ascites 
+#>  0.206019653  0.075854509  0.070854818  0.062889155  0.050570978  0.048984855 
+#>      albumin          age     platelet         trig        stage          ast 
+#>  0.045442946  0.028422915  0.013478074  0.012439670  0.009305677  0.005958148 
+#>          sex      spiders     alk.phos       hepato          trt 
+#>  0.004231401  0.002304123  0.001402744  0.000764935 -0.001611703 
 print(learner$oob_error()) # weighted-mean across causes
-#> [1] 0.2478222
+#> [1] 0.262324
 
 # Make predictions for the test rows
 predictions = learner$predict(task, row_ids = ids$test)
@@ -362,5 +360,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> cmprsk.ibs 
-#>   0.110516 
+#>  0.1196033 
 ```

@@ -189,23 +189,21 @@ print(learner$model)
 #> 
 #> Number of boosting iterations: mstop = 100 
 #> Step size:  0.1 
-#> Offset:  -0.05040235 
+#> Offset:  -0.1083355 
 #> 
 #> Coefficients: 
 #> 
 #> NOTE: Coefficients from a Binomial model are half the size of coefficients
 #>  from a model fitted via glm(... , family = 'binomial').
 #> See Warning section in ?coef.mboost
-#> (Intercept)         V11         V12         V16         V21         V22 
-#>  1.53858824 -2.21158662 -0.15830929  0.30150707 -0.34108225 -0.33513994 
-#>         V23         V24         V36         V37          V4         V44 
-#> -0.09972548 -0.04122719  0.83835496  0.10534222 -3.08956924 -0.28407423 
-#>         V45         V46         V48         V49          V5         V51 
-#> -1.02554342 -0.58734655 -0.51071609 -4.12693416 -0.25931165 -2.30987071 
-#>         V52         V54         V55         V57         V58         V59 
-#> -4.53619757 -8.17206481 10.59742071  3.44152486 -1.66365078 -7.12460741 
+#> (Intercept)         V11         V12         V15         V19         V21 
+#>  2.21176987 -3.09761944 -0.41993989  0.16210782 -0.08662050 -0.59462590 
+#>         V22         V28         V32         V36          V4         V43 
+#> -0.21552416 -0.09013646  0.09843417  0.99086240 -2.00708617 -0.85906812 
+#>         V45         V46         V47         V49 
+#> -0.83413426 -0.16627163 -2.54239212 -8.74208920 
 #> attr(,"offset")
-#> [1] -0.05040235
+#> [1] -0.1083355
 #> 
 
 
@@ -215,5 +213,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2173913 
+#>  0.3188406 
 ```

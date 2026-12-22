@@ -183,29 +183,29 @@ R package version 3.46.0.9, <a href="https://github.com/h2oai/h2o-3" class="exte
 <span class="r-out co"><span class="r-pr">#&gt;</span> ==============</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> H2ORegressionModel: deeplearning</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Model ID:  DeepLearning_model_R_1797244098009_109 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Model ID:  DeepLearning_model_R_1797941134755_109 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Status of Neuron Layers: predicting mpg, regression, gaussian distribution, Quadratic loss, 42,601 weights/biases, 508.1 KB, 210 training samples, mini-batch size 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   layer units      type dropout       l1       l2 mean_rate rate_rms momentum</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1     1    10     Input  0.00 %       NA       NA        NA       NA       NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2   200 Rectifier  0.00 % 0.000000 0.000000  0.006352 0.004521 0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3   200 Rectifier  0.00 % 0.000000 0.000000  0.027560 0.114506 0.000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4     1    Linear      NA 0.000000 0.000000  0.010470 0.100590 0.000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2   200 Rectifier  0.00 % 0.000000 0.000000  0.004718 0.002619 0.000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3   200 Rectifier  0.00 % 0.000000 0.000000  0.022014 0.077524 0.000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4     1    Linear      NA 0.000000 0.000000  0.005947 0.069790 0.000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   mean_weight weight_rms mean_bias bias_rms</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1          NA         NA        NA       NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    0.005631   0.098686  0.496342 0.003567</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3   -0.000466   0.069174  0.999073 0.001894</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    0.001194   0.097793 -0.000353 0.000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    0.000480   0.099158  0.489378 0.012170</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   -0.004872   0.069314  0.991640 0.008076</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   -0.000489   0.091716  0.000418 0.000000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> H2ORegressionMetrics: deeplearning</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ** Reported on training data. **</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ** Metrics reported on full training frame **</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> MSE:  3.37105</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> RMSE:  1.836042</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> MAE:  1.528045</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> RMSLE:  0.09847488</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Mean Residual Deviance :  3.37105</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> MSE:  10.85033</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> RMSE:  3.293983</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> MAE:  2.54562</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> RMSLE:  0.134588</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Mean Residual Deviance :  10.85033</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -222,7 +222,7 @@ R package version 3.46.0.9, <a href="https://github.com/h2oai/h2o-3" class="exte
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> regr.mse </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13.24009 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8.257379 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

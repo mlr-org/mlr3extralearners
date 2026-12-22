@@ -189,10 +189,10 @@ print(learner$model)
 #> [1] 11
 #> 
 #> $W
-#>            am      carb      cyl        disp     drat     gear          hp
-#> [1,] 1.619651 -1.238207 1.129318 0.003034538 1.838054 2.137988 -0.04446142
-#>           qsec        vs        wt      Bias
-#> [1,] 0.6423088 0.5892352 -1.668993 0.4176257
+#>           am       carb      cyl       disp     drat     gear          hp
+#> [1,] 2.03032 -0.8449251 1.037051 0.01192283 1.635611 2.705808 -0.02655457
+#>           qsec        vs        wt        Bias
+#> [1,] 0.6928148 0.8782161 -3.761028 -0.05144012
 #> 
 #> $Bias
 #> [1] 1
@@ -210,5 +210,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 11.02242 
+#> 7.896981 
 ```

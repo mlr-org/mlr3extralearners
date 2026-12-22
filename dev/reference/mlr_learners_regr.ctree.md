@@ -204,8 +204,8 @@ print(learner$model)
 #> 
 #> Fitted party:
 #> [1] root
-#> |   [2] cyl <= 4: 27.337 (n = 8, err = 143.2)
-#> |   [3] cyl > 4: 17.277 (n = 13, err = 60.6)
+#> |   [2] cyl <= 6: 23.000 (n = 12, err = 232.4)
+#> |   [3] cyl > 6: 16.233 (n = 9, err = 28.8)
 #> 
 #> Number of inner nodes:    1
 #> Number of terminal nodes: 2
@@ -217,5 +217,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 19.21705 
+#> 25.44838 
 ```

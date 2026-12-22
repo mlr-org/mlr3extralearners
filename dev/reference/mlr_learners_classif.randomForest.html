@@ -215,36 +215,36 @@ Parameter 'importance' must be set to either <code>"accuracy"</code> or <code>"g
 <span class="r-out co"><span class="r-pr">#&gt;</span>                      Number of trees: 500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> No. of variables tried at each split: 7</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         OOB estimate of  error rate: 15.11%</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         OOB estimate of  error rate: 19.42%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Confusion matrix:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    M  R class.error</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> M 67  7  0.09459459</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> R 14 51  0.21538462</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> M 69  8   0.1038961</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> R 19 43   0.3064516</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V12           V11           V21           V20            V9 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  2.142084e-02  1.869773e-02  1.531701e-02  1.164266e-02  1.129894e-02 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V49           V10           V37            V4           V52 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.077599e-02  9.818822e-03  7.967203e-03  7.777718e-03  7.043464e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V45           V16           V36           V31           V48 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  6.802471e-03  6.583417e-03  5.753471e-03  5.578832e-03  5.489242e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V23           V17           V51           V28           V27 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.146507e-03  5.058822e-03  4.967264e-03  4.804369e-03  4.795688e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V22           V47           V15           V13           V44 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4.643055e-03  4.118327e-03  4.088268e-03  3.935983e-03  3.793840e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V46           V19           V43           V14           V32 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  3.559854e-03  2.635014e-03  2.625927e-03  2.236114e-03  2.152082e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V30           V26           V18           V25           V38 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.989626e-03  1.922606e-03  1.904993e-03  1.645281e-03  1.603630e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V40           V35           V29           V39            V5 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.497379e-03  1.437014e-03  1.422623e-03  1.373096e-03  1.358790e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            V6            V2            V1           V58            V8 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.357634e-03  1.227580e-03  1.177623e-03  1.080450e-03  1.072617e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V56           V54           V33           V41           V34 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.054668e-03  9.823673e-04  9.630742e-04  9.277500e-04  8.715311e-04 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>            V3           V55           V24           V50           V57 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  7.203089e-04  6.113171e-04  5.913409e-04  3.545562e-04  2.272400e-04 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           V42            V7           V59           V60           V53 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.297343e-04  1.132831e-04  6.157747e-05  4.852316e-05 -3.359836e-04 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V11           V12           V10            V9            V4 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4.174602e-02  2.568835e-02  1.578902e-02  1.504037e-02  7.942862e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V47           V49           V36           V46           V20 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  7.314387e-03  7.254707e-03  7.131891e-03  6.354412e-03  6.319765e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V52           V13           V23           V48           V44 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  5.908840e-03  5.532796e-03  4.674384e-03  4.452526e-03  4.000466e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V22           V35           V21           V37           V15 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.862717e-03  3.747594e-03  3.730456e-03  3.649226e-03  3.592356e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            V1           V45           V16           V26           V43 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  3.522923e-03  3.522745e-03  3.223055e-03  3.113914e-03  2.981819e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V28           V17           V14            V8           V30 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.897698e-03  2.589540e-03  2.301835e-03  2.211643e-03  2.208971e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            V5           V50           V18           V27           V38 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.961910e-03  1.869602e-03  1.767587e-03  1.678531e-03  1.530220e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V40           V31            V7            V6           V29 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.494893e-03  1.464929e-03  1.432773e-03  1.387847e-03  1.363370e-03 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V24           V41           V19           V42           V34 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1.189677e-03  1.183019e-03  1.004164e-03  9.732797e-04  9.528153e-04 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V58           V32           V55           V54           V25 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  9.408815e-04  8.909152e-04  8.536395e-04  7.382335e-04  6.898704e-04 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           V51           V39           V59           V53           V33 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  6.301795e-04  6.227229e-04  4.698932e-04  3.671096e-04  3.180501e-04 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>            V2            V3           V57           V60           V56 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  2.573033e-04  1.763628e-04 -1.945665e-05 -6.236910e-04 -7.115568e-04 </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -252,7 +252,7 @@ Parameter 'importance' must be set to either <code>"accuracy"</code> or <code>"g
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> classif.ce </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1449275 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2173913 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

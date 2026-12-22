@@ -238,10 +238,9 @@ print(learner$model)
 #> Rule: 1
 #> 
 #> mpg = 
-#>  2.8614 * am 
-#>  - 0.0228 * disp 
-#>  - 0.0329 * hp 
-#>  + 29.0037 [21/42.778%]
+#>  -0.0341 * hp 
+#>  - 3.6387 * wt 
+#>  + 37.2044 [21/40.314%]
 #> 
 #> 
 
@@ -252,5 +251,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> regr.mse 
-#> 8.149007 
+#> 8.024047 
 ```

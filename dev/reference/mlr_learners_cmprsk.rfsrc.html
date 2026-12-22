@@ -287,7 +287,7 @@ average across causes.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                     Number of events: 1=12, 2=74</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                      Number of trees: 500</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            Forest terminal node size: 15</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        Average no. of terminal nodes: 9.25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        Average no. of terminal nodes: 8.722</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> No. of variables tried at each split: 5</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>               Total no. of variables: 17</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        Resampling used to grow trees: swor</span>
@@ -296,28 +296,26 @@ average across causes.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                               Family: surv-CR</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                       Splitting rule: logrankCR *random*</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        Number of random split points: 10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    (OOB) Requested performance error: 0.37567388, 0.22708951</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    (OOB) Requested performance error: 0.48231362, 0.22665001</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span>cause <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="co"># VIMP for cause = 1</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           age          bili        hepato          chol         edema </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1045796522  0.0745950241  0.0401126148  0.0397503027  0.0391842150 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       protime       ascites           sex           ast      platelet </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0259907617  0.0237626965  0.0229383952  0.0220364753  0.0147647245 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           trt      alk.phos          trig       spiders       albumin </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0008405355  0.0006675107 -0.0079433572 -0.0098193895 -0.0222176268 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       protime           age      platelet          bili           trt </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0452221672  0.0247508947  0.0165114157  0.0104907066  0.0074486769 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           ast      alk.phos         edema       albumin        hepato </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0069401416  0.0043465569  0.0033334330  0.0028808587  0.0019727437 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       spiders          chol          trig       ascites           sex </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.0014603316  0.0004942668 -0.0001990029 -0.0039403162 -0.0087004955 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         stage        copper </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -0.0291241552 -0.0314988989 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -0.0096664023 -0.0539160614 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">importance</span><span class="op">(</span>cause <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="co"># VIMP for cause = 2</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          bili           age         edema       ascites       albumin </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.865999e-01  1.158933e-01  9.730411e-02  8.956191e-02  5.617026e-02 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        copper      alk.phos         stage       protime          trig </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  5.076613e-02  2.207015e-02  2.131169e-02  1.993817e-02  1.889328e-02 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>          chol      platelet           ast        hepato           sex </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1.550950e-02  1.311214e-02  1.047208e-02  4.956899e-03  2.024954e-03 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       spiders           trt </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> -1.383315e-05 -7.835973e-04 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         bili       copper        edema      protime         chol      ascites </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.206019653  0.075854509  0.070854818  0.062889155  0.050570978  0.048984855 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      albumin          age     platelet         trig        stage          ast </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.045442946  0.028422915  0.013478074  0.012439670  0.009305677  0.005958148 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          sex      spiders     alk.phos       hepato          trt </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.004231401  0.002304123  0.001402744  0.000764935 -0.001611703 </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">learner</span><span class="op">$</span><span class="fu">oob_error</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="co"># weighted-mean across causes</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.2478222</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.262324</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Make predictions for the test rows</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span> <span class="op">=</span> <span class="va">learner</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">task</span>, row_ids <span class="op">=</span> <span class="va">ids</span><span class="op">$</span><span class="va">test</span><span class="op">)</span></span></span>
@@ -325,7 +323,7 @@ average across causes.</p></dd>
 <span class="r-in"><span><span class="co"># Score the predictions</span></span></span>
 <span class="r-in"><span><span class="va">predictions</span><span class="op">$</span><span class="fu">score</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> cmprsk.ibs </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   0.110516 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.1196033 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

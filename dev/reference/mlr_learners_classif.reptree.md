@@ -231,16 +231,10 @@ print(learner$model)
 #> REPTree
 #> ============
 #> 
-#> V12 < 0.1 : R (23/3) [4/2]
-#> V12 >= 0.1
-#> |   V28 < 0.91
-#> |   |   V54 < 0.02
-#> |   |   |   V1 < 0.01 : R (8/0) [4/0]
-#> |   |   |   V1 >= 0.01 : M (28/11) [18/8]
-#> |   |   V54 >= 0.02 : M (13/0) [9/3]
-#> |   V28 >= 0.91 : M (20/0) [12/3]
+#> V10 < 0.18 : R (44/9) [21/7]
+#> V10 >= 0.18 : M (48/11) [26/10]
 #> 
-#> Size of the tree : 9
+#> Size of the tree : 3
 
 
 # Make predictions for the test rows
@@ -249,5 +243,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.4492754 
+#>  0.3623188 
 ```

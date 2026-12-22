@@ -242,67 +242,67 @@ print(learner$model)
 #> 
 #> Class = 
 #> 
-#>         -1.7543 (normalized) V1
-#>  +      -0.8185 (normalized) V10
-#>  +      -2.3649 (normalized) V11
-#>  +      -2.1178 (normalized) V12
-#>  +       0.6131 (normalized) V13
-#>  +       0.1051 (normalized) V14
-#>  +      -1.3676 (normalized) V15
-#>  +       1.1014 (normalized) V16
-#>  +       1.7333 (normalized) V17
-#>  +       0.7824 (normalized) V18
-#>  +      -2.1586 (normalized) V19
-#>  +      -1.437  (normalized) V2
-#>  +       0.2793 (normalized) V20
-#>  +      -0.5174 (normalized) V21
-#>  +      -0.078  (normalized) V22
-#>  +      -0.1705 (normalized) V23
-#>  +      -2.3195 (normalized) V24
-#>  +      -1.354  (normalized) V25
-#>  +       0.3854 (normalized) V26
-#>  +       1.3965 (normalized) V27
-#>  +      -1.5337 (normalized) V28
-#>  +      -0.7403 (normalized) V29
-#>  +      -0.5265 (normalized) V3
-#>  +      -1.4598 (normalized) V30
-#>  +       3.4309 (normalized) V31
-#>  +      -0.5316 (normalized) V32
-#>  +       0.7968 (normalized) V33
-#>  +       0.5584 (normalized) V34
-#>  +      -1.3743 (normalized) V35
-#>  +       3.6853 (normalized) V36
-#>  +       2.7595 (normalized) V37
-#>  +      -2.7704 (normalized) V38
-#>  +      -2.3667 (normalized) V39
-#>  +      -1.0301 (normalized) V4
-#>  +       1.8343 (normalized) V40
-#>  +      -0.0957 (normalized) V41
-#>  +      -0.7723 (normalized) V42
-#>  +       0.0694 (normalized) V43
-#>  +      -1.0272 (normalized) V44
-#>  +      -2.6561 (normalized) V45
-#>  +      -1.9049 (normalized) V46
-#>  +      -1.3479 (normalized) V47
-#>  +      -0.6336 (normalized) V48
-#>  +      -1.9279 (normalized) V49
-#>  +      -0.3459 (normalized) V5
-#>  +       4.3226 (normalized) V50
-#>  +       0.3013 (normalized) V51
-#>  +      -0.7883 (normalized) V52
-#>  +      -0.4623 (normalized) V53
-#>  +      -0.3187 (normalized) V54
-#>  +       2.7733 (normalized) V55
-#>  +      -0.9015 (normalized) V56
-#>  +       1.7524 (normalized) V57
-#>  +      -2.0484 (normalized) V58
-#>  +      -2.0394 (normalized) V59
-#>  +       0.4368 (normalized) V6
-#>  +      -1.3901 (normalized) V60
-#>  +       2.2296 (normalized) V7
-#>  +       2.4533 (normalized) V8
-#>  +      -1.824  (normalized) V9
-#>  +       4.52  
+#>         -1.2475 (normalized) V1
+#>  +      -0.2899 (normalized) V10
+#>  +      -2.8523 (normalized) V11
+#>  +      -1.1628 (normalized) V12
+#>  +      -0.2255 (normalized) V13
+#>  +       1.8104 (normalized) V14
+#>  +       0.9245 (normalized) V15
+#>  +       1.0502 (normalized) V16
+#>  +      -0.0829 (normalized) V17
+#>  +      -0.1495 (normalized) V18
+#>  +      -0.8439 (normalized) V19
+#>  +      -1.3778 (normalized) V2
+#>  +       0.3477 (normalized) V20
+#>  +      -0.4153 (normalized) V21
+#>  +      -0.738  (normalized) V22
+#>  +      -0.8374 (normalized) V23
+#>  +      -1.7651 (normalized) V24
+#>  +       1.5774 (normalized) V25
+#>  +       0.2688 (normalized) V26
+#>  +      -0.8109 (normalized) V27
+#>  +       1.1028 (normalized) V28
+#>  +      -0.2479 (normalized) V29
+#>  +       2.2381 (normalized) V3
+#>  +      -2.4488 (normalized) V30
+#>  +       3.1252 (normalized) V31
+#>  +       0.1423 (normalized) V32
+#>  +      -2.0075 (normalized) V33
+#>  +       1.0443 (normalized) V34
+#>  +       0.4941 (normalized) V35
+#>  +       0.9351 (normalized) V36
+#>  +       2.1528 (normalized) V37
+#>  +       0.5586 (normalized) V38
+#>  +      -0.69   (normalized) V39
+#>  +      -0.8668 (normalized) V4
+#>  +       1.1226 (normalized) V40
+#>  +      -0.0162 (normalized) V41
+#>  +      -0.4103 (normalized) V42
+#>  +      -0.4581 (normalized) V43
+#>  +      -2.2011 (normalized) V44
+#>  +      -2.64   (normalized) V45
+#>  +      -1.6379 (normalized) V46
+#>  +      -0.1096 (normalized) V47
+#>  +      -0.5333 (normalized) V48
+#>  +      -2.6048 (normalized) V49
+#>  +      -1.3756 (normalized) V5
+#>  +       3.6801 (normalized) V50
+#>  +      -1.5817 (normalized) V51
+#>  +      -0.891  (normalized) V52
+#>  +      -0.4242 (normalized) V53
+#>  +      -0.7364 (normalized) V54
+#>  +       0.4176 (normalized) V55
+#>  +      -0.5987 (normalized) V56
+#>  +       1.2647 (normalized) V57
+#>  +      -0.7666 (normalized) V58
+#>  +      -2.8698 (normalized) V59
+#>  +       1.3569 (normalized) V6
+#>  +       1.0346 (normalized) V60
+#>  +       2.2404 (normalized) V7
+#>  +       1.1881 (normalized) V8
+#>  +      -2.2164 (normalized) V9
+#>  +       3.06  
 
 
 # Make predictions for the test rows
@@ -311,5 +311,5 @@ predictions = learner$predict(task, row_ids = ids$test)
 # Score the predictions
 predictions$score()
 #> classif.ce 
-#>  0.2753623 
+#>  0.2318841 
 ```
