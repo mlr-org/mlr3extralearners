@@ -1187,5 +1187,15 @@ bibentries = c(
     pages = "219--235",
     year = "2020",
     doi = "10.1093/biostatistics/kxy035"
+  ),
+  hazimeh2020fast = bibentry("article",
+    title = "Fast Best Subset Selection: Coordinate Descent and Local Combinatorial Optimization Algorithms",
+    author = "Hazimeh, Hussein and Mazumder, Rahul",
+    journal = "Operations Research",
+    volume = "68",
+    number = "5",
+    pages = "1517--1537",
+    year = "2020",
+    doi = "10.1287/opre.2019.1919"
   )
 ) # nolint end

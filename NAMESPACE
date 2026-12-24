@@ -158,6 +158,7 @@ export(LearnerRegrH2ORandomForest)
 export(LearnerRegrIBk)
 export(LearnerRegrKSVM)
 export(LearnerRegrKStar)
+export(LearnerRegrL0Learn)
 export(LearnerRegrLaGP)
 export(LearnerRegrLiblineaR)
 export(LearnerRegrLightGBM)
@@ -265,4 +266,7 @@ importFrom(utils,
   getFromNamespace,
   packageVersion
 )
-importFrom(withr,local_seed)
+importFrom(withr,
+  local_seed,
+  with_preserve_seed
+)
