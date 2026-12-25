@@ -1,5 +1,6 @@
 # mlr3extralearners (development version)
 
+* New learner `classif.cba` fitting classification based on association rules (CBA) with `arulesCBA::CBA()`.
 * Update CoxBoost version to `1.5.3`.
 * Raise the minimum `flexsurv` version to 2.4.0.
 * Raise the minimum versions to `mlr3misc` 0.24.0 and `mlr3proba` 0.9.0 (fixes Kaplan-Meier formula issue when using it as a fallback learner in tests).
