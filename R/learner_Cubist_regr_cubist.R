@@ -10,6 +10,10 @@
 #' @template learner
 #' @templateVar id regr.cubist
 #'
+#' @section Initial parameter values:
+#' - `committees` is initialized to 1, the default of `Cubist::cubist()`, because the parameter is required.
+#' - `neighbors` is initialized to 0, the default of `Cubist::predict.cubist()`, because the parameter is required.
+#'
 #' @references
 #' `r format_bib("quinlan1992learning", "quinlan1993combining")`
 #'

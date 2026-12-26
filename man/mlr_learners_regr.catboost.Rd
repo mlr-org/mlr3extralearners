@@ -130,6 +130,7 @@ See \url{https://catboost.ai/en/docs/concepts/r-installation}.
 \item Adjusted default: FALSE
 \item Reason for change: consistent with other mlr3 learners
 }
+\item \code{loss_function} is initialized to \code{"RMSE"}, the default of \CRANpkg{catboost} for regression.
 }
 }
 

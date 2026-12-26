@@ -6,9 +6,9 @@
 #' @description
 #' Generalized linear models with elastic net regularization.
 #' Calls `glmnet::glmnet()` from package \CRANpkg{glmnet}.
+#' `family` is set to `"cox"` and cannot be changed.
 #'
 #' @section Initial parameter values:
-#' - `family` is set to `"cox"` and cannot be changed.
 #' - `cox.ties` is initialized to `"breslow"` to keep the tie-handling behavior of earlier glmnet versions,
 #' and to silence the glmnet v5.0 warning about the upcoming default change to `"efron"`.
 #'

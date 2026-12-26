@@ -7,11 +7,11 @@
 \description{
 Generalized linear models with elastic net regularization.
 Calls \code{glmnet::cv.glmnet()} from package \CRANpkg{glmnet}.
+\code{family} is set to \code{"cox"} and cannot be changed.
 }
 \section{Initial parameter values}{
 
 \itemize{
-\item \code{family} is set to \code{"cox"} and cannot be changed.
 \item \code{cox.ties} is initialized to \code{"breslow"} to keep the tie-handling behavior of earlier glmnet versions,
 and to silence the glmnet v5.0 warning about the upcoming default change to \code{"efron"}.
 }

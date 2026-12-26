@@ -11,6 +11,17 @@ full posterior distributions over kernel hyperparameters.
 See \href{https://botorch.readthedocs.io/en/latest/models.html#module-botorch.models.fully_bayesian}{here} for more details.
 Uses \CRANpkg{reticulate} to interface with Python.
 }
+\section{Initial parameter values}{
+
+\itemize{
+\item \code{input_transform} is initialized to \code{"normalize"}, which scales the features to the unit cube.
+\item \code{outcome_transform} is initialized to \code{"standardize"}, which standardizes the target.
+\item \code{warmup_steps}, \code{num_samples}, \code{thinning}, \code{max_tree_depth}, and \code{jit_compile} are initialized to the defaults of
+\code{botorch.fit.fit_fully_bayesian_model_nuts()}.
+\item \code{disable_progbar} is initialized to \code{TRUE} (default is \code{False}) to suppress the progress bar of the MCMC sampler.
+}
+}
+
 \section{Dictionary}{
 
 This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}:

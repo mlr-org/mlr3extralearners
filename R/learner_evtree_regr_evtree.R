@@ -6,11 +6,10 @@
 #' Evolutionary learning of globally optimal regression trees.
 #' Calls `evtree::evtree()` from\CRANpkg{evtree}.
 #'
-#' @section Initial parameter values:
-#' `pmutatemajor`, `pmutateminor`, `pcrossover`, `psplit`, and `pprune`,
-#'  are scaled internally to sum to 100.
+#' `pmutatemajor`, `pmutateminor`, `pcrossover`, `psplit`, and `pprune`
+#' are scaled internally to sum to 100.
 #'
-#' @templateVar id classif.evtree
+#' @templateVar id regr.evtree
 #'
 #' @template seealso_learner
 #' @export

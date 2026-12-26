@@ -94,6 +94,13 @@ This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}
 }
 }
 
+\section{Initial parameter values}{
+
+\itemize{
+\item \code{family} is initialized to \code{"coxph"} (default is \code{mboost::Gaussian()}) to fit a Cox proportional hazards model.
+}
+}
+
 \section{Offset}{
 
 If a \code{Task} contains a column with the \code{offset} role, it is automatically

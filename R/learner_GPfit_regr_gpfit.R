@@ -8,6 +8,10 @@
 #' @template learner
 #' @templateVar id regr.gpfit
 #'
+#' @section Initial parameter values:
+#' - `nug_thres`, `trace`, `maxit`, and `optim_start` are initialized to the defaults of `GPfit::GP_fit()`.
+#' - `scale` is initialized to `TRUE`, see the note below.
+#'
 #' @note
 #' As the optimization routine assumes that the inputs are scaled to the unit hypercube,
 #' the input gets scaled for each variable by default.

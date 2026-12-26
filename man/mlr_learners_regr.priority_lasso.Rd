@@ -8,15 +8,9 @@
 Patient outcome prediction based on multi-omics data taking practitioners’
 preferences into account.
 Calls \code{prioritylasso::prioritylasso()} from \CRANpkg{prioritylasso}.
+\code{family} is set to \code{"gaussian"} and \code{type.measure} (the cross-validation measure) to \code{"mse"}.
+Both cannot be changed.
 }
-\section{Initial parameter values}{
-
-\itemize{
-\item \code{family} is set to \code{"gaussian"} and cannot be changed
-\item \code{type.measure} set to \code{"mse"} (cross-validation measure) and cannot be changed
-}
-}
-
 \section{Dictionary}{
 
 This \link[mlr3:Learner]{Learner} can be instantiated via \link[mlr3:lrn]{lrn()}:

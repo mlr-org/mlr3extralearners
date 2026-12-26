@@ -31,6 +31,3 @@
 #' before writing it to disk, as the object will otherwise not be saved correctly.
 #' After loading a marshaled `<%= class %>` into R again,
 #' you then need to call `$unmarshal()` to transform it into a useable state.
-#'
-#' @section Initial parameter values:
-#' - `n_jobs` is initialized to 1 to avoid threading conflicts with \CRANpkg{future}.

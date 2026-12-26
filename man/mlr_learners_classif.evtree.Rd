@@ -7,13 +7,10 @@
 \description{
 Evolutionary learning of globally optimal classification trees.
 Calls \code{evtree::evtree()} from\CRANpkg{evtree}.
-}
-\section{Initial parameter values}{
 
-\code{pmutatemajor}, \code{pmutateminor}, \code{pcrossover}, \code{psplit}, and \code{pprune},
+\code{pmutatemajor}, \code{pmutateminor}, \code{pcrossover}, \code{psplit}, and \code{pprune}
 are scaled internally to sum to 100.
 }
-
 \examples{
 \dontshow{if (learner_is_runnable("classif.evtree")) withAutoprint(\{ # examplesIf}
 # Define the Learner

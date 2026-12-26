@@ -26,12 +26,16 @@ After loading a marshaled \code{lrn("classif.fastai")} into R again, you then ne
 \section{Initial parameter values}{
 
 \itemize{
-\item \code{n_epoch}:
-Needs to be set for \code{fastai::fit()} to work.
-If no value is given, it is set to 5.
-\item \code{eval_metric}:
-Needs to be set for \code{fastai::predict()} to work.
-If no value is given, it is set to \code{fastai::accuracy()}.
+\item \code{n_epoch} is initialized to 5, because it needs to be set for \code{fastai::fit()} to work.
+\item \code{num_workers} is initialized to 1 to avoid threading conflicts with \CRANpkg{future}.
+}
+}
+
+\section{Custom mlr3 parameters}{
+
+\itemize{
+\item \code{eval_metric} is passed as \code{metrics} to \code{fastai::tabular_learner()}.
+If no value is given, \code{fastai::accuracy()} is used, because fastai requires a metric.
 }
 }
 

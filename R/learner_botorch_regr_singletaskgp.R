@@ -7,6 +7,11 @@
 #' See [here](https://botorch.readthedocs.io/en/latest/models.html#botorch.models.gp_regression.SingleTaskGP) for more details.
 #' Uses \CRANpkg{reticulate} to interface with Python.
 #'
+#' @section Initial parameter values:
+#' - `kernel` is initialized to `"rbf"`, a scaled radial basis function kernel.
+#' - `input_transform` is initialized to `"normalize"`, which scales the features to the unit cube.
+#' - `outcome_transform` is initialized to `"standardize"`, which standardizes the target.
+#'
 #' @templateVar id regr.botorch_singletaskgp
 #' @template learner
 #'
