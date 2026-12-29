@@ -153,22 +153,10 @@ LearnerClassifLinearBoost = R6Class("LearnerClassifLinearBoost",
 
 #' @export
 marshal_model.linearboost_model = function(model, inplace = FALSE, ...) {
-  reticulate::py_require("linearboost")
-  # pickle needs the classes importable to load the model
-  reticulate::import("linearboost")
-  pickle = reticulate::import("pickle")
-  pickled = as.raw(pickle$dumps(model$fitted))
-  structure(list(
-    marshaled = pickled,
-    packages = "mlr3extralearners"
-  ), class = c("linearboost_model_marshaled", "marshaled"))
+  marshal_python_model(model, slot = "fitted", packages = "linearboost")
 }
 
 #' @export
 unmarshal_model.linearboost_model_marshaled = function(model, inplace = FALSE, ...) {
-  reticulate::py_require("linearboost")
-  reticulate::import("linearboost")
-  pickle = reticulate::import("pickle")
-  fitted = pickle$loads(reticulate::r_to_py(model$marshaled))
-  structure(list(fitted = fitted), class = "linearboost_model")
+  unmarshal_python_model(model, slot = "fitted", packages = "linearboost")
 }

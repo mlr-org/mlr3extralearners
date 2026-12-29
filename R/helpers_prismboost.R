@@ -32,22 +32,10 @@ prismboost_fit = function(estimator_class, task, pars, weights) {
 
 #' @export
 marshal_model.prismboost_model = function(model, inplace = FALSE, ...) {
-  reticulate::py_require("prismboost")
-  # pickle needs the classes importable to load the model
-  reticulate::import("prismboost")
-  pickle = reticulate::import("pickle")
-  pickled = as.raw(pickle$dumps(model$fitted))
-  structure(list(
-    marshaled = pickled,
-    packages = "mlr3extralearners"
-  ), class = c("prismboost_model_marshaled", "marshaled"))
+  marshal_python_model(model, slot = "fitted", packages = "prismboost")
 }
 
 #' @export
 unmarshal_model.prismboost_model_marshaled = function(model, inplace = FALSE, ...) {
-  reticulate::py_require("prismboost")
-  reticulate::import("prismboost")
-  pickle = reticulate::import("pickle")
-  fitted = pickle$loads(reticulate::r_to_py(model$marshaled))
-  structure(list(fitted = fitted), class = "prismboost_model")
+  unmarshal_python_model(model, slot = "fitted", packages = "prismboost")
 }
