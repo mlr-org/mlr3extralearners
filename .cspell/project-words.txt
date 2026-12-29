@@ -153,6 +153,7 @@ gramacy
 gridify
 grrf
 gwrf
+hamidkm
 Harutyunyan
 hastie
 Hefei
@@ -417,6 +418,7 @@ Sdlda
 sebffischer
 Seck
 seealso
+sefr
 sexm
 shapley
 Shelbyville
