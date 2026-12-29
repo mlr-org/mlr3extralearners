@@ -60,6 +60,20 @@ python_requirements = list(
       "jax==0.11.0",
       "jaxlib==0.11.0"
     )
+  ),
+  linearboost = list(
+    python = "3.12",
+    packages = c(
+      "linearboost==0.3.1",
+      "scikit-learn==1.9.1"
+    )
+  ),
+  prismboost = list(
+    python = "3.12",
+    packages = c(
+      "prismboost==0.7.0",
+      "scikit-learn==1.9.1"
+    )
   )
 )
 

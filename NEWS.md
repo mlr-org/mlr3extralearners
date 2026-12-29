@@ -1,5 +1,7 @@
 # mlr3extralearners (development version)
 
+* New learner `classif.linearboost` boosting SEFR linear classifiers for binary classification with the `linearboost` Python package via `reticulate`.
+* New learners `classif.prismboost` and `regr.prismboost` fitting gradient boosted trees whose nodes split on single features or on SEFR directions, with the `prismboost` Python package via `reticulate`.
 * Update CoxBoost version to `1.5.3`.
 * Raise the minimum `flexsurv` version to 2.4.0.
 * Raise the minimum versions to `mlr3misc` 0.24.0 and `mlr3proba` 0.9.0 (fixes Kaplan-Meier formula issue when using it as a fallback learner in tests).

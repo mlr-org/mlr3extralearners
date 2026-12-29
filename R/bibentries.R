@@ -271,6 +271,13 @@ bibentries = c(
     volume = "30",
     year = "2017"
   ),
+  keshavarz_2020 = bibentry("article",
+    title = "SEFR: A Fast Linear-Time Classifier for Ultra-Low Power Devices",
+    author = "Keshavarz, Hamidreza and Abadeh, Mohammad Saniee and Rawassizadeh, Reza",
+    journal = "arXiv preprint arXiv:2006.04620",
+    doi = "10.48550/arXiv.2006.04620",
+    year = "2020"
+  ),
   buhlmann2003boosting = bibentry("article",
     title = "Boosting with the L 2 loss: regression and classification",
     author = "B\xc3\xbchlmann, Peter and Yu, Bin",
