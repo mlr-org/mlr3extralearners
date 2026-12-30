@@ -16,6 +16,9 @@ python_requirements = list(
       "torchvision==0.28.0",
       "fastai==2.8.7",
       "fastcore==1.14.5",
+      # with fastcore 1.14.5, pip resolves fasttransform 0.0.2,
+      # which calls a plum method that plum-dispatch 2.11.0 removed
+      "plum-dispatch==2.10.1",
       "pydicom",
       "kornia"
     )
