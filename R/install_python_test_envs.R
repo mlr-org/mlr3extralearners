@@ -16,6 +16,9 @@ python_requirements = list(
       "torchvision==0.28.0",
       "fastai==2.8.7",
       "fastcore==1.14.5",
+      # with fastcore 1.14.5, pip resolves fasttransform 0.0.2,
+      # which calls a plum method that plum-dispatch 2.11.0 removed
+      "plum-dispatch==2.10.1",
       "pydicom",
       "kornia"
     )
@@ -59,6 +62,20 @@ python_requirements = list(
       "numpyro==0.21.0",
       "jax==0.11.0",
       "jaxlib==0.11.0"
+    )
+  ),
+  linearboost = list(
+    python = "3.12",
+    packages = c(
+      "linearboost==0.3.1",
+      "scikit-learn==1.9.1"
+    )
+  ),
+  prismboost = list(
+    python = "3.12",
+    packages = c(
+      "prismboost==0.7.0",
+      "scikit-learn==1.9.1"
     )
   )
 )

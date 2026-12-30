@@ -153,6 +153,7 @@ gramacy
 gridify
 grrf
 gwrf
+hamidkm
 Harutyunyan
 hastie
 Hefei
@@ -229,6 +230,7 @@ lightswitch
 Limi
 LimiX
 limix
+linearboost
 lmer
 lockfiles
 logicals
@@ -369,6 +371,7 @@ preds
 Pretraining
 priolasso
 prioritylasso
+prismboost
 proba
 probit
 protime
@@ -417,6 +420,7 @@ Sdlda
 sebffischer
 Seck
 seealso
+sefr
 sexm
 shapley
 Shelbyville
